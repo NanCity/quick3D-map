@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#203f34">
+  <meta name="description" content="在浏览器中漫游阿克苏与南京。基于 OpenStreetMap 离线矢量数据与 Qt Quick 3D 的 WebAssembly 演示。">
+  <title>阿克苏 / 南京 · 城市漫游</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="城市漫游首页"><span class="brand-mark">A</span><span>城市漫游<span class="brand-divider">/</span><span class="brand-sub">阿克苏 · 南京</span></span></a>
+    <span class="edition">AKSU, XINJIANG <span class="live-dot"></span> 三维地图演示</span>
+    <a class="source" href="https://github.com/NanCity/quick3D-map" target="_blank" rel="noopener noreferrer">项目源码 ↗</a>
+  </header>
+  <main id="map" aria-label="阿克苏市交互式三维地图">
+    <section id="loading" class="loading" aria-live="polite">
+      <div class="loading-card">
+        <p class="eyebrow">EXPLORE THE OASIS</p>
+        <h1>从这里，走进阿克苏。</h1>
+        <p class="intro">从西域绿洲到江南古都，沿着道路发现城市的肌理。</p>
+        <div id="spinner" class="spinner" aria-hidden="true"></div>
+        <p id="status">正在准备地图…</p>
+        <p id="detail" class="detail">首次打开需要下载三维程序和两座城市约 35 MB 的离线矢量数据。</p>
+        <button id="retry" hidden>重新加载</button>
+      </div>
+      <span class="coordinates">41.1687° N &nbsp; 80.2582° E</span>
+    </section>
+    <div id="canvas" tabindex="0"></div>
+  </main>
+  <footer>
+    <span class="help">左键拖动平移 · 右键拖动旋转 · 滚轮缩放 <span class="mobile-help">触屏可双指缩放</span></span>
+    <span class="downloads">离线数据：<a href="data/aksu-offline.zip" download>阿克苏</a> / <a href="data/nanjing-offline.zip" download>南京</a></span>
+    <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="data/aksu/ATTRIBUTION.txt">ODbL</a></span>
+  </footer>
+  <script src="qtloader.js" defer></script>
+  <script src="aksu.js" defer></script>
+  <script src="boot.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+Data: Open Database License 1.0 (ODbL-1.0).
+Flat terrain. Missing building heights are estimated.

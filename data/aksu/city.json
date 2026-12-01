@@ -1,0 +1,25 @@
+{
+  "license": "ODbL-1.0",
+  "counts": {
+    "building_parts": 2,
+    "buildings": 569,
+    "green_areas": 104,
+    "road_areas": 5,
+    "roads": 2000,
+    "tree_rows": 1,
+    "water_areas": 64,
+    "waterways": 114
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 569,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "key": "aksu",
+  "name": "阿克苏市",
+  "center": [
+    80.2581875,
+    41.1686701
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "source_url": "https://www.openstreetmap.org/copyright"
+}

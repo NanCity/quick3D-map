@@ -1,0 +1,30 @@
+{
+  "license": "ODbL-1.0",
+  "counts": {
+    "building_parts": 6497,
+    "buildings": 70449,
+    "green_areas": 3945,
+    "road_areas": 167,
+    "roads": 57727,
+    "tree_points": 3219,
+    "tree_rows": 317,
+    "water_areas": 5748,
+    "waterways": 2535
+  },
+  "building_height_quality": {
+    "buildings:height": 15721,
+    "buildings:missing_or_unparseable": 52264,
+    "buildings:levels": 2464,
+    "building_parts:height": 6282,
+    "building_parts:levels": 83,
+    "building_parts:missing_or_unparseable": 132
+  },
+  "key": "nanjing",
+  "name": "南京市",
+  "center": [
+    118.7841,
+    32.0417
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "source_url": "https://www.openstreetmap.org/copyright"
+}
