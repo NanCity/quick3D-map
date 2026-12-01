@@ -36,7 +36,7 @@ python tools/package_web_demo.py --build build-web --output build-pages
 用任意静态服务器托管 `build-pages`。例如：
 
 ```powershell
-python -m http.server 8765 --directory build-pages --bind 127.0.0.1
+python tools/serve_web_demo.py --directory build-pages
 ```
 
 浏览器访问 `http://localhost:8765/`。远端站点必须使用 HTTPS，并支持 WebGL 2、WebAssembly 多线程和 Service Worker。
