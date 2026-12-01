@@ -1,0 +1,44 @@
+#include "PlaceSearch.h"
+#include "TerrainView.h"
+#include "TileService.h"
+
+#include <QApplication>
+#include <QQmlApplicationEngine>
+#include <QQuickStyle>
+#include <QSettings>
+#include <QSslSocket>
+#include <QVariantMap>
+
+int main(int argc, char *argv[])
+{
+    qSetMessagePattern(QStringLiteral("[%{time yyyy-MM-dd hh:mm:ss.zzz}] %{message}"));
+    QApplication app(argc, argv);
+    app.setOrganizationName(QStringLiteral("MapTools"));
+    // 独立应用标识隔离配置与缓存，避免修改原 MapViewer 的使用状态。
+    app.setApplicationName(QStringLiteral("quick3D-map"));
+    app.setApplicationVersion(QStringLiteral("1.0"));
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    const QString profile = qEnvironmentVariable("QUICK3D_MAP_PROFILE_ROOT");
+    if (!profile.isEmpty())
+    {
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, profile);
+    }
+    if (QSslSocket::availableBackends().contains(QStringLiteral("schannel")))
+    {
+        QSslSocket::setActiveBackend(QStringLiteral("schannel"));
+    }
+    QQuickStyle::setStyle(QStringLiteral("Fusion"));
+    qmlRegisterType<TerrainView>("Quick3DMap", 1, 0, "TerrainView");
+    PlaceSearch search;
+    search.setApiKey(TileService::tiandituKey());
+    QQmlApplicationEngine engine;
+    QVariantMap initialProperties;
+    initialProperties.insert(QStringLiteral("placeSearch"), QVariant::fromValue(&search));
+    engine.setInitialProperties(initialProperties);
+    engine.load(QUrl(QStringLiteral("qrc:/qml/Main.qml")));
+    if (engine.rootObjects().isEmpty())
+    {
+        return 1;
+    }
+    return app.exec();
+}

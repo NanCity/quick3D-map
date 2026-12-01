@@ -1,0 +1,3 @@
+osmium
+Shapely>=2.0
+numpy

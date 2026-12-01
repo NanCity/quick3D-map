@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/TerrainPage.qml</file>
+        <file>qml/TerrainScene3D.qml</file>
+        <file>qml/TerrainSurfaceMaterial.qml</file>
+        <file>qml/shaders/terrain.vert</file>
+        <file>qml/shaders/terrain.frag</file>
+        <file>qml/shaders/water.vert</file>
+        <file>qml/shaders/water.frag</file>
+    </qresource>
+</RCC>

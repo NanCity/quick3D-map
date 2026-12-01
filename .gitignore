@@ -1,0 +1,11 @@
+build*/
+*.pro.user*
+.qmake.stash
+/exports/
+
+/.venv-data/
+**/__pycache__/
+*.pyc
+
+# 本机天地图凭据不提交到版本库。
+tianditu.local.ini
