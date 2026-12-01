@@ -15,6 +15,9 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     // Quick 3D 会查询平台图形能力，必须在 QGuiApplication 创建后选择表面格式。
     QSurfaceFormat::setDefaultFormat(QQuick3D::idealSurfaceFormat());
+    // 阿克苏数据中的维吾尔文使用阿拉伯字母，按文字脚本选用备用字体完成连写。
+    QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/CityDemoArabic-Regular.ttf"));
+    QFontDatabase::addApplicationFallbackFontFamily(QChar::Script_Arabic, QStringLiteral("City Demo Arabic"));
     const int fontId = QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/CityDemoSC-Regular.ttf"));
     const QStringList families = QFontDatabase::applicationFontFamilies(fontId);
     if (!families.isEmpty())

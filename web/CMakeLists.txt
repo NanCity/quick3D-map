@@ -33,8 +33,8 @@ qt_add_executable(aksu
 target_include_directories(aksu BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/compat" "${MAP_ROOT}/src" "${MAP_ROOT}/src/map")
 target_link_libraries(aksu PRIVATE Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Quick3D Qt6::Sql Qt6::Concurrent)
 qt_import_plugins(aksu INCLUDE Qt6::QSQLiteDriverPlugin)
-qt_add_resources(aksu web_qml PREFIX "/qml" FILES Aksu.qml)
-qt_add_resources(aksu web_font PREFIX "/" FILES fonts/CityDemoSC-Regular.ttf)
+qt_add_resources(aksu web_qml PREFIX "/qml" FILES Aksu.qml CityLabels.qml)
+qt_add_resources(aksu web_font PREFIX "/" FILES fonts/CityDemoSC-Regular.ttf fonts/CityDemoArabic-Regular.ttf)
 qt_add_resources(aksu shared_qml PREFIX "/" BASE "${MAP_ROOT}" FILES
     "${MAP_ROOT}/qml/TerrainScene3D.qml"
     "${MAP_ROOT}/qml/TerrainSurfaceMaterial.qml"

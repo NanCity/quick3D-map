@@ -15,6 +15,7 @@ ApplicationWindow
     color: "#e8eee7"
     font.pixelSize: 16
     readonly property bool compact: width < 720
+    property bool labelsVisible: true
 
     CityView
     {
@@ -98,6 +99,18 @@ ApplicationWindow
         }
     }
 
+    CityLabels
+    {
+        anchors.fill: parent
+        controller: city
+        fontFamily: window.font.family
+        visible: window.labelsVisible && city.terrainReady && city.sceneEnabled
+        // 浮动控件先占据避让区域，避免标注被遮挡后仍挤占可显示配额。
+        excludedRects: [Qt.rect(panel.x, panel.y, panel.width, panel.height),
+                        Qt.rect(navigationControls.x, navigationControls.y, navigationControls.width, navigationControls.height),
+                        Qt.rect(mapStatus.x, mapStatus.y, mapStatus.width, mapStatus.height)]
+    }
+
     Rectangle
     {
         id: panel
@@ -105,124 +118,138 @@ ApplicationWindow
         anchors.left: parent.left
         anchors.margins: 20
         width: window.compact ? 204 : 252
-        height: controls.implicitHeight + 32
+        height: Math.min(controls.implicitHeight + 32, Math.max(160, parent.height - mapStatus.height - 40))
         radius: 12
         color: "#f5faf8f2"
         border.color: "#d5d9ca"
 
-        ColumnLayout
+        ScrollView
         {
-            id: controls
+            id: panelScroll
             anchors.fill: parent
             anchors.margins: 16
-            spacing: 8
-            Label
+            clip: true
+            contentWidth: availableWidth
+            ColumnLayout
             {
-                text: city.cityIndex === 0 ? "探索阿克苏" : "探索南京"
-                font.pixelSize: 21
-                font.bold: true
-                color: "#213c35"
-            }
-            Label
-            {
-                text: city.cityIndex === 0 ? "新疆 · 塔里木盆地北缘" : "江苏 · 长江下游"
-                color: "#64736b"
-                font.pixelSize: 14
-            }
-            ComboBox
-            {
-                Layout.fillWidth: true
-                model: ["阿克苏市", "南京市"]
-                currentIndex: city.cityIndex
-                Accessible.name: "选择城市"
-                onActivated: (index) => city.selectCity(index)
-            }
-            RowLayout
-            {
-                Layout.fillWidth: true
-                Button
+                id: controls
+                width: panelScroll.availableWidth
+                spacing: 8
+                Label
                 {
-                    text: "回到城区"
-                    Layout.fillWidth: true
-                    onClicked: city.home()
+                    text: city.cityIndex === 0 ? "探索阿克苏" : "探索南京"
+                    font.pixelSize: 21
+                    font.bold: true
+                    color: "#213c35"
                 }
-                Button
+                Label
                 {
-                    text: "俯视"
-                    onClicked:
+                    text: city.cityIndex === 0 ? "新疆 · 塔里木盆地北缘" : "江苏 · 长江下游"
+                    color: "#64736b"
+                    font.pixelSize: 14
+                }
+                ComboBox
+                {
+                    Layout.fillWidth: true
+                    model: ["阿克苏市", "南京市"]
+                    currentIndex: city.cityIndex
+                    Accessible.name: "选择城市"
+                    onActivated: (index) => city.selectCity(index)
+                }
+                RowLayout
+                {
+                    Layout.fillWidth: true
+                    Button
                     {
-                        city.azimuth = 0
-                        city.elevation = -50
+                        text: "回到城区"
+                        Layout.fillWidth: true
+                        onClicked: city.home()
+                    }
+                    Button
+                    {
+                        text: "俯视"
+                        onClicked:
+                        {
+                            city.azimuth = 0
+                            city.elevation = -50
+                        }
                     }
                 }
-            }
-            Label
-            {
-                text: "地图图层"
-                color: "#64736b"
-                font.pixelSize: 14
-                Layout.topMargin: 8
-            }
-            CheckBox
-            {
-                text: "建筑"
-                checked: true
-                onToggled: city.buildingsVisible = checked
-            }
-            CheckBox
-            {
-                text: "道路"
-                checked: true
-                onToggled: city.roadsVisible = checked
-            }
-            CheckBox
-            {
-                text: "绿地与树木"
-                checked: true
-                visible: !window.compact
-                onToggled: city.vegetationVisible = checked
-            }
-            CheckBox
-            {
-                text: "河流与水面"
-                checked: true
-                visible: !window.compact
-                onToggled: city.waterVisible = checked
-            }
-            Label
-            {
-                text: "浏览范围"
-                color: "#64736b"
-                font.pixelSize: 14
-                visible: !window.compact
-            }
-            ComboBox
-            {
-                Layout.fillWidth: true
-                model: ["4 公里", "8 公里", "12 公里"]
-                currentIndex: 1
-                visible: !window.compact
-                onActivated: (index) => {
-                    city.spanMeters = [4000, 8000, 12000][index]
-                    city.followDistance = city.spanMeters * 0.54
+                Label
+                {
+                    text: "地图图层"
+                    color: "#64736b"
+                    font.pixelSize: 14
+                    Layout.topMargin: 8
                 }
-            }
-            Label
-            {
-                text: "OSM 源数据 · " + (city.cityIndex === 0 ? "569" : "70,449")
-                    + " 栋建筑\n建筑高度含估算，地面为平面。"
-                font.pixelSize: 14
-                color: "#64736b"
-                wrapMode: Text.WordWrap
-                Layout.fillWidth: true
-                Layout.topMargin: 8
-                visible: !window.compact
+                CheckBox
+                {
+                    text: "地图标注"
+                    checked: window.labelsVisible
+                    onToggled: window.labelsVisible = checked
+                }
+                CheckBox
+                {
+                    text: "建筑"
+                    checked: true
+                    onToggled: city.buildingsVisible = checked
+                }
+                CheckBox
+                {
+                    text: "道路"
+                    checked: true
+                    onToggled: city.roadsVisible = checked
+                }
+                CheckBox
+                {
+                    text: "绿地与树木"
+                    checked: true
+                    visible: !window.compact
+                    onToggled: city.vegetationVisible = checked
+                }
+                CheckBox
+                {
+                    text: "河流与水面"
+                    checked: true
+                    visible: !window.compact
+                    onToggled: city.waterVisible = checked
+                }
+                Label
+                {
+                    text: "浏览范围"
+                    color: "#64736b"
+                    font.pixelSize: 14
+                    visible: !window.compact
+                }
+                ComboBox
+                {
+                    Layout.fillWidth: true
+                    model: ["4 公里", "8 公里", "12 公里"]
+                    currentIndex: 1
+                    visible: !window.compact
+                    onActivated: (index) => {
+                        city.spanMeters = [4000, 8000, 12000][index]
+                        city.followDistance = city.spanMeters * 0.54
+                    }
+                }
+                Label
+                {
+                    text: "OSM 源数据 · " + (city.cityIndex === 0 ? "569" : "70,449")
+                        + " 栋建筑\n建筑高度含估算，地面为平面。"
+                    font.pixelSize: 14
+                    color: "#64736b"
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                    Layout.topMargin: 8
+                    visible: !window.compact
+                }
             }
         }
     }
 
     Column
     {
+        id: navigationControls
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         anchors.rightMargin: 20
@@ -258,6 +285,7 @@ ApplicationWindow
 
     Rectangle
     {
+        id: mapStatus
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
