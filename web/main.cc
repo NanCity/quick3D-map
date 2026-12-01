@@ -1,6 +1,8 @@
 #include "AksuCityView.h"
 #include "map/CityVectorData.h"
 #include <QGuiApplication>
+#include <QFont>
+#include <QFontDatabase>
 #include <QQmlApplicationEngine>
 #include <QQuick3D>
 #include <QQuickStyle>
@@ -10,8 +12,17 @@
 
 int main(int argc, char *argv[])
 {
-    QSurfaceFormat::setDefaultFormat(QQuick3D::idealSurfaceFormat());
     QGuiApplication app(argc, argv);
+    // Quick 3D 会查询平台图形能力，必须在 QGuiApplication 创建后选择表面格式。
+    QSurfaceFormat::setDefaultFormat(QQuick3D::idealSurfaceFormat());
+    const int fontId = QFontDatabase::addApplicationFont(QStringLiteral(":/fonts/CityDemoSC-Regular.ttf"));
+    const QStringList families = QFontDatabase::applicationFontFamilies(fontId);
+    if (!families.isEmpty())
+    {
+        QFont font = app.font();
+        font.setFamily(families.first());
+        app.setFont(font);
+    }
     app.setOrganizationName(QStringLiteral("NanCity"));
     app.setApplicationName(QStringLiteral("AksuWebDemo"));
     QQuickStyle::setStyle(QStringLiteral("Basic"));

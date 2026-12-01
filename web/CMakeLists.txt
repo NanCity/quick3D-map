@@ -34,6 +34,7 @@ target_include_directories(aksu BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/comp
 target_link_libraries(aksu PRIVATE Qt6::Core Qt6::Gui Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Quick3D Qt6::Sql Qt6::Concurrent)
 qt_import_plugins(aksu INCLUDE Qt6::QSQLiteDriverPlugin)
 qt_add_resources(aksu web_qml PREFIX "/qml" FILES Aksu.qml)
+qt_add_resources(aksu web_font PREFIX "/" FILES fonts/CityDemoSC-Regular.ttf)
 qt_add_resources(aksu shared_qml PREFIX "/" BASE "${MAP_ROOT}" FILES
     "${MAP_ROOT}/qml/TerrainScene3D.qml"
     "${MAP_ROOT}/qml/TerrainSurfaceMaterial.qml"
@@ -47,6 +48,7 @@ if(EMSCRIPTEN)
     # 保留后台几何构建，限制线程数，地图文件在启动时下载到浏览器虚拟文件系统。
     set_target_properties(aksu PROPERTIES QT_WASM_PTHREAD_POOL_SIZE 4 QT_WASM_INITIAL_MEMORY 134217728)
     target_link_options(aksu PRIVATE
+        "-O2" "-g0"
         "SHELL:--preload-file \"${CMAKE_CURRENT_BINARY_DIR}/city-data@/cities\""
         "-sMAXIMUM_MEMORY=2147483648"
     )

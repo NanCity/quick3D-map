@@ -31,6 +31,7 @@ def package(build: Path, output: Path) -> None:
             for name in names:
                 archive.write(build / "city-data" / city / name, f"{city}/{name}")
     (output / ".nojekyll").write_text("", encoding="utf-8")
+    shutil.copyfile(Path(__file__).resolve().parents[1] / "web/fonts/OFL.txt", output / "FONT-LICENSE.txt")
     size = sum(path.stat().st_size for path in output.rglob("*") if path.is_file())
     print(f"GitHub Pages output: {output}, {size / 1024 / 1024:.1f} MiB")
 

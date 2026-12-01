@@ -108,5 +108,8 @@
         });
     }
 
-    start().catch((error) => fail(error.message || String(error)));
+    start().catch((error) => {
+        console.error(error);
+        fail(error.message || String(error));
+    });
 })();
