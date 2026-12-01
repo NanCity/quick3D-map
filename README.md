@@ -1,5 +1,7 @@
 # quick3D-map
 
+阿克苏 / 南京的浏览器演示使用独立的 WebAssembly 入口，构建、数据范围与 GitHub Pages 发布说明见 [`web/README.md`](web/README.md)。
+
 本项目从个人测试项目中分离，保留独立的 Qt Quick 3D 地图功能。地图地物数据来自 OpenStreetMap（OSM），使用 MVT 格式存储，整体流程为：
 
 `OSM PBF → 城市数据提取 → MVT 压缩存储 → Quick 3D 生成三维模型`

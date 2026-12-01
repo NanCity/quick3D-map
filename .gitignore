@@ -5,6 +5,7 @@ build*/
 /.venv-data/
 **/__pycache__/
 *.pyc
+aqtinstall.log
 
 # 本机天地图凭据不提交到版本库。
 tianditu.local.ini
