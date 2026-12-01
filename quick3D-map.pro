@@ -41,7 +41,7 @@ HEADERS += \
     src/map/TerrainQuick3DGeometry.h
 
 RESOURCES += resources.qrc
-OTHER_FILES += README.md COPYING.md CONTRIBUTING.md tianditu.example.ini
+OTHER_FILES += README.md COPYING.md CONTRIBUTING.md
 OTHER_FILES += tools/requirements.txt \
     tools/convert_china_city_data.py tools/osm_features.py \
     tools/migrate_city_mvt.py tools/audit_city_mvt.py tools/download_city_terrain.py

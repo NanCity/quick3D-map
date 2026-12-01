@@ -8,6 +8,7 @@ build*/
 
 # 本机天地图凭据不提交到版本库。
 tianditu.local.ini
+/local.ini
 
 # exports 仅提交地图运行数据和来源说明，备份、日志及中间文件保留在本机。
 /exports/*

@@ -65,14 +65,36 @@ $env:QUICK3D_MAP_DATA_ROOT = 'E:\NanCy\MapViewer'
 
 保留原 `PlaceSearch` 的全国查询、行政区建议、结果去重、取消、超时、节流、过期请求隔离与持久搜索缓存。查询地址为 `https://api.tianditu.gov.cn/v2/search`，Key 从本机配置读取，不保存在源码中。查询需要该 Key 具备地名搜索 V2 权限；网络错误通过候选窗口状态显示。
 
-将根目录的 `tianditu.example.ini` 复制为 `tianditu.local.ini`，填写自己的 Key：
+### 配置本机 Key
+
+在项目根目录或程序旁创建 `tianditu.local.ini`，填写自己的 Key：
 
 ```ini
 [tianditu]
 key=你的天地图Key
 ```
 
-`tianditu.local.ini` 已加入 Git 忽略规则。程序先读取环境变量 `QUICK3D_MAP_TIANDITU_KEY`；未设置时读取 `QUICK3D_MAP_TIANDITU_CONFIG` 指定的 INI 文件；未显式指定文件时，从工作目录和程序目录向上最多检查 7 层，寻找 `tianditu.local.ini`。部署时可将本机配置放在程序旁。修改 Key 后重启程序，无需重新编译。
+程序从当前工作目录开始向上最多检查 7 个目录，再从程序目录开始做同样检查，使用首先找到的 `tianditu.local.ini`。项目内的构建目录通常可以找到根目录配置；独立部署时可把配置放在 EXE 旁。
+
+如果保留 `local.ini` 这样的自定义文件名，需要显式指定路径，程序不会自动查找它。例如在项目根目录的 PowerShell 中设置：
+
+```powershell
+$env:QUICK3D_MAP_TIANDITU_CONFIG = (Resolve-Path .\local.ini).Path
+```
+
+然后从这个终端启动程序。也可直接设置当前终端会话的 Key：
+
+```powershell
+$env:QUICK3D_MAP_TIANDITU_KEY = '你的天地图Key'
+```
+
+读取优先级如下：
+
+1. 非空环境变量 `QUICK3D_MAP_TIANDITU_KEY`。
+2. 环境变量 `QUICK3D_MAP_TIANDITU_CONFIG` 指定的 INI 文件，读取 `[tianditu]` 下的 `key`；指定后不会回退到默认文件。
+3. 自动查找的 `tianditu.local.ini`，同样读取 `[tianditu]` 下的 `key`。
+
+`tianditu.local.ini` 和根目录的 `local.ini` 均已加入 Git 忽略规则，实际 Key 不上传到仓库。修改配置后重启程序，无需重新编译。未提供有效 Key 时，联网地名搜索不可用；地图数据与离线名称查询仍按已有本地数据工作。
 
 ## 地图数据工具
 
