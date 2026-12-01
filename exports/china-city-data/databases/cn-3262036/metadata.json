@@ -1,0 +1,38 @@
+{
+  "key": "cn-3262036",
+  "name": "芜湖市",
+  "center": [
+    118.4277477,
+    31.3536127
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3262036.osm.pbf",
+  "source_bytes": 2194302,
+  "source_mtime_ns": 1793601430185647100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3262036.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 10438,
+    "tree_rows": 2,
+    "green_areas": 642,
+    "buildings": 2042,
+    "road_areas": 10,
+    "building_parts": 55
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1948,
+    "building_parts:height": 6,
+    "buildings:levels": 78,
+    "building_parts:missing_or_unparseable": 7,
+    "building_parts:levels": 42,
+    "buildings:height": 16
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 13189,
+  "elapsed_seconds": 7.7
+}

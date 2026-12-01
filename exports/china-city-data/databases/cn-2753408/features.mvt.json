@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 17059840,
+    "mtime_ns": 1793609940651308800
+  },
+  "features": 24207,
+  "tiles": 4281,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "通辽市 ᠲᠦᠩᠯᠢᠶᠣᠤ ᠬᠣᠲᠠ",
+  "license": "ODbL-1.0",
+  "index_bytes": 4415488,
+  "pack_bytes": 2064280,
+  "pack_sha256": "b63f2491fcc96592a3b1cd75df78c68e670af3b6832fd93cf96680009a4fef8a",
+  "elapsed_seconds": 8.5
+}

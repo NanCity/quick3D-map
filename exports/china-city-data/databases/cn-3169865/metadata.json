@@ -1,0 +1,52 @@
+{
+  "key": "cn-3169865",
+  "name": "南昌市",
+  "center": [
+    115.8997072,
+    28.6772901
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3169865.osm.pbf",
+  "source_bytes": 9903005,
+  "source_mtime_ns": 1793603094484755500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3169865.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 9981,
+    "roads": 53063,
+    "green_areas": 4141,
+    "buildings": 26510,
+    "road_areas": 443,
+    "building_parts": 29,
+    "tree_rows": 1607
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 25793,
+    "buildings:height": 140,
+    "building_parts:missing_or_unparseable": 8,
+    "buildings:levels": 577,
+    "building_parts:height": 10,
+    "building_parts:levels": 11
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 29925594,
+      "error": "invalid area (area_id=29925594)"
+    },
+    {
+      "type": "a",
+      "id": 35251678,
+      "error": "invalid area (area_id=35251678)"
+    }
+  ],
+  "database_features": 95774,
+  "elapsed_seconds": 167.7
+}

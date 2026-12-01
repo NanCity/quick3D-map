@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2248704,
+    "mtime_ns": 1793608796080966300
+  },
+  "features": 2812,
+  "tiles": 119,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "連江縣",
+  "license": "ODbL-1.0",
+  "index_bytes": 540672,
+  "pack_bytes": 207024,
+  "pack_sha256": "fb9fc24b495a833513dfe3a896818809deb8a0344f77e31621363a10868e41c8",
+  "elapsed_seconds": 2.7
+}

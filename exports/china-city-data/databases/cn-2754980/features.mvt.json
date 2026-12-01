@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 10219520,
+    "mtime_ns": 1793606487374692000
+  },
+  "features": 12452,
+  "tiles": 2688,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "黑河市",
+  "license": "ODbL-1.0",
+  "index_bytes": 2322432,
+  "pack_bytes": 1337337,
+  "pack_sha256": "b18ac114da89bb4f3694fcccf0baed89fea3825f0d7a001d6763b5f58c532a76",
+  "elapsed_seconds": 5.4
+}

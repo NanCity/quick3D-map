@@ -1,0 +1,36 @@
+{
+  "key": "cn-3308121",
+  "name": "舟山市",
+  "center": [
+    122.2030363,
+    29.9873344
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3308121.osm.pbf",
+  "source_bytes": 2528548,
+  "source_mtime_ns": 1793602166632616600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3308121.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 47,
+    "roads": 11903,
+    "green_areas": 1140,
+    "road_areas": 12,
+    "buildings": 5900,
+    "building_parts": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 5238,
+    "buildings:levels": 21,
+    "buildings:height": 641,
+    "building_parts:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 19004,
+  "elapsed_seconds": 8.5
+}

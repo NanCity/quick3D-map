@@ -1,0 +1,30 @@
+{
+  "key": "county-3285993",
+  "name": "侯马市",
+  "center": [
+    111.3657616,
+    35.6191208
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3285993.osm.pbf",
+  "source_bytes": 184567,
+  "source_mtime_ns": 1793603437404647900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3285993.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 759,
+    "buildings": 270,
+    "green_areas": 26
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 270
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1055,
+  "elapsed_seconds": 1.2
+}

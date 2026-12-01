@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 8056832,
+    "mtime_ns": 1793609337527259300
+  },
+  "features": 11517,
+  "tiles": 1768,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "铁岭市",
+  "license": "ODbL-1.0",
+  "index_bytes": 2121728,
+  "pack_bytes": 954521,
+  "pack_sha256": "5ebc37d1c7d954946cc3ded23c30c838807a99e093ee3cc08c4756963a0cd762",
+  "elapsed_seconds": 6.9
+}

@@ -1,0 +1,37 @@
+{
+  "key": "cn-3262334",
+  "name": "蚌埠市",
+  "center": [
+    117.3825673,
+    32.9176422
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3262334.osm.pbf",
+  "source_bytes": 1200775,
+  "source_mtime_ns": 1793602072938192000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3262334.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 35,
+    "roads": 7463,
+    "buildings": 2138,
+    "green_areas": 214,
+    "building_parts": 5,
+    "road_areas": 21
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2126,
+    "buildings:levels": 8,
+    "building_parts:missing_or_unparseable": 4,
+    "buildings:height": 4,
+    "building_parts:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 9876,
+  "elapsed_seconds": 3.7
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2297856,
+    "mtime_ns": 1793606138398602800
+  },
+  "features": 1880,
+  "tiles": 281,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "龙南市",
+  "license": "ODbL-1.0",
+  "index_bytes": 389120,
+  "pack_bytes": 261106,
+  "pack_sha256": "c51a83b3cb30b65e17dc216486738f83f529ab25ba47174cf20a8b3b33b7b338",
+  "elapsed_seconds": 6.0
+}

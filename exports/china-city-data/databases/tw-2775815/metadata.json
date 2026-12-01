@@ -1,0 +1,51 @@
+{
+  "key": "tw-2775815",
+  "name": "屏東縣",
+  "center": [
+    120.65530243990203,
+    22.390911699999997
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-2775815.osm.pbf",
+  "source_bytes": 11809165,
+  "source_mtime_ns": 1793599653982509500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-2775815.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 286,
+    "roads": 41649,
+    "buildings": 13511,
+    "green_areas": 1718,
+    "road_areas": 86,
+    "tree_rows": 176,
+    "building_parts": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 13136,
+    "buildings:levels": 367,
+    "building_parts:levels": 2,
+    "buildings:height": 8,
+    "building_parts:missing_or_unparseable": 9
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 611006278,
+      "error": "invalid area (area_id=611006278)"
+    },
+    {
+      "type": "a",
+      "id": 2557520126,
+      "error": "invalid area (area_id=2557520126)"
+    }
+  ],
+  "database_features": 57437,
+  "elapsed_seconds": 64.3
+}

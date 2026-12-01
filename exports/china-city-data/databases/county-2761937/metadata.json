@@ -1,0 +1,37 @@
+{
+  "key": "county-2761937",
+  "name": "龙井市",
+  "center": [
+    129.419447,
+    42.7644141
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2761937.osm.pbf",
+  "source_bytes": 1529188,
+  "source_mtime_ns": 1793604533768585600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2761937.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 343,
+    "roads": 4154,
+    "tree_rows": 32,
+    "buildings": 1042,
+    "green_areas": 1571,
+    "road_areas": 3,
+    "building_parts": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1040,
+    "buildings:levels": 2,
+    "building_parts:missing_or_unparseable": 1,
+    "building_parts:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7147,
+  "elapsed_seconds": 11.2
+}

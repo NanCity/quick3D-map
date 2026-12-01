@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2969600,
+    "mtime_ns": 1793610494989716700
+  },
+  "features": 3782,
+  "tiles": 247,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "绵竹市",
+  "license": "ODbL-1.0",
+  "index_bytes": 692224,
+  "pack_bytes": 306720,
+  "pack_sha256": "d46f9ff44fad0debc183f377b542f6c9f880cbbe0323fa1f0c57d898236e2db3",
+  "elapsed_seconds": 12.8
+}

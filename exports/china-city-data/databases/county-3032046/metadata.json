@@ -1,0 +1,32 @@
+{
+  "key": "county-3032046",
+  "name": "恩平市",
+  "center": [
+    112.3000145,
+    22.1861731
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3032046.osm.pbf",
+  "source_bytes": 917164,
+  "source_mtime_ns": 1793604299868633200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3032046.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 4424,
+    "buildings": 375,
+    "green_areas": 105,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 373,
+    "buildings:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4905,
+  "elapsed_seconds": 6.3
+}

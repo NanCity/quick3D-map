@@ -1,0 +1,33 @@
+{
+  "key": "cn-2710679",
+  "name": "克孜勒苏柯尔克孜自治州 قىزىلسۇ قىرغىز ئاپتونوم ئوبلاستى / قىزىلسۇۇ قىرعىز اپتونوم وبلاسى",
+  "center": [
+    74.63002313235017,
+    39.53167645
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2710679.osm.pbf",
+  "source_bytes": 2517312,
+  "source_mtime_ns": 1793603094359033500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2710679.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 4871,
+    "tree_rows": 7,
+    "buildings": 5259,
+    "green_areas": 70,
+    "road_areas": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 5259
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 10213,
+  "elapsed_seconds": 14.7
+}

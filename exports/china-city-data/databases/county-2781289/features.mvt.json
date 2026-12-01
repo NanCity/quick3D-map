@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 4284416,
+    "mtime_ns": 1793610442179217000
+  },
+  "features": 3850,
+  "tiles": 531,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "兴义市",
+  "license": "ODbL-1.0",
+  "index_bytes": 741376,
+  "pack_bytes": 485139,
+  "pack_sha256": "bad13734592a87ae2aaaf3679b65e641976d17c10915018f8e4d5b50b3e1d544",
+  "elapsed_seconds": 7.8
+}

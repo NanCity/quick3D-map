@@ -1,0 +1,35 @@
+{
+  "key": "county-3124222",
+  "name": "英德市",
+  "center": [
+    113.3962832,
+    24.2079886
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3124222.osm.pbf",
+  "source_bytes": 1830100,
+  "source_mtime_ns": 1793604403451810400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3124222.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 22,
+    "roads": 5636,
+    "buildings": 1387,
+    "green_areas": 628,
+    "tree_rows": 9,
+    "road_areas": 35
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 636,
+    "buildings:height": 743,
+    "buildings:levels": 8
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7717,
+  "elapsed_seconds": 9.2
+}

@@ -1,0 +1,35 @@
+{
+  "key": "county-3289422",
+  "name": "乐清市",
+  "center": [
+    120.9809977,
+    28.1164115
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3289422.osm.pbf",
+  "source_bytes": 1336503,
+  "source_mtime_ns": 1793604158084597100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3289422.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 10204,
+    "buildings": 1819,
+    "green_areas": 152,
+    "road_areas": 2,
+    "tree_rows": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1817,
+    "buildings:levels": 1,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 12186,
+  "elapsed_seconds": 14.8
+}

@@ -1,0 +1,35 @@
+{
+  "key": "cn-3016353",
+  "name": "榆林市",
+  "center": [
+    109.7290052,
+    38.2851459
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3016353.osm.pbf",
+  "source_bytes": 4494337,
+  "source_mtime_ns": 1793603284959759000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3016353.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 33,
+    "roads": 22833,
+    "buildings": 11363,
+    "road_areas": 15,
+    "green_areas": 353,
+    "tree_rows": 100
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 11304,
+    "buildings:levels": 45,
+    "buildings:height": 14
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 34697,
+  "elapsed_seconds": 37.6
+}

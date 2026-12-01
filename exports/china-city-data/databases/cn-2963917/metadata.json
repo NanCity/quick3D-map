@@ -1,0 +1,34 @@
+{
+  "key": "cn-2963917",
+  "name": "长治市",
+  "center": [
+    113.0992929,
+    36.1830167
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2963917.osm.pbf",
+  "source_bytes": 3562503,
+  "source_mtime_ns": 1793603168665184100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2963917.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 18708,
+    "tree_rows": 7,
+    "buildings": 4430,
+    "green_areas": 528,
+    "road_areas": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4400,
+    "buildings:levels": 30
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 23683,
+  "elapsed_seconds": 35.8
+}

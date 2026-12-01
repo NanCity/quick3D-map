@@ -1,0 +1,37 @@
+{
+  "key": "cn-206437",
+  "name": "佳木斯市",
+  "center": [
+    130.3747185,
+    46.8037423
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-206437.osm.pbf",
+  "source_bytes": 2489597,
+  "source_mtime_ns": 1793601430477264100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-206437.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 10,
+    "roads": 10689,
+    "green_areas": 669,
+    "buildings": 7021,
+    "road_areas": 22,
+    "tree_rows": 22,
+    "building_parts": 14
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7016,
+    "buildings:height": 1,
+    "building_parts:missing_or_unparseable": 14,
+    "buildings:levels": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 18447,
+  "elapsed_seconds": 10.4
+}

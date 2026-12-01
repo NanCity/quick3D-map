@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1392640,
+    "mtime_ns": 1793610306468130600
+  },
+  "features": 1962,
+  "tiles": 279,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "樟树市",
+  "license": "ODbL-1.0",
+  "index_bytes": 409600,
+  "pack_bytes": 162694,
+  "pack_sha256": "5ec0d8ca5f152e1f78450a7ebeec2b04c6b1f9f685e296c26094f4dbf3635aa9",
+  "elapsed_seconds": 2.5
+}

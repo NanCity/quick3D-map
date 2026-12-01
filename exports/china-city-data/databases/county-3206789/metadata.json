@@ -1,0 +1,36 @@
+{
+  "key": "county-3206789",
+  "name": "丹江口市",
+  "center": [
+    111.5070101,
+    32.5429981
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3206789.osm.pbf",
+  "source_bytes": 1593866,
+  "source_mtime_ns": 1793603328076793300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3206789.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 3908,
+    "green_areas": 98,
+    "buildings": 695,
+    "road_areas": 6,
+    "building_parts": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 691,
+    "buildings:levels": 2,
+    "building_parts:height": 2,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4710,
+  "elapsed_seconds": 6.9
+}

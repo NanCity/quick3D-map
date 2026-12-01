@@ -1,0 +1,34 @@
+{
+  "key": "county-4590513",
+  "name": "桐乡市",
+  "center": [
+    120.5610365,
+    30.6316971
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4590513.osm.pbf",
+  "source_bytes": 1680636,
+  "source_mtime_ns": 1793604236123819500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4590513.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 3,
+    "roads": 22485,
+    "buildings": 8526,
+    "green_areas": 66,
+    "road_areas": 4,
+    "tree_rows": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 8524,
+    "buildings:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 31087,
+  "elapsed_seconds": 32.5
+}

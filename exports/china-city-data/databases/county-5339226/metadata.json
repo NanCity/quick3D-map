@@ -1,0 +1,36 @@
+{
+  "key": "county-5339226",
+  "name": "景洪市",
+  "center": [
+    100.7983916,
+    22.0147814
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5339226.osm.pbf",
+  "source_bytes": 1254689,
+  "source_mtime_ns": 1793604204818087900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5339226.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 4519,
+    "green_areas": 79,
+    "buildings": 2251,
+    "road_areas": 21,
+    "building_parts": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1721,
+    "building_parts:missing_or_unparseable": 5,
+    "buildings:height": 6,
+    "buildings:levels": 524
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6877,
+  "elapsed_seconds": 12.8
+}

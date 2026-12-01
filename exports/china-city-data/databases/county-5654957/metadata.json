@@ -1,0 +1,32 @@
+{
+  "key": "county-5654957",
+  "name": "栖霞市",
+  "center": [
+    120.8266563,
+    37.3050586
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5654957.osm.pbf",
+  "source_bytes": 984772,
+  "source_mtime_ns": 1793603808574854000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5654957.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 10530,
+    "buildings": 564,
+    "road_areas": 3,
+    "green_areas": 109
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 563,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11206,
+  "elapsed_seconds": 4.8
+}

@@ -1,0 +1,45 @@
+{
+  "key": "cn-2707863",
+  "name": "海南藏族自治州 མཚོ་ལྷོ་བོད་རིགས་རང་སྐྱོང་ཁུལ།",
+  "center": [
+    100.4104353627466,
+    35.912245350000006
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2707863.osm.pbf",
+  "source_bytes": 13964204,
+  "source_mtime_ns": 1793601355555412900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2707863.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 5051,
+    "buildings": 3090,
+    "green_areas": 75,
+    "road_areas": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3089,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 4449498,
+      "error": "invalid area (area_id=4449498)"
+    },
+    {
+      "type": "a",
+      "id": 4449610,
+      "error": "invalid area (area_id=4449610)"
+    }
+  ],
+  "database_features": 8229,
+  "elapsed_seconds": 32.7
+}

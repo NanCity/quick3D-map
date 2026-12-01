@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2215936,
+    "mtime_ns": 1793610672742191200
+  },
+  "features": 2697,
+  "tiles": 486,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "枣阳市",
+  "license": "ODbL-1.0",
+  "index_bytes": 528384,
+  "pack_bytes": 278011,
+  "pack_sha256": "3b46ab602e5639dd3783a304fac90d98de4d5e87dbe1db6a7ce5061cca879fef",
+  "elapsed_seconds": 3.5
+}

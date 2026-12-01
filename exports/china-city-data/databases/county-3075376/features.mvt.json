@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1802240,
+    "mtime_ns": 1793610630972171600
+  },
+  "features": 1473,
+  "tiles": 259,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "武冈市",
+  "license": "ODbL-1.0",
+  "index_bytes": 307200,
+  "pack_bytes": 211752,
+  "pack_sha256": "4e4d8e182911687025cea88f0c2a479b40917095dd8ca82cf6dc133d33dd4cdc",
+  "elapsed_seconds": 2.3
+}

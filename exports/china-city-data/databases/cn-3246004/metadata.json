@@ -1,0 +1,35 @@
+{
+  "key": "cn-3246004",
+  "name": "阜阳市",
+  "center": [
+    115.8090001,
+    32.8926763
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3246004.osm.pbf",
+  "source_bytes": 2678881,
+  "source_mtime_ns": 1793601355578436100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3246004.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 14,
+    "roads": 24953,
+    "buildings": 9997,
+    "green_areas": 296,
+    "tree_rows": 1,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9975,
+    "buildings:levels": 18,
+    "buildings:height": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 35264,
+  "elapsed_seconds": 34.5
+}

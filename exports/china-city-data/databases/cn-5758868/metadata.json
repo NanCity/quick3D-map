@@ -1,0 +1,38 @@
+{
+  "key": "cn-5758868",
+  "name": "氹仔 Taipa",
+  "center": [
+    113.55839413439342,
+    22.152726350000002
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-5758868.osm.pbf",
+  "source_bytes": 1385945,
+  "source_mtime_ns": 1793602166777617400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-5758868.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 3213,
+    "buildings": 1206,
+    "green_areas": 382,
+    "building_parts": 221,
+    "road_areas": 10
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 576,
+    "buildings:height": 554,
+    "building_parts:height": 186,
+    "building_parts:levels": 32,
+    "buildings:levels": 76,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5034,
+  "elapsed_seconds": 3.1
+}

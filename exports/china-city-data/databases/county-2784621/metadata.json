@@ -1,0 +1,33 @@
+{
+  "key": "county-2784621",
+  "name": "文昌市",
+  "center": [
+    110.7932208,
+    19.5452604
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2784621.osm.pbf",
+  "source_bytes": 849188,
+  "source_mtime_ns": 1793604157978264100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2784621.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3063,
+    "buildings": 508,
+    "green_areas": 210,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 491,
+    "buildings:levels": 3,
+    "buildings:height": 14
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3783,
+  "elapsed_seconds": 6.3
+}

@@ -1,0 +1,31 @@
+{
+  "key": "county-2778808",
+  "name": "赤水市",
+  "center": [
+    105.6943443,
+    28.5928277
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2778808.osm.pbf",
+  "source_bytes": 373943,
+  "source_mtime_ns": 1793603773421329500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2778808.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1536,
+    "buildings": 132,
+    "green_areas": 44,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 132
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1715,
+  "elapsed_seconds": 2.4
+}

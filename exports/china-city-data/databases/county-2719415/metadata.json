@@ -1,0 +1,31 @@
+{
+  "key": "county-2719415",
+  "name": "弥勒市",
+  "center": [
+    103.4127023,
+    24.4139213
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2719415.osm.pbf",
+  "source_bytes": 605139,
+  "source_mtime_ns": 1793604435358160500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2719415.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2786,
+    "green_areas": 58,
+    "buildings": 361,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 361
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3206,
+  "elapsed_seconds": 5.8
+}

@@ -1,0 +1,45 @@
+{
+  "key": "cn-3484419",
+  "name": "湛江市",
+  "center": [
+    110.3548318,
+    21.2737079
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3484419.osm.pbf",
+  "source_bytes": 4010000,
+  "source_mtime_ns": 1793601985482460200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3484419.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 130,
+    "roads": 23018,
+    "buildings": 8243,
+    "green_areas": 681,
+    "road_areas": 33,
+    "building_parts": 4,
+    "tree_rows": 26
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 8148,
+    "buildings:levels": 75,
+    "buildings:height": 20,
+    "building_parts:missing_or_unparseable": 4
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 9464984,
+      "error": "invalid area (area_id=9464984)"
+    }
+  ],
+  "database_features": 32135,
+  "elapsed_seconds": 13.9
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 47677440,
+    "mtime_ns": 1793610073326798300
+  },
+  "features": 61292,
+  "tiles": 8015,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "日喀则市 གཞིས་ཀ་རྩེ་གྲོང་ཁྱེར།",
+  "license": "ODbL-1.0",
+  "index_bytes": 11137024,
+  "pack_bytes": 5065207,
+  "pack_sha256": "9ea50839a804a486bd185ad6a5f8b21bcb1b86d35971417cc9778e75e79ff162",
+  "elapsed_seconds": 38.3
+}

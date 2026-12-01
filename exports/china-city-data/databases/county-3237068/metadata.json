@@ -1,0 +1,32 @@
+{
+  "key": "county-3237068",
+  "name": "高平市",
+  "center": [
+    112.9229854,
+    35.7984314
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3237068.osm.pbf",
+  "source_bytes": 354693,
+  "source_mtime_ns": 1793604337516663100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3237068.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2258,
+    "buildings": 733,
+    "green_areas": 27,
+    "road_areas": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 732,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3026,
+  "elapsed_seconds": 4.5
+}

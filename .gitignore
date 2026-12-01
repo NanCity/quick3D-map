@@ -1,7 +1,6 @@
 build*/
 *.pro.user*
 .qmake.stash
-/exports/
 
 /.venv-data/
 **/__pycache__/
@@ -9,3 +8,36 @@ build*/
 
 # 本机天地图凭据不提交到版本库。
 tianditu.local.ini
+
+# exports 仅提交地图运行数据和来源说明，备份、日志及中间文件保留在本机。
+/exports/*
+!/exports/china-city-data/
+/exports/china-city-data/*
+!/exports/china-city-data/README.md
+!/exports/china-city-data/summary.json
+!/exports/china-city-data/databases/
+/exports/china-city-data/databases/*/*
+!/exports/china-city-data/databases/*/metadata.json
+!/exports/china-city-data/databases/*/summary.json
+!/exports/china-city-data/databases/*/features.mvt.json
+!/exports/china-city-data/databases/*/features.mvt.sqlite
+!/exports/china-city-data/databases/*/features.mvtpack
+!/exports/geofabrik-city-data/
+/exports/geofabrik-city-data/*
+!/exports/geofabrik-city-data/databases/
+/exports/geofabrik-city-data/databases/*/*
+!/exports/geofabrik-city-data/databases/*/metadata.json
+!/exports/geofabrik-city-data/databases/*/summary.json
+!/exports/geofabrik-city-data/databases/*/features.mvt.json
+!/exports/geofabrik-city-data/databases/*/features.mvt.sqlite
+!/exports/geofabrik-city-data/databases/*/features.mvtpack
+!/exports/full-city-data/
+/exports/full-city-data/*
+!/exports/full-city-data/README.md
+!/exports/full-city-data/*/
+/exports/full-city-data/*/*
+!/exports/full-city-data/*/metadata.json
+!/exports/full-city-data/*/summary.json
+!/exports/full-city-data/*/features.mvt.json
+!/exports/full-city-data/*/features.mvt.sqlite
+!/exports/full-city-data/*/features.mvtpack

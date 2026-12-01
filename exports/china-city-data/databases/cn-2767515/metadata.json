@@ -1,0 +1,36 @@
+{
+  "key": "cn-2767515",
+  "name": "铁岭市",
+  "center": [
+    123.8394899,
+    42.2895233
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2767515.osm.pbf",
+  "source_bytes": 1310516,
+  "source_mtime_ns": 1793601160249724300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2767515.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 8761,
+    "buildings": 2620,
+    "road_areas": 4,
+    "green_areas": 128,
+    "building_parts": 2,
+    "tree_rows": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2616,
+    "buildings:levels": 4,
+    "building_parts:missing_or_unparseable": 1,
+    "building_parts:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11517,
+  "elapsed_seconds": 9.1
+}

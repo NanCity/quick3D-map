@@ -1,0 +1,47 @@
+{
+  "key": "cn-3205802",
+  "name": "肇庆市",
+  "center": [
+    112.4603629,
+    23.0501661
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3205802.osm.pbf",
+  "source_bytes": 6945518,
+  "source_mtime_ns": 1793602970242201800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3205802.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 600,
+    "roads": 43280,
+    "buildings": 14989,
+    "green_areas": 1764,
+    "road_areas": 69,
+    "building_parts": 215,
+    "tree_rows": 163
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 14695,
+    "buildings:levels": 203,
+    "building_parts:levels": 99,
+    "building_parts:missing_or_unparseable": 113,
+    "buildings:height": 91,
+    "building_parts:height": 3
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 33749700,
+      "error": "invalid area (area_id=33749700)"
+    }
+  ],
+  "database_features": 61080,
+  "elapsed_seconds": 73.4
+}

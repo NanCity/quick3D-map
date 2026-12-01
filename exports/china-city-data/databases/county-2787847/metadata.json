@@ -1,0 +1,31 @@
+{
+  "key": "county-2787847",
+  "name": "华蓥市",
+  "center": [
+    106.775599,
+    30.3843078
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2787847.osm.pbf",
+  "source_bytes": 394712,
+  "source_mtime_ns": 1793604469541134500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2787847.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 650,
+    "buildings": 58,
+    "green_areas": 378,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 58
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1088,
+  "elapsed_seconds": 4.2
+}

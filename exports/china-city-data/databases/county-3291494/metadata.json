@@ -1,0 +1,33 @@
+{
+  "key": "county-3291494",
+  "name": "项城市",
+  "center": [
+    114.9031316,
+    33.4430697
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3291494.osm.pbf",
+  "source_bytes": 288838,
+  "source_mtime_ns": 1793603843290750300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3291494.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3012,
+    "green_areas": 110,
+    "buildings": 270,
+    "road_areas": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 94,
+    "buildings:height": 33,
+    "buildings:levels": 143
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3400,
+  "elapsed_seconds": 2.2
+}

@@ -1,0 +1,32 @@
+{
+  "key": "county-2751615",
+  "name": "沙湾市",
+  "center": [
+    85.6073385,
+    44.323653
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2751615.osm.pbf",
+  "source_bytes": 752195,
+  "source_mtime_ns": 1793603808598782900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2751615.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 2242,
+    "buildings": 1751,
+    "green_areas": 51,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1751
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4047,
+  "elapsed_seconds": 3.4
+}

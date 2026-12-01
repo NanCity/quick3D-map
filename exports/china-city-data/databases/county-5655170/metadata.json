@@ -1,0 +1,33 @@
+{
+  "key": "county-5655170",
+  "name": "平度市",
+  "center": [
+    119.9648885,
+    36.7534005
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5655170.osm.pbf",
+  "source_bytes": 1905157,
+  "source_mtime_ns": 1793604337443130000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5655170.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 38773,
+    "buildings": 901,
+    "green_areas": 143,
+    "tree_rows": 3,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 898,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 39821,
+  "elapsed_seconds": 29.9
+}

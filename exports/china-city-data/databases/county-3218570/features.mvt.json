@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 3346432,
+    "mtime_ns": 1793606297313540900
+  },
+  "features": 5026,
+  "tiles": 460,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "新沂市",
+  "license": "ODbL-1.0",
+  "index_bytes": 958464,
+  "pack_bytes": 338241,
+  "pack_sha256": "1329a85f9727819d8c3a72075bd9c24d16e5bc9fac074cf96f217ce8960a5e1e",
+  "elapsed_seconds": 5.0
+}

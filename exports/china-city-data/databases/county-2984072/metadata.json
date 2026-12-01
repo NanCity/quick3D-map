@@ -1,0 +1,33 @@
+{
+  "key": "county-2984072",
+  "name": "利川市",
+  "center": [
+    108.9322926,
+    30.2937431
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2984072.osm.pbf",
+  "source_bytes": 647844,
+  "source_mtime_ns": 1793603808648347500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2984072.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2157,
+    "tree_rows": 2,
+    "buildings": 155,
+    "green_areas": 426,
+    "road_areas": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 145,
+    "buildings:levels": 10
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2745,
+  "elapsed_seconds": 4.0
+}

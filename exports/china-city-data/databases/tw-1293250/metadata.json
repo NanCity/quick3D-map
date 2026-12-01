@@ -1,0 +1,67 @@
+{
+  "key": "tw-1293250",
+  "name": "臺北市",
+  "center": [
+    121.5636796,
+    25.0375198
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-1293250.osm.pbf",
+  "source_bytes": 35579308,
+  "source_mtime_ns": 1793599667136312200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-1293250.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 3389,
+    "roads": 66782,
+    "buildings": 78612,
+    "green_areas": 6317,
+    "building_parts": 12816,
+    "road_areas": 293,
+    "tree_rows": 1044
+  },
+  "building_height_quality": {
+    "buildings:height": 6045,
+    "buildings:levels": 20723,
+    "buildings:missing_or_unparseable": 51844,
+    "building_parts:levels": 12461,
+    "building_parts:missing_or_unparseable": 101,
+    "building_parts:height": 254
+  },
+  "geometry_errors": {
+    "RuntimeError": 5
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 9204595,
+      "error": "invalid area (area_id=9204595)"
+    },
+    {
+      "type": "a",
+      "id": 1320828766,
+      "error": "invalid area (area_id=1320828766)"
+    },
+    {
+      "type": "a",
+      "id": 1321423870,
+      "error": "invalid area (area_id=1321423870)"
+    },
+    {
+      "type": "a",
+      "id": 2459683970,
+      "error": "invalid area (area_id=2459683970)"
+    },
+    {
+      "type": "a",
+      "id": 2497981400,
+      "error": "invalid area (area_id=2497981400)"
+    }
+  ],
+  "database_features": 169253,
+  "elapsed_seconds": 322.9
+}

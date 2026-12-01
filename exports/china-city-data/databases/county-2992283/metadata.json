@@ -1,0 +1,30 @@
+{
+  "key": "county-2992283",
+  "name": "义马市",
+  "center": [
+    111.8661916,
+    34.7454924
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2992283.osm.pbf",
+  "source_bytes": 113832,
+  "source_mtime_ns": 1793603473610396800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2992283.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 381,
+    "green_areas": 11,
+    "buildings": 24
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 24
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 416,
+  "elapsed_seconds": 1.0
+}

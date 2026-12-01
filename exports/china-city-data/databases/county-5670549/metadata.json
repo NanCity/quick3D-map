@@ -1,0 +1,34 @@
+{
+  "key": "county-5670549",
+  "name": "泰兴市",
+  "center": [
+    120.0165362,
+    32.1684583
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5670549.osm.pbf",
+  "source_bytes": 1016223,
+  "source_mtime_ns": 1793604158031718000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5670549.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 13397,
+    "road_areas": 4,
+    "buildings": 2685,
+    "green_areas": 253
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2667,
+    "buildings:levels": 3,
+    "buildings:height": 15
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 16340,
+  "elapsed_seconds": 13.6
+}

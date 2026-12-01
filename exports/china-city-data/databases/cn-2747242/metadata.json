@@ -1,0 +1,37 @@
+{
+  "key": "cn-2747242",
+  "name": "巴音郭楞蒙古自治州 بايىنغولىن موڭغۇل ئاپتونوم ئوبلاستى",
+  "center": [
+    88.1093583711216,
+    39.60493005
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2747242.osm.pbf",
+  "source_bytes": 5052394,
+  "source_mtime_ns": 1793603004880878500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2747242.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 6,
+    "roads": 23580,
+    "buildings": 8571,
+    "road_areas": 21,
+    "green_areas": 475,
+    "tree_rows": 40,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7230,
+    "building_parts:missing_or_unparseable": 3,
+    "buildings:levels": 1340,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 32696,
+  "elapsed_seconds": 36.0
+}

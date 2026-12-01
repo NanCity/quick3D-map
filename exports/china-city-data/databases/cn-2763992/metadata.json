@@ -1,0 +1,52 @@
+{
+  "key": "cn-2763992",
+  "name": "长春市",
+  "center": [
+    125.3181675,
+    43.8844844
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2763992.osm.pbf",
+  "source_bytes": 5599838,
+  "source_mtime_ns": 1793603284921999400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2763992.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 782,
+    "roads": 45154,
+    "green_areas": 3488,
+    "buildings": 18894,
+    "road_areas": 104,
+    "building_parts": 7077,
+    "tree_rows": 841
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 13198,
+    "building_parts:levels": 4452,
+    "buildings:levels": 5207,
+    "buildings:height": 489,
+    "building_parts:height": 2407,
+    "building_parts:missing_or_unparseable": 218
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 33847982,
+      "error": "invalid area (area_id=33847982)"
+    },
+    {
+      "type": "a",
+      "id": 35181340,
+      "error": "invalid area (area_id=35181340)"
+    }
+  ],
+  "database_features": 76340,
+  "elapsed_seconds": 83.4
+}

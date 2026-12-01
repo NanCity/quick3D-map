@@ -1,0 +1,31 @@
+{
+  "key": "county-5654961",
+  "name": "海阳市",
+  "center": [
+    121.168464,
+    36.6884947
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5654961.osm.pbf",
+  "source_bytes": 1502862,
+  "source_mtime_ns": 1793604299974632700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5654961.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 17671,
+    "green_areas": 179,
+    "buildings": 705,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 705
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 18558,
+  "elapsed_seconds": 20.4
+}

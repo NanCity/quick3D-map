@@ -1,0 +1,37 @@
+{
+  "key": "cn-2785750",
+  "name": "凉山彝族自治州 ꆃꎭꆈꌠꊨꏦꏱꅉꍏ",
+  "center": [
+    102.09035002450256,
+    27.67610595
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2785750.osm.pbf",
+  "source_bytes": 14954321,
+  "source_mtime_ns": 1793602072819874600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2785750.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 3,
+    "roads": 61448,
+    "buildings": 3879,
+    "green_areas": 1811,
+    "road_areas": 18,
+    "tree_rows": 5,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3876,
+    "buildings:height": 2,
+    "buildings:levels": 1,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 67165,
+  "elapsed_seconds": 46.1
+}

@@ -1,0 +1,50 @@
+{
+  "key": "county-2748928",
+  "name": "阿克苏市",
+  "center": [
+    80.2581875,
+    41.1686701
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2748928.osm.pbf",
+  "source_bytes": 497868,
+  "source_mtime_ns": 1793604533751513500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2748928.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "building_parts": 2,
+    "buildings": 569,
+    "green_areas": 104,
+    "road_areas": 5,
+    "roads": 2000,
+    "tree_rows": 1,
+    "water_areas": 64,
+    "waterways": 114
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 569,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2859,
+  "elapsed_seconds": 4.9,
+  "water_data_version": 1,
+  "water_update": {
+    "counts": {
+      "waterways": 114,
+      "water_areas": 64
+    },
+    "geometry_errors": {},
+    "geometry_error_examples": [],
+    "source_timestamp_utc": "",
+    "completed_utc": "2026-11-27T08:36:08.896939+00:00",
+    "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2748928.osm.pbf",
+    "backup": "water-backup-99bd6c3587eb",
+    "unchanged_non_water_sha256": "133de7e0883f12134abaa265a5667dc2364c5570c37591030ba36358be9f5458"
+  }
+}

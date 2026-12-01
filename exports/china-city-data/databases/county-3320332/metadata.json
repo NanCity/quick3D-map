@@ -1,0 +1,36 @@
+{
+  "key": "county-3320332",
+  "name": "启东市",
+  "center": [
+    121.6509342,
+    31.7951489
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3320332.osm.pbf",
+  "source_bytes": 869248,
+  "source_mtime_ns": 1793604369648964500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3320332.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 53,
+    "roads": 8857,
+    "buildings": 2010,
+    "green_areas": 112,
+    "building_parts": 2,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1363,
+    "buildings:height": 636,
+    "buildings:levels": 11,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11037,
+  "elapsed_seconds": 8.8
+}

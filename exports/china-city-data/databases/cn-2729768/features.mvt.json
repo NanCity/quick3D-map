@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 10493952,
+    "mtime_ns": 1793610775101086500
+  },
+  "features": 6364,
+  "tiles": 1066,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "怒江傈僳族自治州 ꓠꓳ-ꓟꓵ ꓡꓲ-ꓢꓴ ꓫꓵꓽ ꓚꓲꓸ ꓛꓬꓽ ꓗꓪꓼ ꓫꓵꓽ ꓝꓳꓴ",
+  "license": "ODbL-1.0",
+  "index_bytes": 1257472,
+  "pack_bytes": 1242718,
+  "pack_sha256": "dd048e3927be7eccb46cd5b4aef1b882b58fb92e730c0838572acf14a724b942",
+  "elapsed_seconds": 5.7
+}

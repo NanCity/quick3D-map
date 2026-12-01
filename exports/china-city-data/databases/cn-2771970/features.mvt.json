@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 4354048,
+    "mtime_ns": 1793611884915172200
+  },
+  "features": 7277,
+  "tiles": 926,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "盘锦市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1392640,
+  "pack_bytes": 481822,
+  "pack_sha256": "2bdb53cd5b5a1374073de621e243e3b5ddb94c398054887c78eaa73be4041cfd",
+  "elapsed_seconds": 3.0
+}

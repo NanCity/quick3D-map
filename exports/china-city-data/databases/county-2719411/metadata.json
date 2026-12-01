@@ -1,0 +1,31 @@
+{
+  "key": "county-2719411",
+  "name": "开远市",
+  "center": [
+    103.2648414,
+    23.7165622
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2719411.osm.pbf",
+  "source_bytes": 368424,
+  "source_mtime_ns": 1793604435368166000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2719411.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1142,
+    "green_areas": 15,
+    "buildings": 378,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 378
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1536,
+  "elapsed_seconds": 3.2
+}

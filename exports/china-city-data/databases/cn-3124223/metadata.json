@@ -1,0 +1,37 @@
+{
+  "key": "cn-3124223",
+  "name": "清远市",
+  "center": [
+    113.0505994,
+    23.6832984
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3124223.osm.pbf",
+  "source_bytes": 5988357,
+  "source_mtime_ns": 1793602021554021700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3124223.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 86,
+    "roads": 23328,
+    "buildings": 3589,
+    "road_areas": 139,
+    "green_areas": 1492,
+    "tree_rows": 11,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2768,
+    "buildings:levels": 74,
+    "buildings:height": 747,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 28648,
+  "elapsed_seconds": 49.3
+}

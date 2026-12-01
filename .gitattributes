@@ -1,0 +1,2 @@
+exports/**/*.mvtpack filter=lfs diff=lfs merge=lfs -text
+exports/**/*.sqlite filter=lfs diff=lfs merge=lfs -text

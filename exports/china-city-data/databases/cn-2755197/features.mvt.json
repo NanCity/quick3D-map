@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 10129408,
+    "mtime_ns": 1793606057137647600
+  },
+  "features": 14782,
+  "tiles": 2085,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "大庆市",
+  "license": "ODbL-1.0",
+  "index_bytes": 2699264,
+  "pack_bytes": 1139524,
+  "pack_sha256": "107d5343d5c8c5b723313822698a5d61d5fa35403d2c9c0202b835e2ccfe1a87",
+  "elapsed_seconds": 10.6
+}

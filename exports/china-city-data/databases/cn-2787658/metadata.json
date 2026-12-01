@@ -1,0 +1,37 @@
+{
+  "key": "cn-2787658",
+  "name": "巴中市",
+  "center": [
+    106.7416618,
+    31.8689322
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2787658.osm.pbf",
+  "source_bytes": 2602146,
+  "source_mtime_ns": 1793601239087043100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2787658.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 12452,
+    "tree_rows": 2,
+    "buildings": 1640,
+    "green_areas": 424,
+    "road_areas": 14,
+    "building_parts": 23
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1496,
+    "buildings:levels": 142,
+    "building_parts:levels": 22,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 14555,
+  "elapsed_seconds": 15.5
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 14262272,
+    "mtime_ns": 1793606832941053300
+  },
+  "features": 22738,
+  "tiles": 728,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "乳山市",
+  "license": "ODbL-1.0",
+  "index_bytes": 3878912,
+  "pack_bytes": 1081587,
+  "pack_sha256": "0c84cd91b5bcaa39eda7df9a75c1e70cd2f1e4c43817dace4d266ab95280c39e",
+  "elapsed_seconds": 15.4
+}

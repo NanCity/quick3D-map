@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 23056384,
+    "mtime_ns": 1793612146551016000
+  },
+  "features": 32135,
+  "tiles": 2419,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "湛江市",
+  "license": "ODbL-1.0",
+  "index_bytes": 5644288,
+  "pack_bytes": 2176854,
+  "pack_sha256": "cc1f314fb12563f45a62b3e4fd5a2fc435718b1f26e974fd392a21c5b939b0dc",
+  "elapsed_seconds": 33.9
+}

@@ -1,0 +1,34 @@
+{
+  "key": "county-2785527",
+  "name": "康定市",
+  "center": [
+    101.9545581,
+    30.0002558
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2785527.osm.pbf",
+  "source_bytes": 1652218,
+  "source_mtime_ns": 1793603970255155400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2785527.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 4,
+    "roads": 5104,
+    "buildings": 2639,
+    "green_areas": 342,
+    "road_areas": 10,
+    "tree_rows": 26
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2628,
+    "buildings:levels": 11
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 8125,
+  "elapsed_seconds": 9.8
+}

@@ -1,0 +1,32 @@
+{
+  "key": "county-3221016",
+  "name": "兴平市",
+  "center": [
+    108.4830556,
+    34.2993736
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3221016.osm.pbf",
+  "source_bytes": 475275,
+  "source_mtime_ns": 1793604435288522100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3221016.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2893,
+    "tree_rows": 4,
+    "buildings": 758,
+    "green_areas": 1445,
+    "road_areas": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 758
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5106,
+  "elapsed_seconds": 5.3
+}

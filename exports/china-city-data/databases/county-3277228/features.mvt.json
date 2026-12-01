@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 3395584,
+    "mtime_ns": 1793610582933284200
+  },
+  "features": 2837,
+  "tiles": 389,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "福安市",
+  "license": "ODbL-1.0",
+  "index_bytes": 540672,
+  "pack_bytes": 370015,
+  "pack_sha256": "b421effcd147b01f21dee71cd2749416512059011a24c0fd7353cc5c9f3ab41a",
+  "elapsed_seconds": 7.1
+}

@@ -1,0 +1,30 @@
+{
+  "key": "county-3513344",
+  "name": "乐陵市",
+  "center": [
+    117.2135729,
+    37.7289733
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3513344.osm.pbf",
+  "source_bytes": 193741,
+  "source_mtime_ns": 1793604158043557800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3513344.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1111,
+    "buildings": 210,
+    "green_areas": 15
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 210
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1336,
+  "elapsed_seconds": 4.5
+}

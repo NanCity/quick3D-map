@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 12333056,
+    "mtime_ns": 1793609967320254400
+  },
+  "features": 17549,
+  "tiles": 2679,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "驻马店市",
+  "license": "ODbL-1.0",
+  "index_bytes": 3231744,
+  "pack_bytes": 1492297,
+  "pack_sha256": "a7871087fafadae0593c13ceece0a0c0899bd68d9369fec6e01b3cc14d30ab09",
+  "elapsed_seconds": 16.1
+}

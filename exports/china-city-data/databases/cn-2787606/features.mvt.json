@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 53927936,
+    "mtime_ns": 1793610419044967600
+  },
+  "features": 37990,
+  "tiles": 4701,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "广元市",
+  "license": "ODbL-1.0",
+  "index_bytes": 6995968,
+  "pack_bytes": 5440966,
+  "pack_sha256": "3fe108b38258c8fe95dc27f5994ccf3ec0042e03e8a4219a1ca2c67dad67b1ae",
+  "elapsed_seconds": 34.8
+}

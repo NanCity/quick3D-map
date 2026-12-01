@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 10280960,
+    "mtime_ns": 1793610448571998300
+  },
+  "features": 10234,
+  "tiles": 2059,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "双鸭山市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1904640,
+  "pack_bytes": 1199685,
+  "pack_sha256": "8ea4088a20499a12ff2530d49701dc80a470c1e0d343edb8600bb7392ae46ec8",
+  "elapsed_seconds": 5.2
+}

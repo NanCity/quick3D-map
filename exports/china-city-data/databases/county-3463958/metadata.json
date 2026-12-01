@@ -1,0 +1,36 @@
+{
+  "key": "county-3463958",
+  "name": "台山市",
+  "center": [
+    112.7884998,
+    22.2541202
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3463958.osm.pbf",
+  "source_bytes": 5581070,
+  "source_mtime_ns": 1793604691955574600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3463958.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 14492,
+    "green_areas": 1223,
+    "buildings": 4665,
+    "road_areas": 8,
+    "building_parts": 3,
+    "tree_rows": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4649,
+    "buildings:levels": 16,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 20394,
+  "elapsed_seconds": 31.8
+}

@@ -1,0 +1,33 @@
+{
+  "key": "county-3221113",
+  "name": "建德市",
+  "center": [
+    119.2749876,
+    29.4755882
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3221113.osm.pbf",
+  "source_bytes": 1831191,
+  "source_mtime_ns": 1793604435326521600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3221113.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 5299,
+    "buildings": 920,
+    "green_areas": 521,
+    "tree_rows": 2,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 920
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6745,
+  "elapsed_seconds": 12.9
+}

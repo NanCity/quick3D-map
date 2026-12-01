@@ -1,0 +1,35 @@
+{
+  "key": "cn-2967716",
+  "name": "汉中市",
+  "center": [
+    107.018889,
+    33.069049
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2967716.osm.pbf",
+  "source_bytes": 14129175,
+  "source_mtime_ns": 1793602345201695300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2967716.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 20,
+    "roads": 26563,
+    "buildings": 5494,
+    "green_areas": 58667,
+    "road_areas": 16,
+    "tree_rows": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 5484,
+    "buildings:height": 2,
+    "buildings:levels": 8
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 90765,
+  "elapsed_seconds": 63.4
+}

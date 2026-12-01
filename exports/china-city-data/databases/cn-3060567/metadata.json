@@ -1,0 +1,46 @@
+{
+  "key": "cn-3060567",
+  "name": "濮阳市",
+  "center": [
+    115.0234071,
+    35.7631348
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3060567.osm.pbf",
+  "source_bytes": 2880518,
+  "source_mtime_ns": 1793601320020743600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3060567.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 309,
+    "roads": 32174,
+    "buildings": 11333,
+    "road_areas": 14,
+    "green_areas": 283,
+    "building_parts": 71,
+    "tree_rows": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 11002,
+    "buildings:levels": 329,
+    "buildings:height": 2,
+    "building_parts:missing_or_unparseable": 70,
+    "building_parts:levels": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 37010826,
+      "error": "invalid area (area_id=37010826)"
+    }
+  ],
+  "database_features": 44195,
+  "elapsed_seconds": 21.1
+}

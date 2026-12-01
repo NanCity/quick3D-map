@@ -1,0 +1,35 @@
+{
+  "key": "county-3307447",
+  "name": "荣成市",
+  "center": [
+    122.482296,
+    37.1649467
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3307447.osm.pbf",
+  "source_bytes": 2522435,
+  "source_mtime_ns": 1793604502999010300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3307447.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 208,
+    "roads": 24880,
+    "tree_rows": 1163,
+    "green_areas": 2472,
+    "buildings": 19535,
+    "road_areas": 118
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 19523,
+    "buildings:levels": 11,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 48376,
+  "elapsed_seconds": 39.3
+}

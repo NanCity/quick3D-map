@@ -1,0 +1,35 @@
+{
+  "key": "cn-3245950",
+  "name": "亳州市",
+  "center": [
+    115.7730968,
+    33.8490794
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3245950.osm.pbf",
+  "source_bytes": 1156890,
+  "source_mtime_ns": 1793602072972054700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3245950.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 10616,
+    "buildings": 1380,
+    "green_areas": 101,
+    "building_parts": 2,
+    "tree_rows": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1368,
+    "buildings:levels": 8,
+    "buildings:height": 4,
+    "building_parts:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 12100,
+  "elapsed_seconds": 4.2
+}

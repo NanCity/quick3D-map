@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 12226560,
+    "mtime_ns": 1793610314951261900
+  },
+  "features": 9381,
+  "tiles": 783,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "江山市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1662976,
+  "pack_bytes": 1360671,
+  "pack_sha256": "59e95e6143dfc73a95210a9510af8b14392b4f641c4c8a8c38061fa299e07014",
+  "elapsed_seconds": 19.9
+}

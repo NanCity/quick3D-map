@@ -1,0 +1,37 @@
+{
+  "key": "cn-2773741",
+  "name": "贺州市",
+  "center": [
+    111.5618542,
+    24.4073814
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2773741.osm.pbf",
+  "source_bytes": 1904708,
+  "source_mtime_ns": 1793601897855741800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2773741.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 127,
+    "roads": 7912,
+    "buildings": 5779,
+    "green_areas": 452,
+    "road_areas": 38,
+    "tree_rows": 4,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 5752,
+    "buildings:height": 26,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 14313,
+  "elapsed_seconds": 8.4
+}

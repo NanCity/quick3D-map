@@ -1,0 +1,34 @@
+{
+  "key": "county-3233742",
+  "name": "兴宁市",
+  "center": [
+    115.7258,
+    24.1395197
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3233742.osm.pbf",
+  "source_bytes": 1435248,
+  "source_mtime_ns": 1793603649780857500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3233742.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 7,
+    "roads": 10946,
+    "tree_rows": 29,
+    "green_areas": 219,
+    "buildings": 826,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 813,
+    "buildings:levels": 13
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 12029,
+  "elapsed_seconds": 8.1
+}

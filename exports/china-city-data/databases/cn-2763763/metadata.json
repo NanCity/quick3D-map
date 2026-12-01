@@ -1,0 +1,31 @@
+{
+  "key": "cn-2763763",
+  "name": "白城市",
+  "center": [
+    122.8321329,
+    45.6180011
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2763763.osm.pbf",
+  "source_bytes": 1567672,
+  "source_mtime_ns": 1793601199329767700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2763763.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 10239,
+    "buildings": 1324,
+    "green_areas": 142,
+    "road_areas": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1324
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11716,
+  "elapsed_seconds": 9.2
+}

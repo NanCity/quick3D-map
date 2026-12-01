@@ -1,0 +1,76 @@
+{
+  "key": "cn-2971129",
+  "name": "商洛市",
+  "center": [
+    109.9378112,
+    33.8691156
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2971129.osm.pbf",
+  "source_bytes": 22455863,
+  "source_mtime_ns": 1793602345169700700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2971129.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 3,
+    "roads": 8878,
+    "tree_rows": 1,
+    "buildings": 6468,
+    "green_areas": 68059,
+    "road_areas": 10
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6468
+  },
+  "geometry_errors": {
+    "RuntimeError": 8
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 37167142,
+      "error": "invalid area (area_id=37167142)"
+    },
+    {
+      "type": "a",
+      "id": 43339743,
+      "error": "invalid area (area_id=43339743)"
+    },
+    {
+      "type": "a",
+      "id": 37278678,
+      "error": "invalid area (area_id=37278678)"
+    },
+    {
+      "type": "a",
+      "id": 37280226,
+      "error": "invalid area (area_id=37280226)"
+    },
+    {
+      "type": "a",
+      "id": 37282352,
+      "error": "invalid area (area_id=37282352)"
+    },
+    {
+      "type": "a",
+      "id": 37282836,
+      "error": "invalid area (area_id=37282836)"
+    },
+    {
+      "type": "a",
+      "id": 37282872,
+      "error": "invalid area (area_id=37282872)"
+    },
+    {
+      "type": "a",
+      "id": 37284148,
+      "error": "invalid area (area_id=37284148)"
+    }
+  ],
+  "database_features": 83419,
+  "elapsed_seconds": 72.7
+}

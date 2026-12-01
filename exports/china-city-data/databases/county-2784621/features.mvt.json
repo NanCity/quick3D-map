@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 3055616,
+    "mtime_ns": 1793606149513131100
+  },
+  "features": 3783,
+  "tiles": 555,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "文昌市",
+  "license": "ODbL-1.0",
+  "index_bytes": 704512,
+  "pack_bytes": 357697,
+  "pack_sha256": "307e4d8d26a4816378b9a545160da257911dd3eb7dc401b417ded93f2afcdd6c",
+  "elapsed_seconds": 8.3
+}

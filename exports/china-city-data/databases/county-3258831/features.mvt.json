@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2719744,
+    "mtime_ns": 1793605652852232900
+  },
+  "features": 4560,
+  "tiles": 542,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "潜江市",
+  "license": "ODbL-1.0",
+  "index_bytes": 843776,
+  "pack_bytes": 287106,
+  "pack_sha256": "7a9ce8ce44fa40cb545228a9aa2c71fb2a096ae529ddb788376b582999e5cf4e",
+  "elapsed_seconds": 4.0
+}

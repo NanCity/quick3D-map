@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 17264640,
+    "mtime_ns": 1793609335277940700
+  },
+  "features": 19670,
+  "tiles": 3103,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "吕梁市",
+  "license": "ODbL-1.0",
+  "index_bytes": 3657728,
+  "pack_bytes": 2017636,
+  "pack_sha256": "6e4fe51784a08f2bfcc3b1aaff12bfd2e9265964dfc69467023afc171cc09ec1",
+  "elapsed_seconds": 27.1
+}

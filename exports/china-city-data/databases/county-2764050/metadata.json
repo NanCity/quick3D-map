@@ -1,0 +1,31 @@
+{
+  "key": "county-2764050",
+  "name": "蛟河市",
+  "center": [
+    127.3357057,
+    43.7197211
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2764050.osm.pbf",
+  "source_bytes": 713710,
+  "source_mtime_ns": 1793603905789524200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2764050.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3403,
+    "buildings": 249,
+    "green_areas": 200,
+    "tree_rows": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 249
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3855,
+  "elapsed_seconds": 3.8
+}

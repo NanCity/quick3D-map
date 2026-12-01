@@ -1,0 +1,33 @@
+{
+  "key": "county-5672133",
+  "name": "江阴市",
+  "center": [
+    120.2809,
+    31.9216
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5672133.osm.pbf",
+  "source_bytes": 1335102,
+  "source_mtime_ns": 1793604299913632900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5672133.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 10941,
+    "buildings": 6217,
+    "green_areas": 115
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6213,
+    "buildings:levels": 2,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 17274,
+  "elapsed_seconds": 20.2
+}

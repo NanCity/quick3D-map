@@ -1,0 +1,32 @@
+{
+  "key": "county-2778809",
+  "name": "仁怀市",
+  "center": [
+    106.3975186,
+    27.7951367
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2778809.osm.pbf",
+  "source_bytes": 479239,
+  "source_mtime_ns": 1793603213770120700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2778809.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 2358,
+    "buildings": 210,
+    "green_areas": 40,
+    "road_areas": 12
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 210
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2621,
+  "elapsed_seconds": 2.4
+}

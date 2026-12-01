@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 4370432,
+    "mtime_ns": 1793607428929087400
+  },
+  "features": 7568,
+  "tiles": 700,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "东台市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1363968,
+  "pack_bytes": 450422,
+  "pack_sha256": "7b6a20e4b42112162857f976fff1c3f08be11c2c0d9d63010c4ed0db9444f935",
+  "elapsed_seconds": 10.8
+}

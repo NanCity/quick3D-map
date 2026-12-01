@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1368064,
+    "mtime_ns": 1793610515286230900
+  },
+  "features": 1950,
+  "tiles": 458,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "讷河市",
+  "license": "ODbL-1.0",
+  "index_bytes": 397312,
+  "pack_bytes": 178392,
+  "pack_sha256": "43f77a9413299d81fc36b4288bb4886506a72d78100ee5c3d4612728928cf385",
+  "elapsed_seconds": 3.2
+}

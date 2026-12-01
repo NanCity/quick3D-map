@@ -1,0 +1,35 @@
+{
+  "key": "cn-199127",
+  "name": "大兴安岭地区",
+  "center": [
+    124.64634534719443,
+    51.8388055
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-199127.osm.pbf",
+  "source_bytes": 3433951,
+  "source_mtime_ns": 1793603004835878300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-199127.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 5016,
+    "green_areas": 1232,
+    "buildings": 1883,
+    "building_parts": 1,
+    "road_areas": 12
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1882,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 8145,
+  "elapsed_seconds": 19.2
+}

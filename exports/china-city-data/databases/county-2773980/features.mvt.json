@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2117632,
+    "mtime_ns": 1793605869542277900
+  },
+  "features": 1978,
+  "tiles": 371,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "平果市",
+  "license": "ODbL-1.0",
+  "index_bytes": 417792,
+  "pack_bytes": 264344,
+  "pack_sha256": "bf1703fbaa84f1893d6dbc5ed1d1c972ac7f224931e4ff9a3e12147d75215c1b",
+  "elapsed_seconds": 3.1
+}

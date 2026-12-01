@@ -1,0 +1,30 @@
+{
+  "key": "county-3429711",
+  "name": "扬中市",
+  "center": [
+    119.7921913,
+    32.2375297
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3429711.osm.pbf",
+  "source_bytes": 795856,
+  "source_mtime_ns": 1793603970172520200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3429711.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2854,
+    "green_areas": 24,
+    "buildings": 16202
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 16202
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 19080,
+  "elapsed_seconds": 14.9
+}

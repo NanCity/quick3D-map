@@ -1,0 +1,50 @@
+{
+  "key": "cn-3486494",
+  "name": "泰安市",
+  "center": [
+    117.0809316,
+    36.2002968
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3486494.osm.pbf",
+  "source_bytes": 3805029,
+  "source_mtime_ns": 1793601355642738600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3486494.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 38,
+    "roads": 24570,
+    "tree_rows": 146,
+    "green_areas": 1733,
+    "buildings": 3777,
+    "road_areas": 133,
+    "building_parts": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3728,
+    "buildings:levels": 48,
+    "buildings:height": 1,
+    "building_parts:missing_or_unparseable": 11
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 39870425,
+      "error": "invalid area (area_id=39870425)"
+    },
+    {
+      "type": "a",
+      "id": 39870423,
+      "error": "invalid area (area_id=39870423)"
+    }
+  ],
+  "database_features": 30408,
+  "elapsed_seconds": 16.6
+}

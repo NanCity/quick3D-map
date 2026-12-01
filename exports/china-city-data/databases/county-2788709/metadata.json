@@ -1,0 +1,34 @@
+{
+  "key": "county-2788709",
+  "name": "射洪市",
+  "center": [
+    105.3845733,
+    30.8732461
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2788709.osm.pbf",
+  "source_bytes": 798751,
+  "source_mtime_ns": 1793604236055787800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2788709.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2465,
+    "tree_rows": 76,
+    "buildings": 1497,
+    "green_areas": 378,
+    "road_areas": 86
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1488,
+    "buildings:levels": 8,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4502,
+  "elapsed_seconds": 9.4
+}

@@ -1,0 +1,33 @@
+{
+  "key": "county-3411719",
+  "name": "永康市",
+  "center": [
+    120.0427838,
+    28.8918967
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3411719.osm.pbf",
+  "source_bytes": 794162,
+  "source_mtime_ns": 1793603772830659000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3411719.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 3139,
+    "buildings": 120,
+    "road_areas": 3,
+    "green_areas": 459,
+    "tree_rows": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 120
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3736,
+  "elapsed_seconds": 3.5
+}

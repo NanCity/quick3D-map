@@ -1,0 +1,38 @@
+{
+  "key": "cn-3307138",
+  "name": "银川市",
+  "center": [
+    106.2266569,
+    38.4871699
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3307138.osm.pbf",
+  "source_bytes": 2327881,
+  "source_mtime_ns": 1793601239278302800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3307138.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 52,
+    "roads": 12454,
+    "road_areas": 22,
+    "buildings": 8086,
+    "green_areas": 1365,
+    "building_parts": 5,
+    "tree_rows": 72
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 8044,
+    "building_parts:height": 2,
+    "buildings:levels": 24,
+    "buildings:height": 18,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 22056,
+  "elapsed_seconds": 16.9
+}

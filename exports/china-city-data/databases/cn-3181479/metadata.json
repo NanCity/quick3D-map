@@ -1,0 +1,34 @@
+{
+  "key": "cn-3181479",
+  "name": "三明市",
+  "center": [
+    117.634008,
+    26.2671531
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3181479.osm.pbf",
+  "source_bytes": 3004287,
+  "source_mtime_ns": 1793601281583084200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3181479.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 5,
+    "roads": 13394,
+    "buildings": 2511,
+    "road_areas": 18,
+    "green_areas": 561
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2474,
+    "buildings:levels": 28,
+    "buildings:height": 9
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 16489,
+  "elapsed_seconds": 16.9
+}

@@ -1,0 +1,38 @@
+{
+  "key": "cn-2782246",
+  "name": "贵阳市",
+  "center": [
+    106.7086936,
+    26.5878031
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2782246.osm.pbf",
+  "source_bytes": 3015147,
+  "source_mtime_ns": 1793601199274059800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2782246.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 19911,
+    "green_areas": 848,
+    "buildings": 4554,
+    "road_areas": 47,
+    "building_parts": 26,
+    "tree_rows": 12
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2773,
+    "buildings:levels": 1780,
+    "building_parts:levels": 7,
+    "building_parts:missing_or_unparseable": 16,
+    "building_parts:height": 3,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 25398,
+  "elapsed_seconds": 25.8
+}

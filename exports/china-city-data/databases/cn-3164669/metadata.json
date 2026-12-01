@@ -1,0 +1,38 @@
+{
+  "key": "cn-3164669",
+  "name": "池州市",
+  "center": [
+    117.4859885,
+    30.6671088
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3164669.osm.pbf",
+  "source_bytes": 1615482,
+  "source_mtime_ns": 1793601654107833600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3164669.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 187,
+    "roads": 5038,
+    "road_areas": 4,
+    "buildings": 1922,
+    "green_areas": 230,
+    "tree_rows": 1,
+    "building_parts": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1900,
+    "buildings:levels": 9,
+    "buildings:height": 13,
+    "building_parts:height": 4,
+    "building_parts:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7388,
+  "elapsed_seconds": 7.2
+}

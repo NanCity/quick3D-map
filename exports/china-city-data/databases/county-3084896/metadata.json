@@ -1,0 +1,31 @@
+{
+  "key": "county-3084896",
+  "name": "赤壁市",
+  "center": [
+    113.8951222,
+    29.72817
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3084896.osm.pbf",
+  "source_bytes": 570332,
+  "source_mtime_ns": 1793604533794656700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3084896.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1125,
+    "buildings": 43,
+    "green_areas": 69,
+    "road_areas": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 43
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1243,
+  "elapsed_seconds": 3.8
+}

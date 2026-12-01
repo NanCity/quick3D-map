@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 3141632,
+    "mtime_ns": 1793610568745615700
+  },
+  "features": 4540,
+  "tiles": 484,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "灵武市",
+  "license": "ODbL-1.0",
+  "index_bytes": 843776,
+  "pack_bytes": 329062,
+  "pack_sha256": "32b49d3c0588c1151f03b14d88197529262736771bce8d9ec745550d13fc8166",
+  "elapsed_seconds": 9.1
+}

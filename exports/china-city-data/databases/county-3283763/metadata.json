@@ -1,0 +1,32 @@
+{
+  "key": "county-3283763",
+  "name": "登封市",
+  "center": [
+    113.0444455,
+    34.4551772
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3283763.osm.pbf",
+  "source_bytes": 389777,
+  "source_mtime_ns": 1793603773462320200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3283763.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2110,
+    "buildings": 1737,
+    "road_areas": 2,
+    "green_areas": 56
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1727,
+    "buildings:height": 10
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3905,
+  "elapsed_seconds": 2.5
+}

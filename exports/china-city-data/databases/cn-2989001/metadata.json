@@ -1,0 +1,47 @@
+{
+  "key": "cn-2989001",
+  "name": "唐山市",
+  "center": [
+    118.1738712,
+    39.6295951
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2989001.osm.pbf",
+  "source_bytes": 12787244,
+  "source_mtime_ns": 1793602970200200000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2989001.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 240,
+    "roads": 77717,
+    "green_areas": 13355,
+    "buildings": 34091,
+    "road_areas": 245,
+    "building_parts": 293,
+    "tree_rows": 682
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 32948,
+    "buildings:height": 235,
+    "buildings:levels": 908,
+    "building_parts:missing_or_unparseable": 68,
+    "building_parts:levels": 202,
+    "building_parts:height": 23
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 36738352,
+      "error": "invalid area (area_id=36738352)"
+    }
+  ],
+  "database_features": 126623,
+  "elapsed_seconds": 207.0
+}

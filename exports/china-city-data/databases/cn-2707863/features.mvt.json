@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 8065024,
+    "mtime_ns": 1793610178556459100
+  },
+  "features": 8229,
+  "tiles": 2032,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "海南藏族自治州 མཚོ་ལྷོ་བོད་རིགས་རང་སྐྱོང་ཁུལ།",
+  "license": "ODbL-1.0",
+  "index_bytes": 1601536,
+  "pack_bytes": 1084115,
+  "pack_sha256": "09c5f9d78c80983ac14bc750e523ee31a1eac4a1e0badad4ee0dd2032cf7612e",
+  "elapsed_seconds": 4.3
+}

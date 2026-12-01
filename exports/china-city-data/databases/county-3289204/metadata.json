@@ -1,0 +1,31 @@
+{
+  "key": "county-3289204",
+  "name": "龙泉市",
+  "center": [
+    119.1367968,
+    28.0765137
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3289204.osm.pbf",
+  "source_bytes": 1570696,
+  "source_mtime_ns": 1793603874602762400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3289204.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1800,
+    "buildings": 124,
+    "green_areas": 1416,
+    "tree_rows": 7
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 124
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3347,
+  "elapsed_seconds": 7.1
+}

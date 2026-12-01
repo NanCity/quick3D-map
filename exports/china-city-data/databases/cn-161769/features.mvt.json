@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 37203968,
+    "mtime_ns": 1793607925743172200
+  },
+  "features": 37439,
+  "tiles": 9103,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "呼伦贝尔市 ᠬᠥᠯᠥᠨ ᠪᠤᠶᠢᠷ",
+  "license": "ODbL-1.0",
+  "index_bytes": 7073792,
+  "pack_bytes": 5109129,
+  "pack_sha256": "feba32da268ef433b3e25fa38f90959920a0bf7ce1db677c7582c83b52b8ee0d",
+  "elapsed_seconds": 28.5
+}

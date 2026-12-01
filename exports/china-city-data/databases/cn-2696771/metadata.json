@@ -1,0 +1,46 @@
+{
+  "key": "cn-2696771",
+  "name": "平凉市",
+  "center": [
+    106.6608107,
+    35.5432
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2696771.osm.pbf",
+  "source_bytes": 4571790,
+  "source_mtime_ns": 1793603132340072700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2696771.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 33,
+    "roads": 22998,
+    "tree_rows": 90,
+    "buildings": 7402,
+    "green_areas": 2712,
+    "road_areas": 31,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7386,
+    "buildings:height": 3,
+    "buildings:levels": 13,
+    "building_parts:height": 2,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 35915062,
+      "error": "invalid area (area_id=35915062)"
+    }
+  ],
+  "database_features": 33269,
+  "elapsed_seconds": 39.3
+}

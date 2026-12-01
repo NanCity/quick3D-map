@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1978368,
+    "mtime_ns": 1793606628579326400
+  },
+  "features": 2318,
+  "tiles": 156,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "东兴市",
+  "license": "ODbL-1.0",
+  "index_bytes": 462848,
+  "pack_bytes": 191835,
+  "pack_sha256": "3e94e6969cb0877c48a8ee2d61fbba5ce5bba65eff9a8c4f2402d889089161a0",
+  "elapsed_seconds": 3.7
+}

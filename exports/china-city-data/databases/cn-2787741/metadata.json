@@ -1,0 +1,38 @@
+{
+  "key": "cn-2787741",
+  "name": "达州市",
+  "center": [
+    107.4629791,
+    31.2101038
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2787741.osm.pbf",
+  "source_bytes": 5130892,
+  "source_mtime_ns": 1793603310587279700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2787741.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 7,
+    "roads": 18412,
+    "green_areas": 6721,
+    "buildings": 5293,
+    "building_parts": 114,
+    "road_areas": 18
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4695,
+    "buildings:levels": 596,
+    "building_parts:levels": 94,
+    "buildings:height": 2,
+    "building_parts:height": 1,
+    "building_parts:missing_or_unparseable": 19
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 30565,
+  "elapsed_seconds": 30.2
+}

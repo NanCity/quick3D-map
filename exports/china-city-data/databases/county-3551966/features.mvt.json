@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1445888,
+    "mtime_ns": 1793610374339159800
+  },
+  "features": 2291,
+  "tiles": 217,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "高碑店市",
+  "license": "ODbL-1.0",
+  "index_bytes": 442368,
+  "pack_bytes": 143613,
+  "pack_sha256": "f50d82b9386707c28df5d0c00e848f49fc4d5de970aecc8a94b4d4abe3fb2a35",
+  "elapsed_seconds": 1.4
+}

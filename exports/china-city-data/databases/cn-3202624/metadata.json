@@ -1,0 +1,37 @@
+{
+  "key": "cn-3202624",
+  "name": "湘潭市",
+  "center": [
+    112.9388078,
+    27.8328352
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3202624.osm.pbf",
+  "source_bytes": 2251918,
+  "source_mtime_ns": 1793601897984742200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3202624.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 6,
+    "roads": 8732,
+    "buildings": 6280,
+    "green_areas": 1054,
+    "road_areas": 30,
+    "tree_rows": 34,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6162,
+    "buildings:levels": 37,
+    "buildings:height": 81,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 16139,
+  "elapsed_seconds": 9.7
+}

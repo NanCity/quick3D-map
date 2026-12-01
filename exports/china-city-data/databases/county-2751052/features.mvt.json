@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1974272,
+    "mtime_ns": 1793607000032021600
+  },
+  "features": 2453,
+  "tiles": 595,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "博乐市",
+  "license": "ODbL-1.0",
+  "index_bytes": 503808,
+  "pack_bytes": 269401,
+  "pack_sha256": "7ef797fa324a0730730f0173f157d7342fc9f00473e43b8db93e89880e8fa030",
+  "elapsed_seconds": 3.2
+}

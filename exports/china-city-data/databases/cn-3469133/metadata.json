@@ -1,0 +1,39 @@
+{
+  "key": "cn-3469133",
+  "name": "青岛市",
+  "center": [
+    120.3777659,
+    36.0663249
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3469133.osm.pbf",
+  "source_bytes": 8703315,
+  "source_mtime_ns": 1793603168560038200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3469133.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 367,
+    "roads": 95722,
+    "green_areas": 3098,
+    "buildings": 26138,
+    "road_areas": 150,
+    "building_parts": 259,
+    "tree_rows": 178
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 20558,
+    "buildings:height": 328,
+    "buildings:levels": 5252,
+    "building_parts:missing_or_unparseable": 7,
+    "building_parts:levels": 104,
+    "building_parts:height": 148
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 125912,
+  "elapsed_seconds": 179.9
+}

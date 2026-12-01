@@ -1,0 +1,31 @@
+{
+  "key": "cn-2992284",
+  "name": "三门峡市",
+  "center": [
+    111.1908398,
+    34.7678842
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2992284.osm.pbf",
+  "source_bytes": 2505469,
+  "source_mtime_ns": 1793601319969711500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2992284.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 7283,
+    "green_areas": 2895,
+    "buildings": 1670,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1670
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11852,
+  "elapsed_seconds": 11.1
+}

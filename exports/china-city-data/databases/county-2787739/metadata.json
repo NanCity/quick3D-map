@@ -1,0 +1,31 @@
+{
+  "key": "county-2787739",
+  "name": "万源市",
+  "center": [
+    108.0359623,
+    32.0716413
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2787739.osm.pbf",
+  "source_bytes": 543250,
+  "source_mtime_ns": 1793603808590088000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2787739.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 2132,
+    "green_areas": 47,
+    "buildings": 187
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 187
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2367,
+  "elapsed_seconds": 2.5
+}

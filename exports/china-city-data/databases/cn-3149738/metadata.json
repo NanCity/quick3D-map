@@ -1,0 +1,37 @@
+{
+  "key": "cn-3149738",
+  "name": "湖州市",
+  "center": [
+    120.0851114,
+    30.8942995
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3149738.osm.pbf",
+  "source_bytes": 3876299,
+  "source_mtime_ns": 1793601898087341200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3149738.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 483,
+    "roads": 22303,
+    "tree_rows": 12,
+    "green_areas": 768,
+    "buildings": 13623,
+    "road_areas": 8,
+    "building_parts": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 13612,
+    "buildings:levels": 10,
+    "building_parts:missing_or_unparseable": 2,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 37199,
+  "elapsed_seconds": 17.7
+}

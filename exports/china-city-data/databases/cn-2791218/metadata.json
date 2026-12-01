@@ -1,0 +1,37 @@
+{
+  "key": "cn-2791218",
+  "name": "自贡市",
+  "center": [
+    104.7761224,
+    29.3419256
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2791218.osm.pbf",
+  "source_bytes": 3398279,
+  "source_mtime_ns": 1793602021514029200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2791218.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2291,
+    "roads": 14429,
+    "buildings": 10514,
+    "green_areas": 3054,
+    "road_areas": 798,
+    "tree_rows": 40,
+    "building_parts": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9863,
+    "buildings:levels": 553,
+    "buildings:height": 98,
+    "building_parts:missing_or_unparseable": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 31130,
+  "elapsed_seconds": 17.0
+}

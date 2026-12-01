@@ -1,0 +1,36 @@
+{
+  "key": "county-2708757",
+  "name": "格尔木市",
+  "center": [
+    94.9026289,
+    36.4011402
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2708757.osm.pbf",
+  "source_bytes": 1512297,
+  "source_mtime_ns": 1793603874655339400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2708757.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 192,
+    "roads": 5529,
+    "buildings": 6532,
+    "green_areas": 77,
+    "road_areas": 4,
+    "tree_rows": 21,
+    "building_parts": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6163,
+    "building_parts:missing_or_unparseable": 4,
+    "buildings:levels": 369
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 12359,
+  "elapsed_seconds": 10.2
+}

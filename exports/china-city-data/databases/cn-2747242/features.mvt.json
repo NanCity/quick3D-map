@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 25776128,
+    "mtime_ns": 1793606474000751900
+  },
+  "features": 32696,
+  "tiles": 9187,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "巴音郭楞蒙古自治州 بايىنغولىن موڭغۇل ئاپتونوم ئوبلاستى",
+  "license": "ODbL-1.0",
+  "index_bytes": 6365184,
+  "pack_bytes": 3689593,
+  "pack_sha256": "46d1d34ef756d1f36fba80eafac669997c3795fc3c18ab1547999c5bc68a373b",
+  "elapsed_seconds": 25.7
+}

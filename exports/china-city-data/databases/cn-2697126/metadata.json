@@ -1,0 +1,37 @@
+{
+  "key": "cn-2697126",
+  "name": "陇南市",
+  "center": [
+    104.9572932,
+    33.3721445
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2697126.osm.pbf",
+  "source_bytes": 9880273,
+  "source_mtime_ns": 1793603217492163000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2697126.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 39,
+    "roads": 26355,
+    "buildings": 7806,
+    "road_areas": 9,
+    "green_areas": 4463,
+    "building_parts": 1,
+    "tree_rows": 27
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7795,
+    "buildings:levels": 2,
+    "buildings:height": 9,
+    "building_parts:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 38700,
+  "elapsed_seconds": 51.8
+}

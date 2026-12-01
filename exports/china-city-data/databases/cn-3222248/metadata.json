@@ -1,0 +1,39 @@
+{
+  "key": "cn-3222248",
+  "name": "宣城市",
+  "center": [
+    118.7540167,
+    30.9412541
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3222248.osm.pbf",
+  "source_bytes": 3536768,
+  "source_mtime_ns": 1793601548514174600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3222248.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 180,
+    "roads": 11093,
+    "buildings": 3158,
+    "green_areas": 584,
+    "road_areas": 15,
+    "building_parts": 10,
+    "tree_rows": 42
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3033,
+    "buildings:levels": 122,
+    "buildings:height": 3,
+    "building_parts:missing_or_unparseable": 5,
+    "building_parts:levels": 3,
+    "building_parts:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 15082,
+  "elapsed_seconds": 14.3
+}

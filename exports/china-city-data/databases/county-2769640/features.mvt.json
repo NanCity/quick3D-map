@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 851968,
+    "mtime_ns": 1793610367736162500
+  },
+  "features": 1148,
+  "tiles": 179,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "灯塔市",
+  "license": "ODbL-1.0",
+  "index_bytes": 249856,
+  "pack_bytes": 98812,
+  "pack_sha256": "5982bd5ff2fbf939ea42c3b85e3e50b56ddc521a510ba7c0a5e258d3a6205914",
+  "elapsed_seconds": 1.7
+}

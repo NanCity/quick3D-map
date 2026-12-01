@@ -1,0 +1,32 @@
+{
+  "key": "county-9068418",
+  "name": "阿拉山口市",
+  "center": [
+    82.5669384,
+    45.1707258
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-9068418.osm.pbf",
+  "source_bytes": 144035,
+  "source_mtime_ns": 1793603364042805700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-9068418.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 329,
+    "tree_rows": 4,
+    "green_areas": 28,
+    "buildings": 162,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 162
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 525,
+  "elapsed_seconds": 0.7
+}

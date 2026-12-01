@@ -1,0 +1,37 @@
+{
+  "key": "county-2758644",
+  "name": "抚远市",
+  "center": [
+    134.2891391,
+    48.3560283
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2758644.osm.pbf",
+  "source_bytes": 814778,
+  "source_mtime_ns": 1793603843396287900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2758644.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 10,
+    "roads": 2246,
+    "tree_rows": 17,
+    "buildings": 3520,
+    "road_areas": 12,
+    "green_areas": 239,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3516,
+    "buildings:height": 1,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6045,
+  "elapsed_seconds": 4.8
+}

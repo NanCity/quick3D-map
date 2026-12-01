@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 4890624,
+    "mtime_ns": 1793610325146458300
+  },
+  "features": 4173,
+  "tiles": 639,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "恩施市",
+  "license": "ODbL-1.0",
+  "index_bytes": 823296,
+  "pack_bytes": 549142,
+  "pack_sha256": "b16c2e6366ca63283498de1cf00a23393ea7f4fa437cd3f2c94d311aec4b4954",
+  "elapsed_seconds": 6.3
+}

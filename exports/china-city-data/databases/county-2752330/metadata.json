@@ -1,0 +1,33 @@
+{
+  "key": "county-2752330",
+  "name": "阿勒泰市",
+  "center": [
+    88.1291701,
+    47.8257562
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2752330.osm.pbf",
+  "source_bytes": 608035,
+  "source_mtime_ns": 1793604267713470100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2752330.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2289,
+    "tree_rows": 2,
+    "buildings": 2107,
+    "green_areas": 115,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 568,
+    "buildings:levels": 1539
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4514,
+  "elapsed_seconds": 5.7
+}

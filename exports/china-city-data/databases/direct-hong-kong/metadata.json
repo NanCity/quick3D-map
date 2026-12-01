@@ -1,0 +1,72 @@
+{
+  "key": "direct-hong-kong",
+  "name": "香港",
+  "center": [
+    114.1582831,
+    22.2818333
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\hong-kong\\hong-kong-261101.osm.pbf",
+  "source_bytes": 37821534,
+  "source_mtime_ns": 1793599287917210300,
+  "source_timestamp_utc": "2026-11-01T21:21:36Z",
+  "license": "ODbL-1.0",
+  "boundary": null,
+  "boundary_policy": "provider extract extent",
+  "boundary_repaired": false,
+  "id_policy": "original",
+  "counts": {
+    "tree_points": 5531,
+    "roads": 186321,
+    "green_areas": 23945,
+    "building_parts": 3391,
+    "buildings": 119561,
+    "road_areas": 310,
+    "tree_rows": 1898
+  },
+  "building_height_quality": {
+    "building_parts:height": 885,
+    "buildings:levels": 56103,
+    "buildings:height": 1946,
+    "buildings:missing_or_unparseable": 61512,
+    "building_parts:levels": 2062,
+    "building_parts:missing_or_unparseable": 444
+  },
+  "geometry_errors": {
+    "RuntimeError": 6
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 463205406,
+      "error": "invalid area (area_id=463205406)"
+    },
+    {
+      "type": "a",
+      "id": 1080029764,
+      "error": "invalid area (area_id=1080029764)"
+    },
+    {
+      "type": "a",
+      "id": 2335091658,
+      "error": "invalid area (area_id=2335091658)"
+    },
+    {
+      "type": "a",
+      "id": 2691999724,
+      "error": "invalid area (area_id=2691999724)"
+    },
+    {
+      "type": "a",
+      "id": 2771504474,
+      "error": "invalid area (area_id=2771504474)"
+    },
+    {
+      "type": "a",
+      "id": 2828182072,
+      "error": "invalid area (area_id=2828182072)"
+    }
+  ],
+  "database_features": 340957,
+  "elapsed_seconds": 873.7
+}

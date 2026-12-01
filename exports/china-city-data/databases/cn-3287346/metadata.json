@@ -1,0 +1,67 @@
+{
+  "key": "cn-3287346",
+  "name": "广州市",
+  "center": [
+    113.2589581,
+    23.1288429
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3287346.osm.pbf",
+  "source_bytes": 20283506,
+  "source_mtime_ns": 1793603285150383100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3287346.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 5524,
+    "roads": 129718,
+    "green_areas": 4434,
+    "buildings": 74113,
+    "building_parts": 806,
+    "road_areas": 426,
+    "tree_rows": 777
+  },
+  "building_height_quality": {
+    "buildings:levels": 8907,
+    "buildings:missing_or_unparseable": 64404,
+    "building_parts:missing_or_unparseable": 226,
+    "buildings:height": 802,
+    "building_parts:height": 169,
+    "building_parts:levels": 411
+  },
+  "geometry_errors": {
+    "RuntimeError": 5
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 39310869,
+      "error": "invalid area (area_id=39310869)"
+    },
+    {
+      "type": "a",
+      "id": 38451933,
+      "error": "invalid area (area_id=38451933)"
+    },
+    {
+      "type": "a",
+      "id": 31015702,
+      "error": "invalid area (area_id=31015702)"
+    },
+    {
+      "type": "a",
+      "id": 40739897,
+      "error": "invalid area (area_id=40739897)"
+    },
+    {
+      "type": "a",
+      "id": 42715945,
+      "error": "invalid area (area_id=42715945)"
+    }
+  ],
+  "database_features": 215798,
+  "elapsed_seconds": 363.2
+}

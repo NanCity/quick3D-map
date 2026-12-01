@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2678784,
+    "mtime_ns": 1793610335901722400
+  },
+  "features": 3260,
+  "tiles": 390,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "宜城市",
+  "license": "ODbL-1.0",
+  "index_bytes": 626688,
+  "pack_bytes": 302520,
+  "pack_sha256": "858fe385becb28dcc20a163930edb8380c28c8b4b8433faf138b764838832d01",
+  "elapsed_seconds": 4.2
+}

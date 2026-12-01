@@ -1,0 +1,32 @@
+{
+  "key": "county-2144973",
+  "name": "平泉市",
+  "center": [
+    118.6892901,
+    41.0058155
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2144973.osm.pbf",
+  "source_bytes": 221682,
+  "source_mtime_ns": 1793603508951441400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2144973.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 770,
+    "buildings": 77,
+    "green_areas": 42,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 72,
+    "buildings:levels": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 893,
+  "elapsed_seconds": 1.1
+}

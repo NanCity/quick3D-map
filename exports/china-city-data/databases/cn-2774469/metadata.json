@@ -1,0 +1,39 @@
+{
+  "key": "cn-2774469",
+  "name": "柳州市",
+  "center": [
+    109.4239676,
+    24.3284746
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2774469.osm.pbf",
+  "source_bytes": 4735697,
+  "source_mtime_ns": 1793601239115180400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2774469.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 77,
+    "roads": 28030,
+    "green_areas": 1061,
+    "buildings": 7902,
+    "road_areas": 73,
+    "building_parts": 19,
+    "tree_rows": 28
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7804,
+    "building_parts:missing_or_unparseable": 8,
+    "buildings:levels": 81,
+    "buildings:height": 17,
+    "building_parts:levels": 8,
+    "building_parts:height": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 37190,
+  "elapsed_seconds": 34.9
+}

@@ -1,0 +1,50 @@
+{
+  "key": "cn-2983923",
+  "name": "宜昌市",
+  "center": [
+    111.2803512,
+    30.6941332
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2983923.osm.pbf",
+  "source_bytes": 6053606,
+  "source_mtime_ns": 1793601160164724100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2983923.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 41,
+    "roads": 27200,
+    "buildings": 16970,
+    "green_areas": 1745,
+    "road_areas": 59,
+    "building_parts": 5,
+    "tree_rows": 34
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 16308,
+    "buildings:height": 620,
+    "buildings:levels": 42,
+    "building_parts:missing_or_unparseable": 5
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 36418307,
+      "error": "invalid area (area_id=36418307)"
+    },
+    {
+      "type": "a",
+      "id": 42073141,
+      "error": "invalid area (area_id=42073141)"
+    }
+  ],
+  "database_features": 46054,
+  "elapsed_seconds": 51.7
+}

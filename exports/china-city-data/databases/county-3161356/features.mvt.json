@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 339968,
+    "mtime_ns": 1793605939538543300
+  },
+  "features": 404,
+  "tiles": 90,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "津市市",
+  "license": "ODbL-1.0",
+  "index_bytes": 114688,
+  "pack_bytes": 44065,
+  "pack_sha256": "4623c5d0f616f13d9864040cd0515b51988bceb5800fd6283b876f9904e5c3b4",
+  "elapsed_seconds": 0.5
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 5894144,
+    "mtime_ns": 1793607519177571200
+  },
+  "features": 7515,
+  "tiles": 1289,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "神木市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1433600,
+  "pack_bytes": 692369,
+  "pack_sha256": "60e376a6718fe1f455a0a24e233675c5349ac71acbdf9d3b7dbf18206cee0611",
+  "elapsed_seconds": 12.0
+}

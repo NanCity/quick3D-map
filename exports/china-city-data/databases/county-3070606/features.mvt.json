@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1560576,
+    "mtime_ns": 1793606289119657500
+  },
+  "features": 1465,
+  "tiles": 273,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "涟源市",
+  "license": "ODbL-1.0",
+  "index_bytes": 294912,
+  "pack_bytes": 188532,
+  "pack_sha256": "80c1cbb76fd65696c4e8ebd880e9dcb0efa6ee69a76aecef30f7056f3b46ac4a",
+  "elapsed_seconds": 2.0
+}

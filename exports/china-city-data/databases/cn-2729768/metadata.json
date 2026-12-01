@@ -1,0 +1,36 @@
+{
+  "key": "cn-2729768",
+  "name": "怒江傈僳族自治州 ꓠꓳ-ꓟꓵ ꓡꓲ-ꓢꓴ ꓫꓵꓽ ꓚꓲꓸ ꓛꓬꓽ ꓗꓪꓼ ꓫꓵꓽ ꓝꓳꓴ",
+  "center": [
+    99.04505301141292,
+    26.974921600000002
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2729768.osm.pbf",
+  "source_bytes": 2093542,
+  "source_mtime_ns": 1793601654178647200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2729768.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 4307,
+    "buildings": 1836,
+    "green_areas": 205,
+    "road_areas": 7,
+    "building_parts": 5,
+    "tree_rows": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1830,
+    "buildings:levels": 6,
+    "building_parts:missing_or_unparseable": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6364,
+  "elapsed_seconds": 7.8
+}

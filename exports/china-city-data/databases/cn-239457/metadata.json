@@ -1,0 +1,36 @@
+{
+  "key": "cn-239457",
+  "name": "博尔塔拉蒙古自治州 ᠪᠣᠷᠣᠲᠠᠯ᠎ᠠ ᠶᠢᠨ ᠮᠣᠩᠭᠣᠯ ᠥᠪᠡᠷᠲᠡᠭᠡᠨ ᠵᠠᠰᠠᠬᠤ ᠵᠧᠦ",
+  "center": [
+    83.00542840626308,
+    44.6955764
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-239457.osm.pbf",
+  "source_bytes": 1158451,
+  "source_mtime_ns": 1793602522251709500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-239457.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 14,
+    "roads": 4250,
+    "green_areas": 296,
+    "buildings": 1956,
+    "road_areas": 11,
+    "building_parts": 3,
+    "tree_rows": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1948,
+    "buildings:levels": 8,
+    "building_parts:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6536,
+  "elapsed_seconds": 4.4
+}

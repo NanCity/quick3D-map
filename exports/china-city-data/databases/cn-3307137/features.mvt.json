@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 12103680,
+    "mtime_ns": 1793609707748354300
+  },
+  "features": 18340,
+  "tiles": 2445,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "吴忠市",
+  "license": "ODbL-1.0",
+  "index_bytes": 3305472,
+  "pack_bytes": 1286632,
+  "pack_sha256": "02cc1e8a55e36a7f1e0943538a9d92b7099687d7cc10bb0dfe9b0c0b4b3161d3",
+  "elapsed_seconds": 11.4
+}

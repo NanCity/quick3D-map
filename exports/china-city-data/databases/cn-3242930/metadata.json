@@ -1,0 +1,38 @@
+{
+  "key": "cn-3242930",
+  "name": "厦门市",
+  "center": [
+    118.0853479,
+    24.4801069
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3242930.osm.pbf",
+  "source_bytes": 3702439,
+  "source_mtime_ns": 1793602450524395100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-extra-3242930.osm",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 338,
+    "roads": 27192,
+    "green_areas": 1146,
+    "buildings": 10083,
+    "road_areas": 88,
+    "tree_rows": 59,
+    "building_parts": 49
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9704,
+    "buildings:levels": 309,
+    "building_parts:missing_or_unparseable": 20,
+    "buildings:height": 70,
+    "building_parts:levels": 29
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 38955,
+  "elapsed_seconds": 20.6
+}

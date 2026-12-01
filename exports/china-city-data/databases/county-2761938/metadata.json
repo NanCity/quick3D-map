@@ -1,0 +1,33 @@
+{
+  "key": "county-2761938",
+  "name": "图们市",
+  "center": [
+    129.8365626,
+    42.9653277
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2761938.osm.pbf",
+  "source_bytes": 639702,
+  "source_mtime_ns": 1793604631487522000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2761938.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 13,
+    "roads": 2041,
+    "tree_rows": 5,
+    "buildings": 1208,
+    "green_areas": 221,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1208
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3490,
+  "elapsed_seconds": 4.4
+}

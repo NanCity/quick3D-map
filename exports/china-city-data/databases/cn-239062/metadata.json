@@ -1,0 +1,36 @@
+{
+  "key": "cn-239062",
+  "name": "阿勒泰地区",
+  "center": [
+    89.05740427142439,
+    47.0896843
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-239062.osm.pbf",
+  "source_bytes": 4003044,
+  "source_mtime_ns": 1793602021604812200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-239062.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 157,
+    "roads": 9730,
+    "tree_rows": 89,
+    "buildings": 6296,
+    "green_areas": 2411,
+    "road_areas": 12,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3745,
+    "buildings:levels": 2551,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 18696,
+  "elapsed_seconds": 12.5
+}

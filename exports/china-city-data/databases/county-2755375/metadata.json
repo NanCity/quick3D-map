@@ -1,0 +1,31 @@
+{
+  "key": "county-2755375",
+  "name": "肇东市",
+  "center": [
+    125.9860848,
+    46.0719503
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2755375.osm.pbf",
+  "source_bytes": 444049,
+  "source_mtime_ns": 1793604469448185400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2755375.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2492,
+    "tree_rows": 10,
+    "buildings": 1895,
+    "green_areas": 99
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1895
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4496,
+  "elapsed_seconds": 5.8
+}

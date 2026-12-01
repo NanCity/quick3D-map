@@ -1,0 +1,37 @@
+{
+  "key": "cn-2697555",
+  "name": "临夏回族自治州",
+  "center": [
+    103.28534141200608,
+    35.5839199
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2697555.osm.pbf",
+  "source_bytes": 4349532,
+  "source_mtime_ns": 1793603094391123900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2697555.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 14,
+    "roads": 20056,
+    "green_areas": 1383,
+    "buildings": 8025,
+    "road_areas": 18,
+    "building_parts": 7,
+    "tree_rows": 49
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7990,
+    "buildings:height": 13,
+    "building_parts:missing_or_unparseable": 7,
+    "buildings:levels": 22
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 29552,
+  "elapsed_seconds": 36.8
+}

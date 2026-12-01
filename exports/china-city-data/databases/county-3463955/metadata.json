@@ -1,0 +1,32 @@
+{
+  "key": "county-3463955",
+  "name": "鹤山市",
+  "center": [
+    112.9591941,
+    22.7687622
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3463955.osm.pbf",
+  "source_bytes": 837872,
+  "source_mtime_ns": 1793604299854106400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3463955.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3821,
+    "green_areas": 238,
+    "buildings": 1930,
+    "road_areas": 7
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1922,
+    "buildings:levels": 8
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5996,
+  "elapsed_seconds": 6.8
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 11317248,
+    "mtime_ns": 1793610404895662000
+  },
+  "features": 10740,
+  "tiles": 871,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "林州市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1892352,
+  "pack_bytes": 1133050,
+  "pack_sha256": "1e619441730c533f491e97686c003de4c077b8e45a67ca72e9f29068a4db4353",
+  "elapsed_seconds": 24.6
+}

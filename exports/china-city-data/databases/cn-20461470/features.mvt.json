@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 786432,
+    "mtime_ns": 1793607512544236900
+  },
+  "features": 1073,
+  "tiles": 247,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "草湖项目区",
+  "license": "ODbL-1.0",
+  "index_bytes": 245760,
+  "pack_bytes": 106502,
+  "pack_sha256": "3307659817a3c2193d2adc1c5fb28695b2cc1334a71c9ace24547850a4d18634",
+  "elapsed_seconds": 0.6
+}

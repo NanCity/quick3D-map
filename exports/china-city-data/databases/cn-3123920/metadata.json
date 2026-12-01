@@ -1,0 +1,55 @@
+{
+  "key": "cn-3123920",
+  "name": "郴州市",
+  "center": [
+    113.0094337,
+    25.7733598
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3123920.osm.pbf",
+  "source_bytes": 4928655,
+  "source_mtime_ns": 1793602021529031500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3123920.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 41,
+    "roads": 15783,
+    "green_areas": 1426,
+    "buildings": 9085,
+    "road_areas": 15,
+    "tree_rows": 17,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9047,
+    "buildings:levels": 6,
+    "buildings:height": 32,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 3
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 37039438,
+      "error": "invalid area (area_id=37039438)"
+    },
+    {
+      "type": "a",
+      "id": 37039440,
+      "error": "invalid area (area_id=37039440)"
+    },
+    {
+      "type": "a",
+      "id": 37039442,
+      "error": "invalid area (area_id=37039442)"
+    }
+  ],
+  "database_features": 26368,
+  "elapsed_seconds": 24.2
+}

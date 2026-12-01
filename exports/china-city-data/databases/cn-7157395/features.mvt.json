@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 4866048,
+    "mtime_ns": 1793610382320320300
+  },
+  "features": 7174,
+  "tiles": 605,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "雄安新区",
+  "license": "ODbL-1.0",
+  "index_bytes": 1290240,
+  "pack_bytes": 485440,
+  "pack_sha256": "c0ee8c9b9d3d1bd729c13b8229ff6e93ee7b401d51a5ef46e7d43b4f3917dd28",
+  "elapsed_seconds": 5.1
+}

@@ -1,0 +1,35 @@
+{
+  "key": "cn-3202593",
+  "name": "益阳市",
+  "center": [
+    112.3497606,
+    28.5562003
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3202593.osm.pbf",
+  "source_bytes": 3576061,
+  "source_mtime_ns": 1793601800805030200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3202593.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 103,
+    "roads": 19533,
+    "tree_rows": 120,
+    "buildings": 16944,
+    "green_areas": 1274,
+    "road_areas": 35
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 16938,
+    "buildings:height": 4,
+    "buildings:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 38009,
+  "elapsed_seconds": 18.5
+}

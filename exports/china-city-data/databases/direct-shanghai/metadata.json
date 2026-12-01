@@ -1,0 +1,62 @@
+{
+  "key": "direct-shanghai",
+  "name": "上海市",
+  "center": [
+    121.4691024,
+    31.2323437
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\shanghai\\shanghai-261101.osm.pbf",
+  "source_bytes": 26040585,
+  "source_mtime_ns": 1793599221158252300,
+  "source_timestamp_utc": "2026-11-01T21:21:36Z",
+  "license": "ODbL-1.0",
+  "boundary": null,
+  "boundary_policy": "provider extract extent",
+  "boundary_repaired": false,
+  "id_policy": "original",
+  "counts": {
+    "tree_points": 4312,
+    "roads": 213412,
+    "green_areas": 8068,
+    "buildings": 154299,
+    "road_areas": 545,
+    "building_parts": 3554,
+    "tree_rows": 843
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 145524,
+    "buildings:height": 1070,
+    "buildings:levels": 7705,
+    "building_parts:levels": 1061,
+    "building_parts:height": 2126,
+    "building_parts:missing_or_unparseable": 367
+  },
+  "geometry_errors": {
+    "RuntimeError": 4
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 2855329160,
+      "error": "invalid area (area_id=2855329160)"
+    },
+    {
+      "type": "a",
+      "id": 2918876162,
+      "error": "invalid area (area_id=2918876162)"
+    },
+    {
+      "type": "a",
+      "id": 3103513406,
+      "error": "invalid area (area_id=3103513406)"
+    },
+    {
+      "type": "a",
+      "id": 42538833,
+      "error": "invalid area (area_id=42538833)"
+    }
+  ],
+  "database_features": 385033,
+  "elapsed_seconds": 805.0
+}

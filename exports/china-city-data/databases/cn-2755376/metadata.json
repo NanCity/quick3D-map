@@ -1,0 +1,38 @@
+{
+  "key": "cn-2755376",
+  "name": "绥化市",
+  "center": [
+    126.9627244,
+    46.6510432
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2755376.osm.pbf",
+  "source_bytes": 2459350,
+  "source_mtime_ns": 1793603217457950300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2755376.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 3213,
+    "roads": 13058,
+    "tree_rows": 209,
+    "buildings": 7744,
+    "green_areas": 978,
+    "road_areas": 143,
+    "building_parts": 47
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7713,
+    "buildings:levels": 28,
+    "buildings:height": 3,
+    "building_parts:height": 12,
+    "building_parts:missing_or_unparseable": 35
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 25392,
+  "elapsed_seconds": 17.3
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 31158272,
+    "mtime_ns": 1793606738903775900
+  },
+  "features": 37612,
+  "tiles": 4281,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "林芝市 ཉིང་ཁྲི་གྲོང་ཁྱེར།",
+  "license": "ODbL-1.0",
+  "index_bytes": 6983680,
+  "pack_bytes": 3176661,
+  "pack_sha256": "faab1001704ff06f96847ce314228ae21b0eb2fa7b4b79ca0f4cb852a5aaf515",
+  "elapsed_seconds": 21.7
+}

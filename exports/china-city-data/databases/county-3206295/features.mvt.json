@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1880064,
+    "mtime_ns": 1793610576697298700
+  },
+  "features": 1886,
+  "tiles": 336,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "邵武市",
+  "license": "ODbL-1.0",
+  "index_bytes": 380928,
+  "pack_bytes": 236204,
+  "pack_sha256": "e178311fb25a97e1bd54b05e735d82c5ad9edd2bb6de0daaee8b79ab80777899",
+  "elapsed_seconds": 1.8
+}

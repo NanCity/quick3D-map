@@ -1,0 +1,33 @@
+{
+  "key": "county-2763789",
+  "name": "公主岭市",
+  "center": [
+    124.8127196,
+    43.5025009
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2763789.osm.pbf",
+  "source_bytes": 543631,
+  "source_mtime_ns": 1793604369759048100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2763789.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 4715,
+    "tree_rows": 7,
+    "buildings": 820,
+    "green_areas": 58,
+    "road_areas": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 820
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5609,
+  "elapsed_seconds": 6.2
+}

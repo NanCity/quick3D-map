@@ -1,0 +1,35 @@
+{
+  "key": "cn-2775865",
+  "name": "来宾市",
+  "center": [
+    109.2169807,
+    23.7532648
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2775865.osm.pbf",
+  "source_bytes": 2494518,
+  "source_mtime_ns": 1793601239145762600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2775865.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 651,
+    "roads": 13437,
+    "green_areas": 425,
+    "buildings": 1468,
+    "road_areas": 26,
+    "tree_rows": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1186,
+    "buildings:height": 116,
+    "buildings:levels": 166
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 16018,
+  "elapsed_seconds": 18.4
+}

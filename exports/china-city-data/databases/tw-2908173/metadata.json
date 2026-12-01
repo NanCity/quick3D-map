@@ -1,0 +1,39 @@
+{
+  "key": "tw-2908173",
+  "name": "嘉義縣",
+  "center": [
+    120.4914164728988,
+    23.425353450000003
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-2908173.osm.pbf",
+  "source_bytes": 8608994,
+  "source_mtime_ns": 1793599653840021400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-2908173.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 429,
+    "roads": 26172,
+    "buildings": 15141,
+    "green_areas": 1123,
+    "tree_rows": 154,
+    "road_areas": 49,
+    "building_parts": 58
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 14565,
+    "buildings:levels": 557,
+    "buildings:height": 19,
+    "building_parts:levels": 26,
+    "building_parts:missing_or_unparseable": 5,
+    "building_parts:height": 27
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 43126,
+  "elapsed_seconds": 37.5
+}

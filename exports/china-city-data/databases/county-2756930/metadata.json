@@ -1,0 +1,33 @@
+{
+  "key": "county-2756930",
+  "name": "穆棱市",
+  "center": [
+    130.517213,
+    44.9170351
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2756930.osm.pbf",
+  "source_bytes": 754753,
+  "source_mtime_ns": 1793603213870690200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2756930.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2469,
+    "tree_rows": 17,
+    "buildings": 628,
+    "green_areas": 1428,
+    "road_areas": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 295,
+    "buildings:levels": 333
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4548,
+  "elapsed_seconds": 3.3
+}

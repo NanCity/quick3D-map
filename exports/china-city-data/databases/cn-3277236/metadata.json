@@ -1,0 +1,38 @@
+{
+  "key": "cn-3277236",
+  "name": "宁德市",
+  "center": [
+    119.5432715,
+    26.6695006
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3277236.osm.pbf",
+  "source_bytes": 4684630,
+  "source_mtime_ns": 1793602536577420200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-extra-3277236.osm",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 110,
+    "roads": 22053,
+    "green_areas": 702,
+    "buildings": 2210,
+    "road_areas": 16,
+    "building_parts": 3,
+    "tree_rows": 7
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2170,
+    "buildings:height": 19,
+    "building_parts:missing_or_unparseable": 2,
+    "buildings:levels": 21,
+    "building_parts:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 25101,
+  "elapsed_seconds": 18.6
+}

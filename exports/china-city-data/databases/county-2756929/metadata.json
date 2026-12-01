@@ -1,0 +1,32 @@
+{
+  "key": "county-2756929",
+  "name": "海林市",
+  "center": [
+    129.3815749,
+    44.5733458
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2756929.osm.pbf",
+  "source_bytes": 584276,
+  "source_mtime_ns": 1793604033657892500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2756929.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 27,
+    "roads": 1255,
+    "buildings": 216,
+    "green_areas": 392,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 216
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1892,
+  "elapsed_seconds": 4.8
+}

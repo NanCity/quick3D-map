@@ -1,0 +1,36 @@
+{
+  "key": "cn-2716205",
+  "name": "普洱市",
+  "center": [
+    100.9650146,
+    22.8272471
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2716205.osm.pbf",
+  "source_bytes": 6248140,
+  "source_mtime_ns": 1793601800905368800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2716205.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 27,
+    "roads": 15086,
+    "green_areas": 878,
+    "road_areas": 44,
+    "buildings": 1601,
+    "building_parts": 14,
+    "tree_rows": 22
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1598,
+    "building_parts:missing_or_unparseable": 14,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 17672,
+  "elapsed_seconds": 16.2
+}

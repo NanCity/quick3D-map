@@ -1,0 +1,38 @@
+{
+  "key": "cn-2989562",
+  "name": "秦皇岛市",
+  "center": [
+    119.5942213,
+    39.9367525
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2989562.osm.pbf",
+  "source_bytes": 2982853,
+  "source_mtime_ns": 1793602970220174300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2989562.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 58,
+    "roads": 12794,
+    "buildings": 10846,
+    "green_areas": 694,
+    "road_areas": 10,
+    "tree_rows": 33,
+    "building_parts": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10702,
+    "buildings:levels": 141,
+    "building_parts:missing_or_unparseable": 2,
+    "building_parts:levels": 2,
+    "buildings:height": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 24439,
+  "elapsed_seconds": 20.6
+}

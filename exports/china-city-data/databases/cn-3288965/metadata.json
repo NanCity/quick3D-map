@@ -1,0 +1,39 @@
+{
+  "key": "cn-3288965",
+  "name": "合肥市",
+  "center": [
+    117.281428,
+    31.8665676
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3288965.osm.pbf",
+  "source_bytes": 8467989,
+  "source_mtime_ns": 1793601548221632500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3288965.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 299,
+    "roads": 48043,
+    "green_areas": 3220,
+    "buildings": 19642,
+    "road_areas": 289,
+    "building_parts": 151,
+    "tree_rows": 118
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 18826,
+    "buildings:levels": 776,
+    "buildings:height": 40,
+    "building_parts:missing_or_unparseable": 50,
+    "building_parts:height": 22,
+    "building_parts:levels": 79
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 71762,
+  "elapsed_seconds": 69.2
+}

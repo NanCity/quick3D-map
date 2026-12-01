@@ -1,0 +1,37 @@
+{
+  "key": "county-3286952",
+  "name": "曲阜市",
+  "center": [
+    116.987543,
+    35.5956915
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3286952.osm.pbf",
+  "source_bytes": 370841,
+  "source_mtime_ns": 1793603740155759100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3286952.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2237,
+    "tree_rows": 4,
+    "buildings": 259,
+    "green_areas": 70,
+    "building_parts": 22,
+    "road_areas": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 229,
+    "building_parts:height": 3,
+    "buildings:height": 4,
+    "buildings:levels": 26,
+    "building_parts:levels": 19
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2605,
+  "elapsed_seconds": 2.2
+}

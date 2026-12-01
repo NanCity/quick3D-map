@@ -1,0 +1,30 @@
+{
+  "key": "county-3144723",
+  "name": "漳平市",
+  "center": [
+    117.4145306,
+    25.2933473
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3144723.osm.pbf",
+  "source_bytes": 539370,
+  "source_mtime_ns": 1793603608459528900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3144723.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1526,
+    "green_areas": 60,
+    "buildings": 67
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 67
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1653,
+  "elapsed_seconds": 3.7
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 10014720,
+    "mtime_ns": 1793612087933246500
+  },
+  "features": 10368,
+  "tiles": 1166,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "汕尾市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1900544,
+  "pack_bytes": 1101372,
+  "pack_sha256": "047ecc19c91c2f8b15d58b3c7c1b420ed48d3ce511fce71b0e404d9ae2dc833a",
+  "elapsed_seconds": 36.4
+}

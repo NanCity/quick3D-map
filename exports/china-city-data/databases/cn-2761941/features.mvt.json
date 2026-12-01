@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 56434688,
+    "mtime_ns": 1793612492403415600
+  },
+  "features": 67747,
+  "tiles": 5509,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "延边朝鲜族自治州 연변조선족자치주",
+  "license": "ODbL-1.0",
+  "index_bytes": 12472320,
+  "pack_bytes": 5775761,
+  "pack_sha256": "d1264055ed65eb516414d1b87e70848666a2bf77be21dd0d612f26e750c019a9",
+  "elapsed_seconds": 40.1
+}

@@ -1,0 +1,38 @@
+{
+  "key": "cn-2727342",
+  "name": "楚雄彝族自治州",
+  "center": [
+    101.6993104229184,
+    25.36325605
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2727342.osm.pbf",
+  "source_bytes": 5209795,
+  "source_mtime_ns": 1793601654237672000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2727342.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 9,
+    "roads": 22218,
+    "green_areas": 613,
+    "road_areas": 33,
+    "buildings": 2386,
+    "tree_rows": 14,
+    "building_parts": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2108,
+    "buildings:height": 274,
+    "buildings:levels": 4,
+    "building_parts:height": 4,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 25278,
+  "elapsed_seconds": 25.6
+}

@@ -1,0 +1,33 @@
+{
+  "key": "county-5676297",
+  "name": "肥城市",
+  "center": [
+    116.7653466,
+    36.1841443
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5676297.osm.pbf",
+  "source_bytes": 407743,
+  "source_mtime_ns": 1793603740144748600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5676297.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 2510,
+    "tree_rows": 2,
+    "green_areas": 81,
+    "buildings": 102
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 97,
+    "buildings:levels": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2697,
+  "elapsed_seconds": 2.7
+}

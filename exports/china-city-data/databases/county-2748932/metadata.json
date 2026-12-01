@@ -1,0 +1,32 @@
+{
+  "key": "county-2748932",
+  "name": "库车市",
+  "center": [
+    82.9544345,
+    41.7134956
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2748932.osm.pbf",
+  "source_bytes": 480696,
+  "source_mtime_ns": 1793604469487128400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2748932.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2042,
+    "buildings": 931,
+    "road_areas": 2,
+    "green_areas": 119
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 928,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3094,
+  "elapsed_seconds": 4.7
+}

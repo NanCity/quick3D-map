@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2416640,
+    "mtime_ns": 1793606063946998200
+  },
+  "features": 2111,
+  "tiles": 500,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "宁安市",
+  "license": "ODbL-1.0",
+  "index_bytes": 446464,
+  "pack_bytes": 314534,
+  "pack_sha256": "30b6408cf6dabe2bd3cc24a9d01a7cc2fcae3c2de7e6dd0b1831fd26faa03344",
+  "elapsed_seconds": 4.5
+}

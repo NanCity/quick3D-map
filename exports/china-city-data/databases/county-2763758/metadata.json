@@ -1,0 +1,31 @@
+{
+  "key": "county-2763758",
+  "name": "大安市",
+  "center": [
+    124.2787614,
+    45.5055354
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2763758.osm.pbf",
+  "source_bytes": 383887,
+  "source_mtime_ns": 1793603575480117400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2763758.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1935,
+    "buildings": 380,
+    "green_areas": 10,
+    "road_areas": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 380
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2330,
+  "elapsed_seconds": 2.4
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2838528,
+    "mtime_ns": 1793605878757603500
+  },
+  "features": 3530,
+  "tiles": 431,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "东港市",
+  "license": "ODbL-1.0",
+  "index_bytes": 671744,
+  "pack_bytes": 315473,
+  "pack_sha256": "75193db27401e572282aa23947c2bc16cc132c215b4460058822473908c927fe",
+  "elapsed_seconds": 4.7
+}

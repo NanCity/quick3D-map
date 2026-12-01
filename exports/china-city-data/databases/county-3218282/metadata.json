@@ -1,0 +1,31 @@
+{
+  "key": "county-3218282",
+  "name": "永城市",
+  "center": [
+    116.4440806,
+    33.9311614
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3218282.osm.pbf",
+  "source_bytes": 611753,
+  "source_mtime_ns": 1793603937872732600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3218282.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 5963,
+    "buildings": 440,
+    "green_areas": 79,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 440
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6485,
+  "elapsed_seconds": 6.0
+}

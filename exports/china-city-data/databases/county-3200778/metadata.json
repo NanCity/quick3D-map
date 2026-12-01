@@ -1,0 +1,36 @@
+{
+  "key": "county-3200778",
+  "name": "浏阳市",
+  "center": [
+    113.6375778,
+    28.166416
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3200778.osm.pbf",
+  "source_bytes": 1186877,
+  "source_mtime_ns": 1793604236105819900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3200778.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 104,
+    "roads": 5135,
+    "buildings": 2071,
+    "green_areas": 320,
+    "road_areas": 5,
+    "tree_rows": 2,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2052,
+    "buildings:levels": 19,
+    "building_parts:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7638,
+  "elapsed_seconds": 12.0
+}

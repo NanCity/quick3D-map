@@ -1,0 +1,33 @@
+{
+  "key": "cn-3443419",
+  "name": "衡水市",
+  "center": [
+    115.6677229,
+    37.7364305
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3443419.osm.pbf",
+  "source_bytes": 2893616,
+  "source_mtime_ns": 1793601281647084700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3443419.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 30076,
+    "road_areas": 14,
+    "buildings": 16469,
+    "green_areas": 367,
+    "tree_rows": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 16466,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 46930,
+  "elapsed_seconds": 28.9
+}

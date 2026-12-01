@@ -1,0 +1,42 @@
+{
+  "key": "county-3219962",
+  "name": "京山市",
+  "center": [
+    113.1280679,
+    31.0161047
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3219962.osm.pbf",
+  "source_bytes": 734236,
+  "source_mtime_ns": 1793603843315754500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3219962.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 3007,
+    "tree_rows": 131,
+    "buildings": 1596,
+    "green_areas": 217,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1594,
+    "buildings:levels": 2
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 40501447,
+      "error": "invalid area (area_id=40501447)"
+    }
+  ],
+  "database_features": 4956,
+  "elapsed_seconds": 4.1
+}

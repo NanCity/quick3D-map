@@ -1,0 +1,142 @@
+{
+  "key": "tw-2921156",
+  "name": "花蓮縣",
+  "center": [
+    121.39492093799323,
+    23.73411375
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-2921156.osm.pbf",
+  "source_bytes": 9772755,
+  "source_mtime_ns": 1793599631589713300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-2921156.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 906,
+    "roads": 25270,
+    "buildings": 78301,
+    "green_areas": 2257,
+    "building_parts": 1246,
+    "road_areas": 26,
+    "tree_rows": 43
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 76817,
+    "buildings:levels": 1391,
+    "buildings:height": 93,
+    "building_parts:height": 146,
+    "building_parts:levels": 1083,
+    "building_parts:missing_or_unparseable": 17
+  },
+  "geometry_errors": {
+    "RuntimeError": 32
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 386501342,
+      "error": "invalid area (area_id=386501342)"
+    },
+    {
+      "type": "a",
+      "id": 744437374,
+      "error": "invalid area (area_id=744437374)"
+    },
+    {
+      "type": "a",
+      "id": 1067892376,
+      "error": "invalid area (area_id=1067892376)"
+    },
+    {
+      "type": "a",
+      "id": 1307894570,
+      "error": "invalid area (area_id=1307894570)"
+    },
+    {
+      "type": "a",
+      "id": 1842818172,
+      "error": "invalid area (area_id=1842818172)"
+    },
+    {
+      "type": "a",
+      "id": 1842818408,
+      "error": "invalid area (area_id=1842818408)"
+    },
+    {
+      "type": "a",
+      "id": 2111960502,
+      "error": "invalid area (area_id=2111960502)"
+    },
+    {
+      "type": "a",
+      "id": 2137853268,
+      "error": "invalid area (area_id=2137853268)"
+    },
+    {
+      "type": "a",
+      "id": 2137853290,
+      "error": "invalid area (area_id=2137853290)"
+    },
+    {
+      "type": "a",
+      "id": 2473539812,
+      "error": "invalid area (area_id=2473539812)"
+    },
+    {
+      "type": "a",
+      "id": 2542893178,
+      "error": "invalid area (area_id=2542893178)"
+    },
+    {
+      "type": "a",
+      "id": 2543012432,
+      "error": "invalid area (area_id=2543012432)"
+    },
+    {
+      "type": "a",
+      "id": 2544311102,
+      "error": "invalid area (area_id=2544311102)"
+    },
+    {
+      "type": "a",
+      "id": 2546546648,
+      "error": "invalid area (area_id=2546546648)"
+    },
+    {
+      "type": "a",
+      "id": 2549593626,
+      "error": "invalid area (area_id=2549593626)"
+    },
+    {
+      "type": "a",
+      "id": 2549594566,
+      "error": "invalid area (area_id=2549594566)"
+    },
+    {
+      "type": "a",
+      "id": 2552151988,
+      "error": "invalid area (area_id=2552151988)"
+    },
+    {
+      "type": "a",
+      "id": 2616832178,
+      "error": "invalid area (area_id=2616832178)"
+    },
+    {
+      "type": "a",
+      "id": 2617155736,
+      "error": "invalid area (area_id=2617155736)"
+    },
+    {
+      "type": "a",
+      "id": 2622025468,
+      "error": "invalid area (area_id=2622025468)"
+    }
+  ],
+  "database_features": 108049,
+  "elapsed_seconds": 159.7
+}

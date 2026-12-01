@@ -1,0 +1,37 @@
+{
+  "key": "county-2748425",
+  "name": "喀什市",
+  "center": [
+    75.9900135,
+    39.4665981
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2748425.osm.pbf",
+  "source_bytes": 443136,
+  "source_mtime_ns": 1793604001001258300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2748425.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 3,
+    "roads": 3020,
+    "tree_rows": 9,
+    "buildings": 2698,
+    "green_areas": 50,
+    "road_areas": 3,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2627,
+    "buildings:height": 59,
+    "buildings:levels": 12,
+    "building_parts:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5784,
+  "elapsed_seconds": 8.7
+}

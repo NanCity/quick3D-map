@@ -1,0 +1,35 @@
+{
+  "key": "cn-2755137",
+  "name": "齐齐哈尔市",
+  "center": [
+    123.9495373,
+    47.3392424
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2755137.osm.pbf",
+  "source_bytes": 2833509,
+  "source_mtime_ns": 1793603168624149500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2755137.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 37,
+    "roads": 14978,
+    "tree_rows": 236,
+    "buildings": 7796,
+    "green_areas": 512,
+    "road_areas": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7177,
+    "buildings:levels": 560,
+    "buildings:height": 59
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 23570,
+  "elapsed_seconds": 29.0
+}

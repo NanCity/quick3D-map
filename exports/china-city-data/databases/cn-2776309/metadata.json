@@ -1,0 +1,34 @@
+{
+  "key": "cn-2776309",
+  "name": "玉林市",
+  "center": [
+    110.1534945,
+    22.6347907
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2776309.osm.pbf",
+  "source_bytes": 2170310,
+  "source_mtime_ns": 1793601281638085100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2776309.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 260,
+    "roads": 11113,
+    "buildings": 1551,
+    "green_areas": 382,
+    "road_areas": 32
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1349,
+    "buildings:levels": 197,
+    "buildings:height": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 13338,
+  "elapsed_seconds": 10.3
+}

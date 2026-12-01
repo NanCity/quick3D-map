@@ -1,0 +1,32 @@
+{
+  "key": "county-2717275",
+  "name": "瑞丽市",
+  "center": [
+    97.8553641,
+    24.0204435
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2717275.osm.pbf",
+  "source_bytes": 815825,
+  "source_mtime_ns": 1793604566724041100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2717275.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 5,
+    "roads": 5089,
+    "buildings": 1186,
+    "road_areas": 5,
+    "green_areas": 107
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1186
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6392,
+  "elapsed_seconds": 8.4
+}

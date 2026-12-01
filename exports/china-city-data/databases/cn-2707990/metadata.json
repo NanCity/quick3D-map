@@ -1,0 +1,37 @@
+{
+  "key": "cn-2707990",
+  "name": "西宁市",
+  "center": [
+    101.7761582,
+    36.6172544
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2707990.osm.pbf",
+  "source_bytes": 1390970,
+  "source_mtime_ns": 1793601355544449400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2707990.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 16,
+    "roads": 8057,
+    "buildings": 4296,
+    "green_areas": 186,
+    "road_areas": 23,
+    "building_parts": 46,
+    "tree_rows": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4272,
+    "buildings:levels": 22,
+    "building_parts:missing_or_unparseable": 46,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 12629,
+  "elapsed_seconds": 6.1
+}

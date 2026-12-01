@@ -1,0 +1,34 @@
+{
+  "key": "cn-2992498",
+  "name": "黄山市",
+  "center": [
+    118.3324811,
+    29.7172627
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2992498.osm.pbf",
+  "source_bytes": 6306964,
+  "source_mtime_ns": 1793602166711618100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2992498.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 15502,
+    "buildings": 7320,
+    "green_areas": 1761,
+    "road_areas": 28
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7307,
+    "buildings:levels": 12,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 24613,
+  "elapsed_seconds": 26.5
+}

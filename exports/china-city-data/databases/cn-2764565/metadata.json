@@ -1,0 +1,39 @@
+{
+  "key": "cn-2764565",
+  "name": "大连市",
+  "center": [
+    121.6098013,
+    38.9130495
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2764565.osm.pbf",
+  "source_bytes": 7406481,
+  "source_mtime_ns": 1793603132270801000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2764565.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 93,
+    "roads": 39039,
+    "buildings": 34478,
+    "green_areas": 1635,
+    "road_areas": 52,
+    "tree_rows": 344,
+    "building_parts": 36
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 33820,
+    "buildings:levels": 634,
+    "buildings:height": 24,
+    "building_parts:missing_or_unparseable": 7,
+    "building_parts:levels": 25,
+    "building_parts:height": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 75677,
+  "elapsed_seconds": 119.7
+}

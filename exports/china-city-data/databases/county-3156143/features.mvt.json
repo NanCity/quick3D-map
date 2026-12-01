@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 11890688,
+    "mtime_ns": 1793606037976071300
+  },
+  "features": 9439,
+  "tiles": 607,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "常宁市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1662976,
+  "pack_bytes": 1078724,
+  "pack_sha256": "2dbbf1cccd1ef7b11cbaced7b29e091c6e8957828a67c08f7ec2aa6e82e4095f",
+  "elapsed_seconds": 45.1
+}

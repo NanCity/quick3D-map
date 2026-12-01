@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 5586944,
+    "mtime_ns": 1793610332151125800
+  },
+  "features": 4710,
+  "tiles": 625,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "丹江口市",
+  "license": "ODbL-1.0",
+  "index_bytes": 880640,
+  "pack_bytes": 605318,
+  "pack_sha256": "cb8d044f6456bf5b994b96c3cf56aaab0bbdcdceca8fa254a4bd76736f0d581a",
+  "elapsed_seconds": 6.8
+}

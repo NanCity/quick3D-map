@@ -1,0 +1,31 @@
+{
+  "key": "county-3285994",
+  "name": "霍州市",
+  "center": [
+    111.7487412,
+    36.5687249
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3285994.osm.pbf",
+  "source_bytes": 265303,
+  "source_mtime_ns": 1793604403487967000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3285994.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 763,
+    "green_areas": 14,
+    "buildings": 28,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 28
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 806,
+  "elapsed_seconds": 2.5
+}

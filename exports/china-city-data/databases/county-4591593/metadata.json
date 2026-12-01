@@ -1,0 +1,33 @@
+{
+  "key": "county-4591593",
+  "name": "太仓市",
+  "center": [
+    121.1264772,
+    31.4590371
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4591593.osm.pbf",
+  "source_bytes": 850926,
+  "source_mtime_ns": 1793604369630967200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4591593.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 7672,
+    "buildings": 6104,
+    "green_areas": 63,
+    "building_parts": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6102,
+    "buildings:levels": 2,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 13841,
+  "elapsed_seconds": 9.8
+}

@@ -1,0 +1,41 @@
+{
+  "key": "county-2769901",
+  "name": "兴城市",
+  "center": [
+    120.7112158,
+    40.6203363
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2769901.osm.pbf",
+  "source_bytes": 1220663,
+  "source_mtime_ns": 1793603740105740500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2769901.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2684,
+    "buildings": 374,
+    "green_areas": 56,
+    "road_areas": 9
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 328,
+    "buildings:levels": 44,
+    "buildings:height": 2
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 40714793,
+      "error": "invalid area (area_id=40714793)"
+    }
+  ],
+  "database_features": 3123,
+  "elapsed_seconds": 4.5
+}

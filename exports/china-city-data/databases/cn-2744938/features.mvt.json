@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 46641152,
+    "mtime_ns": 1793608105932888900
+  },
+  "features": 58024,
+  "tiles": 13786,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "那曲市 ནག་ཆུ་ས་ཁུལ།",
+  "license": "ODbL-1.0",
+  "index_bytes": 10948608,
+  "pack_bytes": 5925814,
+  "pack_sha256": "b05f929249664b828779fcbd68a024345408a5cc8016d612ae151e8968c0ed40",
+  "elapsed_seconds": 45.9
+}

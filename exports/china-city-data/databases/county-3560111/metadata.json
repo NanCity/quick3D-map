@@ -1,0 +1,32 @@
+{
+  "key": "county-3560111",
+  "name": "定州市",
+  "center": [
+    114.9970044,
+    38.5112175
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3560111.osm.pbf",
+  "source_bytes": 485521,
+  "source_mtime_ns": 1793603400572230600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3560111.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 4853,
+    "buildings": 1205,
+    "green_areas": 19,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1202,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6078,
+  "elapsed_seconds": 3.5
+}

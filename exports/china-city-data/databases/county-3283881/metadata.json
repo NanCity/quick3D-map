@@ -1,0 +1,32 @@
+{
+  "key": "county-3283881",
+  "name": "长葛市",
+  "center": [
+    113.7676736,
+    34.2156961
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3283881.osm.pbf",
+  "source_bytes": 279063,
+  "source_mtime_ns": 1793604158004264700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3283881.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1707,
+    "tree_rows": 3,
+    "green_areas": 40,
+    "buildings": 280,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 280
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2032,
+  "elapsed_seconds": 3.9
+}

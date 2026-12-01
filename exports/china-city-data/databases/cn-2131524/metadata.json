@@ -1,0 +1,136 @@
+{
+  "key": "cn-2131524",
+  "name": "南京市",
+  "center": [
+    118.7788631,
+    32.0438284
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2131524.osm.pbf",
+  "source_bytes": 11052274,
+  "source_mtime_ns": 1793601654341855500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2131524.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "building_parts": 6497,
+    "buildings": 70448,
+    "green_areas": 3944,
+    "road_areas": 167,
+    "roads": 57724,
+    "tree_points": 3219,
+    "tree_rows": 317,
+    "water_areas": 5748,
+    "waterways": 2535
+  },
+  "building_height_quality": {
+    "buildings:height": 15721,
+    "buildings:missing_or_unparseable": 52263,
+    "buildings:levels": 2464,
+    "building_parts:height": 6282,
+    "building_parts:levels": 83,
+    "building_parts:missing_or_unparseable": 132
+  },
+  "geometry_errors": {
+    "RuntimeError": 13
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 3167524,
+      "error": "invalid area (area_id=3167524)"
+    },
+    {
+      "type": "a",
+      "id": 4364706,
+      "error": "invalid area (area_id=4364706)"
+    },
+    {
+      "type": "a",
+      "id": 18380104,
+      "error": "invalid area (area_id=18380104)"
+    },
+    {
+      "type": "a",
+      "id": 27342458,
+      "error": "invalid area (area_id=27342458)"
+    },
+    {
+      "type": "a",
+      "id": 27706378,
+      "error": "invalid area (area_id=27706378)"
+    },
+    {
+      "type": "a",
+      "id": 29984694,
+      "error": "invalid area (area_id=29984694)"
+    },
+    {
+      "type": "a",
+      "id": 30805402,
+      "error": "invalid area (area_id=30805402)"
+    },
+    {
+      "type": "a",
+      "id": 30820464,
+      "error": "invalid area (area_id=30820464)"
+    },
+    {
+      "type": "a",
+      "id": 31659648,
+      "error": "invalid area (area_id=31659648)"
+    },
+    {
+      "type": "a",
+      "id": 31663856,
+      "error": "invalid area (area_id=31663856)"
+    },
+    {
+      "type": "a",
+      "id": 37182018,
+      "error": "invalid area (area_id=37182018)"
+    },
+    {
+      "type": "a",
+      "id": 37252882,
+      "error": "invalid area (area_id=37252882)"
+    },
+    {
+      "type": "a",
+      "id": 37394948,
+      "error": "invalid area (area_id=37394948)"
+    }
+  ],
+  "database_features": 150599,
+  "elapsed_seconds": 117.9,
+  "water_data_version": 1,
+  "water_update": {
+    "counts": {
+      "waterways": 2535,
+      "water_areas": 5748
+    },
+    "geometry_errors": {
+      "RuntimeError": 2
+    },
+    "geometry_error_examples": [
+      {
+        "type": "a",
+        "id": 35247422,
+        "error": "invalid area (area_id=35247422)"
+      },
+      {
+        "type": "a",
+        "id": 35248680,
+        "error": "invalid area (area_id=35248680)"
+      }
+    ],
+    "source_timestamp_utc": "",
+    "completed_utc": "2026-11-27T08:17:49.523771+00:00",
+    "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2131524.osm.pbf",
+    "backup": "water-backup-15fd0aad8203",
+    "unchanged_non_water_sha256": "b9d173c1b3e39121cb870dc4806ba415508bb691beb134bb4afb232646f3385d"
+  }
+}

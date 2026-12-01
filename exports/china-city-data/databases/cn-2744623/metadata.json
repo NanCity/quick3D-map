@@ -1,0 +1,38 @@
+{
+  "key": "cn-2744623",
+  "name": "日喀则市 གཞིས་ཀ་རྩེ་གྲོང་ཁྱེར།",
+  "center": [
+    86.53652270947156,
+    29.510844
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2744623.osm.pbf",
+  "source_bytes": 10273991,
+  "source_mtime_ns": 1793602291041265000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-extra-2744623.osm",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 22,
+    "roads": 25574,
+    "buildings": 35151,
+    "green_areas": 521,
+    "road_areas": 14,
+    "tree_rows": 2,
+    "building_parts": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 35125,
+    "buildings:levels": 6,
+    "buildings:height": 20,
+    "building_parts:missing_or_unparseable": 1,
+    "building_parts:levels": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 61292,
+  "elapsed_seconds": 44.3
+}

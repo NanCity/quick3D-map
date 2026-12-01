@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2732032,
+    "mtime_ns": 1793606863930847300
+  },
+  "features": 3001,
+  "tiles": 387,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "陆丰市",
+  "license": "ODbL-1.0",
+  "index_bytes": 557056,
+  "pack_bytes": 306856,
+  "pack_sha256": "8ec045eb4b963aeb5d685f4d05c1b7e1649c3fd3d87454d6a3c3f374d14a5e3b",
+  "elapsed_seconds": 7.2
+}

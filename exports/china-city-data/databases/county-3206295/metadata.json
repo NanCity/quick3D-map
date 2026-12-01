@@ -1,0 +1,31 @@
+{
+  "key": "county-3206295",
+  "name": "邵武市",
+  "center": [
+    117.4903849,
+    27.3471464
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3206295.osm.pbf",
+  "source_bytes": 408592,
+  "source_mtime_ns": 1793603649682756300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3206295.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1486,
+    "green_areas": 99,
+    "buildings": 293,
+    "road_areas": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 293
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1886,
+  "elapsed_seconds": 1.5
+}

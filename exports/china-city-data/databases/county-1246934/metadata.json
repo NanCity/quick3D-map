@@ -1,0 +1,32 @@
+{
+  "key": "county-1246934",
+  "name": "牙克石市",
+  "center": [
+    120.7283079,
+    49.285437
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-1246934.osm.pbf",
+  "source_bytes": 1292240,
+  "source_mtime_ns": 1793603542072098500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-1246934.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2385,
+    "green_areas": 634,
+    "buildings": 1985,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1962,
+    "buildings:levels": 23
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5006,
+  "elapsed_seconds": 6.3
+}

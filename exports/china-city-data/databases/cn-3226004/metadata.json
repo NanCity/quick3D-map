@@ -1,0 +1,66 @@
+{
+  "key": "cn-3226004",
+  "name": "西安市",
+  "center": [
+    108.9423363,
+    34.261004
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3226004.osm.pbf",
+  "source_bytes": 23611733,
+  "source_mtime_ns": 1793602345360461700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3226004.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 402,
+    "roads": 49405,
+    "green_areas": 48788,
+    "buildings": 144401,
+    "road_areas": 2898,
+    "building_parts": 52,
+    "tree_rows": 1739
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 142949,
+    "buildings:height": 366,
+    "buildings:levels": 1086,
+    "building_parts:height": 24,
+    "building_parts:missing_or_unparseable": 28
+  },
+  "geometry_errors": {
+    "RuntimeError": 5
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 37259500,
+      "error": "invalid area (area_id=37259500)"
+    },
+    {
+      "type": "a",
+      "id": 37260282,
+      "error": "invalid area (area_id=37260282)"
+    },
+    {
+      "type": "a",
+      "id": 37260548,
+      "error": "invalid area (area_id=37260548)"
+    },
+    {
+      "type": "a",
+      "id": 37261832,
+      "error": "invalid area (area_id=37261832)"
+    },
+    {
+      "type": "a",
+      "id": 37261854,
+      "error": "invalid area (area_id=37261854)"
+    }
+  ],
+  "database_features": 247685,
+  "elapsed_seconds": 161.8
+}

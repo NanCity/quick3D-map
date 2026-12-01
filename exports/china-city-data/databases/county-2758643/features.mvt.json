@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1671168,
+    "mtime_ns": 1793605760121728400
+  },
+  "features": 2447,
+  "tiles": 654,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "富锦市",
+  "license": "ODbL-1.0",
+  "index_bytes": 512000,
+  "pack_bytes": 240638,
+  "pack_sha256": "90ebe92cd32bce870475cda1abf4627bfb41a955c5a7257d70217f850be2dc81",
+  "elapsed_seconds": 4.9
+}

@@ -1,0 +1,35 @@
+{
+  "key": "county-3218566",
+  "name": "邳州市",
+  "center": [
+    118.0068173,
+    34.3402702
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3218566.osm.pbf",
+  "source_bytes": 491923,
+  "source_mtime_ns": 1793604502944737900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3218566.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2185,
+    "tree_rows": 2,
+    "buildings": 264,
+    "green_areas": 71,
+    "road_areas": 7,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 263,
+    "buildings:levels": 1,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2530,
+  "elapsed_seconds": 3.9
+}

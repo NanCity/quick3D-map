@@ -1,0 +1,37 @@
+{
+  "key": "cn-3284144",
+  "name": "周口市",
+  "center": [
+    114.6423617,
+    33.6306299
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3284144.osm.pbf",
+  "source_bytes": 1760930,
+  "source_mtime_ns": 1793601355562438200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3284144.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 10,
+    "roads": 20041,
+    "tree_rows": 17,
+    "buildings": 3644,
+    "green_areas": 461,
+    "road_areas": 69,
+    "building_parts": 9
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3404,
+    "buildings:levels": 194,
+    "buildings:height": 46,
+    "building_parts:missing_or_unparseable": 9
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 24251,
+  "elapsed_seconds": 14.3
+}

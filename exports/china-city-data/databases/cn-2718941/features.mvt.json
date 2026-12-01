@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 27140096,
+    "mtime_ns": 1793611743917654400
+  },
+  "features": 20827,
+  "tiles": 3171,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "文山壮族苗族自治州",
+  "license": "ODbL-1.0",
+  "index_bytes": 3858432,
+  "pack_bytes": 3057150,
+  "pack_sha256": "9ac3019347295e2bed9864479c296f855d1e544d16a9f8d93d1ffde5a41065cd",
+  "elapsed_seconds": 19.4
+}

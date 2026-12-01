@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2904064,
+    "mtime_ns": 1793607527667098900
+  },
+  "features": 4986,
+  "tiles": 532,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "高密市",
+  "license": "ODbL-1.0",
+  "index_bytes": 925696,
+  "pack_bytes": 290645,
+  "pack_sha256": "5debb8cbd2a52d0dd963de4fe1918235fe694f693112a7f7922c94e71dc6dba4",
+  "elapsed_seconds": 2.6
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 231153664,
+    "mtime_ns": 1793590146141674800
+  },
+  "features": 383407,
+  "tiles": 4964,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "shanghai",
+  "license": "ODbL-1.0",
+  "index_bytes": 68284416,
+  "pack_bytes": 15263676,
+  "pack_sha256": "3de729c228277913d1a23395ce1d8292d4a7d134d056b13f8c8bc097ea2fc7af",
+  "elapsed_seconds": 529.4
+}

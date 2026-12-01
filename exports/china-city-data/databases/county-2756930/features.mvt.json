@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 5160960,
+    "mtime_ns": 1793610261213836700
+  },
+  "features": 4548,
+  "tiles": 692,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "穆棱市",
+  "license": "ODbL-1.0",
+  "index_bytes": 876544,
+  "pack_bytes": 589625,
+  "pack_sha256": "d5aee02b24669b2363743f3852c6b8a6573900ae16f48d5a54a3929d3d7e20cd",
+  "elapsed_seconds": 7.0
+}

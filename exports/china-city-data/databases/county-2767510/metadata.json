@@ -1,0 +1,33 @@
+{
+  "key": "county-2767510",
+  "name": "开原市",
+  "center": [
+    124.0382894,
+    42.5434674
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2767510.osm.pbf",
+  "source_bytes": 378981,
+  "source_mtime_ns": 1793603400485433800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2767510.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2573,
+    "tree_rows": 2,
+    "buildings": 275,
+    "green_areas": 20,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 274,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2871,
+  "elapsed_seconds": 1.6
+}

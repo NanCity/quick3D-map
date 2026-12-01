@@ -1,0 +1,32 @@
+{
+  "key": "county-3224296",
+  "name": "乐平市",
+  "center": [
+    117.1482986,
+    28.9800529
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3224296.osm.pbf",
+  "source_bytes": 733560,
+  "source_mtime_ns": 1793603364051805500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3224296.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 3355,
+    "buildings": 62,
+    "green_areas": 67,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 62
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3487,
+  "elapsed_seconds": 3.5
+}

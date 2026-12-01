@@ -1,0 +1,38 @@
+{
+  "key": "cn-3308626",
+  "name": "嘉兴市",
+  "center": [
+    120.7510971,
+    30.7474425
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3308626.osm.pbf",
+  "source_bytes": 6485671,
+  "source_mtime_ns": 1793603041872165600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3308626.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 845,
+    "roads": 65045,
+    "green_areas": 1253,
+    "buildings": 47123,
+    "road_areas": 110,
+    "building_parts": 25,
+    "tree_rows": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 47056,
+    "buildings:levels": 41,
+    "buildings:height": 26,
+    "building_parts:height": 12,
+    "building_parts:missing_or_unparseable": 13
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 114414,
+  "elapsed_seconds": 148.8
+}

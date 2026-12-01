@@ -1,0 +1,36 @@
+{
+  "key": "cn-2748339",
+  "name": "和田地区 خوتەن ۋىلايىتى",
+  "center": [
+    79.44939834490536,
+    36.97780845
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2748339.osm.pbf",
+  "source_bytes": 4127597,
+  "source_mtime_ns": 1793603217409836400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2748339.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 32,
+    "roads": 13358,
+    "buildings": 5257,
+    "green_areas": 187,
+    "road_areas": 14,
+    "building_parts": 3,
+    "tree_rows": 34
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 5241,
+    "building_parts:missing_or_unparseable": 3,
+    "buildings:levels": 16
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 18885,
+  "elapsed_seconds": 17.1
+}

@@ -1,0 +1,35 @@
+{
+  "key": "cn-2787606",
+  "name": "广元市",
+  "center": [
+    105.8563402,
+    32.4329637
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2787606.osm.pbf",
+  "source_bytes": 7195015,
+  "source_mtime_ns": 1793601430286871500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2787606.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 127,
+    "roads": 23701,
+    "buildings": 12215,
+    "green_areas": 1932,
+    "road_areas": 9,
+    "tree_rows": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 11262,
+    "buildings:levels": 951,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 37990,
+  "elapsed_seconds": 36.7
+}

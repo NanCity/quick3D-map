@@ -1,0 +1,38 @@
+{
+  "key": "cn-2748436",
+  "name": "喀什地区 قەشقەر ۋىلايىتى",
+  "center": [
+    77.20035581713869,
+    37.85488345
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2748436.osm.pbf",
+  "source_bytes": 5032152,
+  "source_mtime_ns": 1793603041740029700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2748436.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 8,
+    "roads": 17624,
+    "buildings": 18895,
+    "green_areas": 286,
+    "road_areas": 17,
+    "tree_rows": 26,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 18798,
+    "buildings:levels": 28,
+    "buildings:height": 69,
+    "building_parts:levels": 1,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 36859,
+  "elapsed_seconds": 43.5
+}

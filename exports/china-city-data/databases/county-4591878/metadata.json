@@ -1,0 +1,38 @@
+{
+  "key": "county-4591878",
+  "name": "昆山市",
+  "center": [
+    120.9764683,
+    31.3869323
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4591878.osm.pbf",
+  "source_bytes": 1912705,
+  "source_mtime_ns": 1793603937925721600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4591878.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 4,
+    "roads": 17854,
+    "buildings": 7759,
+    "green_areas": 315,
+    "road_areas": 21,
+    "tree_rows": 87,
+    "building_parts": 17
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6759,
+    "buildings:levels": 989,
+    "building_parts:levels": 15,
+    "buildings:height": 11,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 26057,
+  "elapsed_seconds": 21.9
+}

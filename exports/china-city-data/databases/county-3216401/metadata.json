@@ -1,0 +1,32 @@
+{
+  "key": "county-3216401",
+  "name": "汉川市",
+  "center": [
+    113.8329583,
+    30.6562575
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3216401.osm.pbf",
+  "source_bytes": 364589,
+  "source_mtime_ns": 1793604337494664200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3216401.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1932,
+    "buildings": 146,
+    "road_areas": 1,
+    "green_areas": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 138,
+    "buildings:levels": 8
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2092,
+  "elapsed_seconds": 3.2
+}

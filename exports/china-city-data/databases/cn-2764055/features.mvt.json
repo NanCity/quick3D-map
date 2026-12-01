@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 25026560,
+    "mtime_ns": 1793608822056607200
+  },
+  "features": 29448,
+  "tiles": 3781,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "吉林市",
+  "license": "ODbL-1.0",
+  "index_bytes": 5332992,
+  "pack_bytes": 2775735,
+  "pack_sha256": "e82bc9f3cf36dcc433effea095a1debb167dc002b042fdd99ae618ae8a9ba7dc",
+  "elapsed_seconds": 17.4
+}

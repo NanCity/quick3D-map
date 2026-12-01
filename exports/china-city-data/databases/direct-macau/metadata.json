@@ -1,0 +1,39 @@
+{
+  "key": "direct-macau",
+  "name": "澳门",
+  "center": [
+    113.5380454,
+    22.1899448
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\macau\\macau-261101.osm.pbf",
+  "source_bytes": 2960894,
+  "source_mtime_ns": 1793599293904537100,
+  "source_timestamp_utc": "2026-11-01T21:21:36Z",
+  "license": "ODbL-1.0",
+  "boundary": null,
+  "boundary_policy": "provider extract extent",
+  "boundary_repaired": false,
+  "id_policy": "original",
+  "counts": {
+    "tree_points": 287,
+    "roads": 13732,
+    "buildings": 12030,
+    "building_parts": 343,
+    "green_areas": 1434,
+    "road_areas": 44,
+    "tree_rows": 37
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4862,
+    "buildings:height": 7028,
+    "building_parts:height": 291,
+    "building_parts:levels": 32,
+    "buildings:levels": 140,
+    "building_parts:missing_or_unparseable": 20
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 27907,
+  "elapsed_seconds": 23.1
+}

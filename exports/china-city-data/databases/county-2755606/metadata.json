@@ -1,0 +1,32 @@
+{
+  "key": "county-2755606",
+  "name": "尚志市",
+  "center": [
+    127.9634816,
+    45.2133989
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2755606.osm.pbf",
+  "source_bytes": 1045122,
+  "source_mtime_ns": 1793604001058516500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2755606.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 2011,
+    "green_areas": 599,
+    "buildings": 770,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 770
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3384,
+  "elapsed_seconds": 6.7
+}

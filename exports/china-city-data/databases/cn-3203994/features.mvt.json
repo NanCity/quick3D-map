@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 49643520,
+    "mtime_ns": 1793612422633496400
+  },
+  "features": 59414,
+  "tiles": 2915,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "韶关市",
+  "license": "ODbL-1.0",
+  "index_bytes": 10559488,
+  "pack_bytes": 4272864,
+  "pack_sha256": "d67de40dcd59cf52595b21350f0ff93d138135d4739750bbcc10fea431f66a80",
+  "elapsed_seconds": 95.2
+}

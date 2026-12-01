@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2543616,
+    "mtime_ns": 1793610675351737600
+  },
+  "features": 4236,
+  "tiles": 87,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "龙港市",
+  "license": "ODbL-1.0",
+  "index_bytes": 749568,
+  "pack_bytes": 179741,
+  "pack_sha256": "bd418f95736015203e46daf2b81bb2dfdea14b4b8301f44b0926750e4696aebd",
+  "elapsed_seconds": 4.0
+}

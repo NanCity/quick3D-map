@@ -1,0 +1,34 @@
+{
+  "key": "cn-203483",
+  "name": "双鸭山市",
+  "center": [
+    131.1331152,
+    46.6738195
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-203483.osm.pbf",
+  "source_bytes": 1621893,
+  "source_mtime_ns": 1793601430426169700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-203483.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 5398,
+    "tree_rows": 12,
+    "green_areas": 1903,
+    "buildings": 2869,
+    "road_areas": 50
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2116,
+    "buildings:levels": 753
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 10234,
+  "elapsed_seconds": 8.0
+}

@@ -1,0 +1,147 @@
+{
+  "key": "cn-2131524",
+  "name": "南京市 · Geofabrik 无高程预览",
+  "center": [
+    118.7788631,
+    32.0438284
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\geofabrik-city-data\\source\\jiangsu-261126.osm.pbf",
+  "source_bytes": 80819907,
+  "source_mtime_ns": 1795770953035373700,
+  "source_timestamp_utc": "2026-11-26T21:21:01Z",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2131524.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "original",
+  "counts": {
+    "tree_points": 3219,
+    "waterways": 2537,
+    "roads": 57803,
+    "water_areas": 5751,
+    "green_areas": 3945,
+    "buildings": 70833,
+    "road_areas": 167,
+    "building_parts": 6497,
+    "tree_rows": 317
+  },
+  "water_data_version": 1,
+  "building_height_quality": {
+    "buildings:height": 15721,
+    "buildings:missing_or_unparseable": 52643,
+    "buildings:levels": 2469,
+    "building_parts:height": 6282,
+    "building_parts:levels": 83,
+    "building_parts:missing_or_unparseable": 132
+  },
+  "geometry_errors": {
+    "RuntimeError": 22
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 755152828,
+      "error": "invalid area (area_id=755152828)"
+    },
+    {
+      "type": "a",
+      "id": 897815692,
+      "error": "invalid area (area_id=897815692)"
+    },
+    {
+      "type": "a",
+      "id": 1759510536,
+      "error": "invalid area (area_id=1759510536)"
+    },
+    {
+      "type": "a",
+      "id": 2077347836,
+      "error": "invalid area (area_id=2077347836)"
+    },
+    {
+      "type": "a",
+      "id": 2608382098,
+      "error": "invalid area (area_id=2608382098)"
+    },
+    {
+      "type": "a",
+      "id": 2625427590,
+      "error": "invalid area (area_id=2625427590)"
+    },
+    {
+      "type": "a",
+      "id": 2701156924,
+      "error": "invalid area (area_id=2701156924)"
+    },
+    {
+      "type": "a",
+      "id": 2740748352,
+      "error": "invalid area (area_id=2740748352)"
+    },
+    {
+      "type": "a",
+      "id": 37862589,
+      "error": "invalid area (area_id=37862589)"
+    },
+    {
+      "type": "a",
+      "id": 2792957860,
+      "error": "invalid area (area_id=2792957860)"
+    },
+    {
+      "type": "a",
+      "id": 2816372696,
+      "error": "invalid area (area_id=2816372696)"
+    },
+    {
+      "type": "a",
+      "id": 2851938752,
+      "error": "invalid area (area_id=2851938752)"
+    },
+    {
+      "type": "a",
+      "id": 2852062070,
+      "error": "invalid area (area_id=2852062070)"
+    },
+    {
+      "type": "a",
+      "id": 2859990206,
+      "error": "invalid area (area_id=2859990206)"
+    },
+    {
+      "type": "a",
+      "id": 3020534552,
+      "error": "invalid area (area_id=3020534552)"
+    },
+    {
+      "type": "a",
+      "id": 3050827982,
+      "error": "invalid area (area_id=3050827982)"
+    },
+    {
+      "type": "a",
+      "id": 3050829274,
+      "error": "invalid area (area_id=3050829274)"
+    },
+    {
+      "type": "a",
+      "id": 42713039,
+      "error": "invalid area (area_id=42713039)"
+    },
+    {
+      "type": "a",
+      "id": 3137363876,
+      "error": "invalid area (area_id=3137363876)"
+    },
+    {
+      "type": "a",
+      "id": 3141537356,
+      "error": "invalid area (area_id=3141537356)"
+    }
+  ],
+  "database_features": 151069,
+  "elapsed_seconds": 170.5,
+  "terrain_mode": "flat",
+  "terrain_reference": "synthetic zero plane; no DEM or HGT"
+}

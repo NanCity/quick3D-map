@@ -1,0 +1,39 @@
+{
+  "key": "direct-chongqing",
+  "name": "重庆市",
+  "center": [
+    106.5479189,
+    29.5656729
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\chongqing\\chongqing-261101.osm.pbf",
+  "source_bytes": 31475681,
+  "source_mtime_ns": 1793599265722834100,
+  "source_timestamp_utc": "2026-11-01T21:21:36Z",
+  "license": "ODbL-1.0",
+  "boundary": null,
+  "boundary_policy": "provider extract extent",
+  "boundary_repaired": false,
+  "id_policy": "original",
+  "counts": {
+    "tree_points": 588,
+    "roads": 159274,
+    "green_areas": 10509,
+    "buildings": 33346,
+    "road_areas": 420,
+    "building_parts": 93,
+    "tree_rows": 58
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 31059,
+    "buildings:height": 178,
+    "buildings:levels": 2109,
+    "building_parts:height": 26,
+    "building_parts:levels": 34,
+    "building_parts:missing_or_unparseable": 33
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 204288,
+  "elapsed_seconds": 546.9
+}

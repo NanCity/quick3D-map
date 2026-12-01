@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 85098496,
+    "mtime_ns": 1793608957705561000
+  },
+  "features": 127264,
+  "tiles": 1285,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "桃園市",
+  "license": "ODbL-1.0",
+  "index_bytes": 23023616,
+  "pack_bytes": 6344277,
+  "pack_sha256": "6fc264cbac55f26a8ef04f1a401f0d45e621eb04111da2decb8bb9baf950787d",
+  "elapsed_seconds": 225.3
+}

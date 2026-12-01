@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 3678208,
+    "mtime_ns": 1793610391819136800
+  },
+  "features": 5305,
+  "tiles": 375,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "泊头市",
+  "license": "ODbL-1.0",
+  "index_bytes": 946176,
+  "pack_bytes": 332506,
+  "pack_sha256": "f510898115bb157d4e286bff044ef84136b1107f5d4fcbd2beddfb17bbe85e68",
+  "elapsed_seconds": 5.5
+}

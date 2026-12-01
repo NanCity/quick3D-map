@@ -1,0 +1,35 @@
+{
+  "key": "cn-2769643",
+  "name": "辽阳市",
+  "center": [
+    123.1695757,
+    41.2742898
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2769643.osm.pbf",
+  "source_bytes": 848253,
+  "source_mtime_ns": 1793601281734855100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2769643.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 3921,
+    "buildings": 1333,
+    "green_areas": 146,
+    "road_areas": 4,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1329,
+    "buildings:levels": 4,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5408,
+  "elapsed_seconds": 4.4
+}

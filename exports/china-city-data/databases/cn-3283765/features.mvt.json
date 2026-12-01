@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 51138560,
+    "mtime_ns": 1793611508883665600
+  },
+  "features": 73091,
+  "tiles": 2956,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "郑州市",
+  "license": "ODbL-1.0",
+  "index_bytes": 12836864,
+  "pack_bytes": 4141614,
+  "pack_sha256": "56f12303943efc6d7eba49f2d8747a298524f1b364efa32a4e993549aa772cd3",
+  "elapsed_seconds": 77.1
+}

@@ -1,0 +1,44 @@
+{
+  "key": "county-3263966",
+  "name": "福清市",
+  "center": [
+    119.3795377,
+    25.7237321
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3263966.osm.pbf",
+  "source_bytes": 2208271,
+  "source_mtime_ns": 1793604236153425000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3263966.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 80,
+    "roads": 17651,
+    "green_areas": 578,
+    "road_areas": 11,
+    "buildings": 16142,
+    "building_parts": 1,
+    "tree_rows": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 16136,
+    "buildings:levels": 6,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 11952900,
+      "error": "invalid area (area_id=11952900)"
+    }
+  ],
+  "database_features": 34467,
+  "elapsed_seconds": 42.3
+}

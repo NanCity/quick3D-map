@@ -1,0 +1,17 @@
+{
+    "named_links":  769,
+    "county_city_files":  399,
+    "way_node_reference_checks":  {
+                                      "county_failed":  0,
+                                      "prefecture_checked":  342,
+                                      "county_checked":  399,
+                                      "taiwan_failed":  0,
+                                      "prefecture_failed":  0,
+                                      "taiwan_checked":  22
+                                  },
+    "taiwan_city_county_files":  22,
+    "prefecture_and_supplement_files":  342,
+    "geofabrik_direct_regions":  6,
+    "note":  "These are OSM vector extracts, not complete measured 3D models; administrative coverage and current viewer integration remain incomplete.",
+    "source_timestamp_utc":  "2026-11-01T21:21:36Z"
+}

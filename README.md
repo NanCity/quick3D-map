@@ -6,6 +6,17 @@
 
 项目不附带 HGT 高程文件，原全国下载方案预计约需 28 GB 磁盘空间，实际占用取决于范围和分辨率。当前地图采用零高程平面；高程来源、下载与续传方法见下文“可选 HGT 下载”。
 
+## 获取地图数据
+
+`exports` 仅提交地图运行所需的 702 套城市数据、元数据和来源说明；备份、分析文件、日志及中间产物保留在本机。SQLite 索引和 MVT 数据包使用 Git LFS 保存。获取仓库时需要安装 Git LFS；在仓库目录中执行：
+
+```powershell
+git lfs install
+git lfs pull
+```
+
+需取得实际的大文件内容后再运行地图，只有 LFS 指针文件时无法读取城市数据。当前导出目录约 3.70 GiB，下载时需预留相应磁盘空间。
+
 ## 打开与构建
 
 使用 Qt Creator 打开 `quick3D-map.pro`，选择 Qt 6 的桌面 Kit 和独立构建目录。建议使用原工程的 Qt 6.11.1 / MSVC 2022 x64 Kit，构建目录可设为本目录下的 `build-release`。需要这些模块：Core、Gui、Widgets（数据库选择对话框）、Network、Positioning、Qml、Quick、QuickControls2、Quick3D、Sql、Concurrent。

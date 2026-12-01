@@ -1,0 +1,36 @@
+{
+  "key": "county-5672135",
+  "name": "宜兴市",
+  "center": [
+    119.817253,
+    31.3495972
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5672135.osm.pbf",
+  "source_bytes": 1553390,
+  "source_mtime_ns": 1793604469453304000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5672135.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 79,
+    "roads": 9188,
+    "buildings": 11671,
+    "green_areas": 353,
+    "building_parts": 1,
+    "tree_rows": 25
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9056,
+    "buildings:levels": 2551,
+    "buildings:height": 64,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 21317,
+  "elapsed_seconds": 21.2
+}

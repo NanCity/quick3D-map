@@ -1,0 +1,32 @@
+{
+  "key": "cn-3218285",
+  "name": "商丘市",
+  "center": [
+    115.6507447,
+    34.4168215
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3218285.osm.pbf",
+  "source_bytes": 3037373,
+  "source_mtime_ns": 1793601548423632300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3218285.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 33010,
+    "green_areas": 946,
+    "buildings": 10860,
+    "road_areas": 26,
+    "tree_rows": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10860
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 44846,
+  "elapsed_seconds": 25.5
+}

@@ -1,0 +1,45 @@
+{
+  "key": "cn-4430826",
+  "name": "扬州市",
+  "center": [
+    119.4077658,
+    32.3968554
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-4430826.osm.pbf",
+  "source_bytes": 4692000,
+  "source_mtime_ns": 1793603094267245300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-4430826.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 39,
+    "roads": 25332,
+    "buildings": 27157,
+    "green_areas": 821,
+    "road_areas": 21,
+    "tree_rows": 34,
+    "building_parts": 9
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 24998,
+    "buildings:levels": 462,
+    "buildings:height": 1697,
+    "building_parts:missing_or_unparseable": 9
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 43693475,
+      "error": "invalid area (area_id=43693475)"
+    }
+  ],
+  "database_features": 53413,
+  "elapsed_seconds": 72.7
+}

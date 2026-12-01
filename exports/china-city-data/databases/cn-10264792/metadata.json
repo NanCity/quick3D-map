@@ -1,0 +1,52 @@
+{
+  "key": "cn-10264792",
+  "name": "香港島 Hong Kong Island",
+  "center": [
+    114.1909750413441,
+    22.253463449999998
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-10264792.osm.pbf",
+  "source_bytes": 6891153,
+  "source_mtime_ns": 1793601160101266400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-10264792.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 993,
+    "roads": 30248,
+    "green_areas": 1501,
+    "building_parts": 1321,
+    "buildings": 15288,
+    "tree_rows": 160,
+    "road_areas": 56
+  },
+  "building_height_quality": {
+    "building_parts:height": 360,
+    "buildings:height": 361,
+    "buildings:missing_or_unparseable": 8422,
+    "buildings:levels": 6505,
+    "building_parts:levels": 819,
+    "building_parts:missing_or_unparseable": 142
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 1208642,
+      "error": "invalid area (area_id=1208642)"
+    },
+    {
+      "type": "a",
+      "id": 6154038,
+      "error": "invalid area (area_id=6154038)"
+    }
+  ],
+  "database_features": 49567,
+  "elapsed_seconds": 45.3
+}

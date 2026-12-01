@@ -1,0 +1,34 @@
+{
+  "key": "county-2761935",
+  "name": "和龙市",
+  "center": [
+    129.0043408,
+    42.5437508
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2761935.osm.pbf",
+  "source_bytes": 895365,
+  "source_mtime_ns": 1793604403481360000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2761935.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 64,
+    "roads": 3628,
+    "tree_rows": 10,
+    "buildings": 1490,
+    "green_areas": 1027,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1486,
+    "buildings:levels": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6220,
+  "elapsed_seconds": 8.4
+}

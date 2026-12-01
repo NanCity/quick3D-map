@@ -1,0 +1,32 @@
+{
+  "key": "county-5669508",
+  "name": "高邮市",
+  "center": [
+    119.4294614,
+    32.7861134
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5669508.osm.pbf",
+  "source_bytes": 1418894,
+  "source_mtime_ns": 1793604599013234500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5669508.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 5121,
+    "buildings": 4861,
+    "green_areas": 220
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3555,
+    "buildings:height": 1304,
+    "buildings:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 10202,
+  "elapsed_seconds": 10.3
+}

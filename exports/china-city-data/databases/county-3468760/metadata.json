@@ -1,0 +1,35 @@
+{
+  "key": "county-3468760",
+  "name": "昌邑市",
+  "center": [
+    119.4013261,
+    36.8394346
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3468760.osm.pbf",
+  "source_bytes": 2475134,
+  "source_mtime_ns": 1793604533495452200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3468760.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 218,
+    "roads": 11592,
+    "buildings": 9147,
+    "green_areas": 4201,
+    "road_areas": 623,
+    "tree_rows": 798
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9135,
+    "buildings:levels": 7,
+    "buildings:height": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 26579,
+  "elapsed_seconds": 30.4
+}

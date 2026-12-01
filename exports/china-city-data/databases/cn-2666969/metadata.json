@@ -1,0 +1,56 @@
+{
+  "key": "cn-2666969",
+  "name": "泉州市",
+  "center": [
+    118.6723605,
+    24.8755492
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2666969.osm.pbf",
+  "source_bytes": 4761007,
+  "source_mtime_ns": 1793602290985434100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-extra-2666969.osm",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 79,
+    "roads": 30376,
+    "green_areas": 922,
+    "buildings": 6605,
+    "road_areas": 49,
+    "tree_rows": 61,
+    "building_parts": 60
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6411,
+    "buildings:height": 30,
+    "buildings:levels": 164,
+    "building_parts:missing_or_unparseable": 25,
+    "building_parts:levels": 35
+  },
+  "geometry_errors": {
+    "RuntimeError": 3
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 36598414,
+      "error": "invalid area (area_id=36598414)"
+    },
+    {
+      "type": "a",
+      "id": 36598418,
+      "error": "invalid area (area_id=36598418)"
+    },
+    {
+      "type": "a",
+      "id": 42989149,
+      "error": "invalid area (area_id=42989149)"
+    }
+  ],
+  "database_features": 38152,
+  "elapsed_seconds": 29.0
+}

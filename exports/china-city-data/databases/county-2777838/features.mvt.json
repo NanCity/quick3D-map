@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1867776,
+    "mtime_ns": 1793606134663209500
+  },
+  "features": 2045,
+  "tiles": 289,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "凯里市",
+  "license": "ODbL-1.0",
+  "index_bytes": 409600,
+  "pack_bytes": 222954,
+  "pack_sha256": "e2cc88ecd716a67e2396ca75f2adfdd312b8265cb004227bf72d9cc5212233a2",
+  "elapsed_seconds": 4.9
+}

@@ -1,0 +1,33 @@
+{
+  "key": "county-2072081",
+  "name": "集安市",
+  "center": [
+    126.1831493,
+    41.1241078
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2072081.osm.pbf",
+  "source_bytes": 1146583,
+  "source_mtime_ns": 1793603937742841500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2072081.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1836,
+    "buildings": 764,
+    "green_areas": 101,
+    "road_areas": 7
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 760,
+    "buildings:height": 1,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2708,
+  "elapsed_seconds": 4.7
+}

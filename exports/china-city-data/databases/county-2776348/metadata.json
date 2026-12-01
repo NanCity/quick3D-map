@@ -1,0 +1,31 @@
+{
+  "key": "county-2776348",
+  "name": "北流市",
+  "center": [
+    110.3494957,
+    22.7111505
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2776348.osm.pbf",
+  "source_bytes": 526624,
+  "source_mtime_ns": 1793603608407891700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2776348.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2145,
+    "green_areas": 32,
+    "buildings": 83
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 82,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2260,
+  "elapsed_seconds": 2.9
+}

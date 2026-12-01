@@ -1,0 +1,33 @@
+{
+  "key": "county-3468769",
+  "name": "诸城市",
+  "center": [
+    119.4041185,
+    35.9957253
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3468769.osm.pbf",
+  "source_bytes": 543506,
+  "source_mtime_ns": 1793604299955936900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3468769.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3358,
+    "buildings": 2143,
+    "green_areas": 242,
+    "road_areas": 8,
+    "tree_rows": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2130,
+    "buildings:levels": 13
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5756,
+  "elapsed_seconds": 6.4
+}

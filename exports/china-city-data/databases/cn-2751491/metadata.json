@@ -1,0 +1,36 @@
+{
+  "key": "cn-2751491",
+  "name": "克拉玛依市 قاراماي شەھىرى",
+  "center": [
+    85.09006740602271,
+    45.482793099999995
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2751491.osm.pbf",
+  "source_bytes": 1102423,
+  "source_mtime_ns": 1793603217302317000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2751491.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 10466,
+    "buildings": 4512,
+    "green_areas": 198,
+    "road_areas": 4,
+    "tree_rows": 6,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4364,
+    "buildings:levels": 146,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 15187,
+  "elapsed_seconds": 9.6
+}

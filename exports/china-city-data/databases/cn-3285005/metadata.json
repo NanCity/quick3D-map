@@ -1,0 +1,38 @@
+{
+  "key": "cn-3285005",
+  "name": "阳泉市",
+  "center": [
+    113.5740284,
+    37.8563328
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3285005.osm.pbf",
+  "source_bytes": 1559511,
+  "source_mtime_ns": 1793602970355305000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3285005.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 56,
+    "roads": 6524,
+    "tree_rows": 40,
+    "buildings": 1120,
+    "green_areas": 264,
+    "road_areas": 35,
+    "building_parts": 49
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1100,
+    "buildings:levels": 18,
+    "building_parts:levels": 9,
+    "buildings:height": 2,
+    "building_parts:missing_or_unparseable": 40
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 8088,
+  "elapsed_seconds": 12.4
+}

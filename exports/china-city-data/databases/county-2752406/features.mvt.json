@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 5181440,
+    "mtime_ns": 1793610359116882200
+  },
+  "features": 8541,
+  "tiles": 511,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "阜康市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1515520,
+  "pack_bytes": 397503,
+  "pack_sha256": "a2d3663c274058b816134f62da9629e84f1613c96c0af566d8781687d399460f",
+  "elapsed_seconds": 6.5
+}

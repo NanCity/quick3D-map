@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 16015360,
+    "mtime_ns": 1793607262933374700
+  },
+  "features": 26579,
+  "tiles": 1075,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "昌邑市",
+  "license": "ODbL-1.0",
+  "index_bytes": 4558848,
+  "pack_bytes": 1192740,
+  "pack_sha256": "c1744a62959d25455e48541d599e3d5f8ae60244fc391952bfb35f0dea2a3bb0",
+  "elapsed_seconds": 26.7
+}

@@ -1,0 +1,34 @@
+{
+  "key": "cn-3070610",
+  "name": "娄底市",
+  "center": [
+    111.9890658,
+    27.6995215
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3070610.osm.pbf",
+  "source_bytes": 2346117,
+  "source_mtime_ns": 1793601800831244700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3070610.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 7577,
+    "green_areas": 1402,
+    "buildings": 5445,
+    "building_parts": 18,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 5444,
+    "building_parts:missing_or_unparseable": 18,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 14443,
+  "elapsed_seconds": 9.2
+}

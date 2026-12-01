@@ -1,0 +1,46 @@
+{
+  "key": "cn-4430899",
+  "name": "南通市",
+  "center": [
+    120.8904588,
+    31.9827896
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-4430899.osm.pbf",
+  "source_bytes": 7275399,
+  "source_mtime_ns": 1793601985381651800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-4430899.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 191,
+    "roads": 61685,
+    "buildings": 45423,
+    "green_areas": 2495,
+    "road_areas": 213,
+    "tree_rows": 154,
+    "building_parts": 15
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 44119,
+    "buildings:levels": 667,
+    "buildings:height": 637,
+    "building_parts:missing_or_unparseable": 13,
+    "building_parts:levels": 2
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 42713039,
+      "error": "invalid area (area_id=42713039)"
+    }
+  ],
+  "database_features": 110176,
+  "elapsed_seconds": 66.5
+}

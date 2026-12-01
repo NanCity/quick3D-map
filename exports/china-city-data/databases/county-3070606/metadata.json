@@ -1,0 +1,30 @@
+{
+  "key": "county-3070606",
+  "name": "涟源市",
+  "center": [
+    111.6593577,
+    27.6958345
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3070606.osm.pbf",
+  "source_bytes": 470160,
+  "source_mtime_ns": 1793604204764495500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3070606.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1357,
+    "green_areas": 10,
+    "buildings": 98
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 98
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1465,
+  "elapsed_seconds": 2.9
+}

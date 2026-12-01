@@ -1,0 +1,35 @@
+{
+  "key": "county-2983919",
+  "name": "宜都市",
+  "center": [
+    111.4436927,
+    30.3819696
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2983919.osm.pbf",
+  "source_bytes": 693315,
+  "source_mtime_ns": 1793603364003413700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2983919.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 25,
+    "roads": 3314,
+    "tree_rows": 1,
+    "green_areas": 153,
+    "buildings": 1786,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1763,
+    "buildings:levels": 22,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5283,
+  "elapsed_seconds": 2.9
+}

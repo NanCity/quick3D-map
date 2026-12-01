@@ -1,0 +1,38 @@
+{
+  "key": "cn-2753029",
+  "name": "锡林郭勒盟 ᠰᠢᠯᠢ ᠶᠢᠨ ᠭᠣᠣᠯ ᠠᠶᠢᠮᠠᠭ",
+  "center": [
+    114.33212328105154,
+    44.17252165
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2753029.osm.pbf",
+  "source_bytes": 3535179,
+  "source_mtime_ns": 1793601281682145000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2753029.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 327,
+    "roads": 13386,
+    "tree_rows": 82,
+    "green_areas": 888,
+    "buildings": 11087,
+    "road_areas": 32,
+    "building_parts": 298
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10752,
+    "buildings:levels": 316,
+    "building_parts:missing_or_unparseable": 280,
+    "building_parts:levels": 18,
+    "buildings:height": 19
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 26100,
+  "elapsed_seconds": 19.1
+}

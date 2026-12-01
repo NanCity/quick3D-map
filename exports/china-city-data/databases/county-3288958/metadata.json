@@ -1,0 +1,38 @@
+{
+  "key": "county-3288958",
+  "name": "巢湖市",
+  "center": [
+    117.8594813,
+    31.600963
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3288958.osm.pbf",
+  "source_bytes": 1024174,
+  "source_mtime_ns": 1793603937891731200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3288958.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 3000,
+    "buildings": 530,
+    "green_areas": 240,
+    "building_parts": 26,
+    "road_areas": 12
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 427,
+    "buildings:height": 6,
+    "building_parts:missing_or_unparseable": 5,
+    "buildings:levels": 97,
+    "building_parts:height": 7,
+    "building_parts:levels": 14
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3809,
+  "elapsed_seconds": 4.9
+}

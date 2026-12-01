@@ -1,0 +1,31 @@
+{
+  "key": "county-5654933",
+  "name": "招远市",
+  "center": [
+    120.4281727,
+    37.3538319
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5654933.osm.pbf",
+  "source_bytes": 1586391,
+  "source_mtime_ns": 1793604299999701700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5654933.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 12138,
+    "green_areas": 87,
+    "buildings": 286,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 286
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 12513,
+  "elapsed_seconds": 13.3
+}

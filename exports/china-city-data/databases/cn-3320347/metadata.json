@@ -1,0 +1,39 @@
+{
+  "key": "cn-3320347",
+  "name": "连云港市",
+  "center": [
+    119.2171662,
+    34.5933134
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3320347.osm.pbf",
+  "source_bytes": 3375837,
+  "source_mtime_ns": 1793601949741716400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3320347.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 150,
+    "roads": 27791,
+    "tree_rows": 13,
+    "buildings": 12353,
+    "green_areas": 540,
+    "road_areas": 28,
+    "building_parts": 49
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 12304,
+    "buildings:levels": 27,
+    "buildings:height": 22,
+    "building_parts:height": 46,
+    "building_parts:missing_or_unparseable": 1,
+    "building_parts:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 40924,
+  "elapsed_seconds": 16.2
+}

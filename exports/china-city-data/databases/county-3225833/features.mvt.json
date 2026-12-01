@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 5644288,
+    "mtime_ns": 1793607545039989700
+  },
+  "features": 6553,
+  "tiles": 607,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "南安市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1212416,
+  "pack_bytes": 590783,
+  "pack_sha256": "d6d009e840d3ccbed8d8d14cdb10ca9f8e76325b49b6d0317a57677535e3ac13",
+  "elapsed_seconds": 10.6
+}

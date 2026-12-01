@@ -1,0 +1,31 @@
+{
+  "key": "county-5670635",
+  "name": "海安市",
+  "center": [
+    120.4629239,
+    32.5348763
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5670635.osm.pbf",
+  "source_bytes": 865251,
+  "source_mtime_ns": 1793604158050559000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5670635.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 5743,
+    "buildings": 10040,
+    "green_areas": 13,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10040
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 15797,
+  "elapsed_seconds": 15.6
+}

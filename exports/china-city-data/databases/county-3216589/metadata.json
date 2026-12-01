@@ -1,0 +1,32 @@
+{
+  "key": "county-3216589",
+  "name": "枣阳市",
+  "center": [
+    112.7665716,
+    32.1307686
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3216589.osm.pbf",
+  "source_bytes": 566037,
+  "source_mtime_ns": 1793603740171758800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3216589.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2337,
+    "tree_rows": 45,
+    "road_areas": 36,
+    "buildings": 154,
+    "green_areas": 125
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 154
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2697,
+  "elapsed_seconds": 2.5
+}

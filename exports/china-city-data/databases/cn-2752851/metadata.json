@@ -1,0 +1,37 @@
+{
+  "key": "cn-2752851",
+  "name": "呼和浩特市",
+  "center": [
+    111.6601939,
+    40.8184528
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2752851.osm.pbf",
+  "source_bytes": 2782890,
+  "source_mtime_ns": 1793602166906166400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2752851.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 33,
+    "roads": 14597,
+    "green_areas": 1689,
+    "buildings": 7526,
+    "road_areas": 37,
+    "tree_rows": 78,
+    "building_parts": 33
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7433,
+    "buildings:levels": 89,
+    "buildings:height": 4,
+    "building_parts:missing_or_unparseable": 33
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 23993,
+  "elapsed_seconds": 64.5
+}

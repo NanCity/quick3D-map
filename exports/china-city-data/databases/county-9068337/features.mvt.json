@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 561152,
+    "mtime_ns": 1793610354915893100
+  },
+  "features": 819,
+  "tiles": 183,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "双河市",
+  "license": "ODbL-1.0",
+  "index_bytes": 188416,
+  "pack_bytes": 75223,
+  "pack_sha256": "318436a8fbc5b85e9192b325c2cf89677473dd340ba5de1770ca63f7f0083e86",
+  "elapsed_seconds": 0.8
+}

@@ -1,0 +1,51 @@
+{
+  "key": "cn-2744938",
+  "name": "那曲市 ནག་ཆུ་ས་ཁུལ།",
+  "center": [
+    89.74459293219601,
+    33.21153495
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2744938.osm.pbf",
+  "source_bytes": 9009641,
+  "source_mtime_ns": 1793603132358071700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2744938.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 26384,
+    "buildings": 31521,
+    "building_parts": 4,
+    "green_areas": 113,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 31521,
+    "building_parts:missing_or_unparseable": 4
+  },
+  "geometry_errors": {
+    "RuntimeError": 3
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 1610378,
+      "error": "invalid area (area_id=1610378)"
+    },
+    {
+      "type": "a",
+      "id": 28480216,
+      "error": "invalid area (area_id=28480216)"
+    },
+    {
+      "type": "a",
+      "id": 28494388,
+      "error": "invalid area (area_id=28494388)"
+    }
+  ],
+  "database_features": 58024,
+  "elapsed_seconds": 73.4
+}

@@ -1,0 +1,36 @@
+{
+  "key": "cn-3290707",
+  "name": "邢台市",
+  "center": [
+    114.499746,
+    37.0616519
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3290707.osm.pbf",
+  "source_bytes": 3400934,
+  "source_mtime_ns": 1793602970327846300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3290707.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 30643,
+    "road_areas": 15,
+    "buildings": 13564,
+    "green_areas": 411,
+    "building_parts": 1,
+    "tree_rows": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 13555,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:levels": 4,
+    "buildings:height": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 44635,
+  "elapsed_seconds": 54.7
+}

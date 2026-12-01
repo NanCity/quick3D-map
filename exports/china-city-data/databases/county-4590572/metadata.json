@@ -1,0 +1,33 @@
+{
+  "key": "county-4590572",
+  "name": "平湖市",
+  "center": [
+    121.0116196,
+    30.6782402
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4590572.osm.pbf",
+  "source_bytes": 674704,
+  "source_mtime_ns": 1793604598987722300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4590572.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 394,
+    "roads": 4758,
+    "buildings": 2051,
+    "green_areas": 39,
+    "tree_rows": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2050,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7245,
+  "elapsed_seconds": 5.9
+}

@@ -1,0 +1,39 @@
+{
+  "key": "cn-2801712",
+  "name": "临沂市",
+  "center": [
+    118.3506988,
+    35.1032403
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2801712.osm.pbf",
+  "source_bytes": 6385020,
+  "source_mtime_ns": 1793601800867853100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2801712.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 164,
+    "roads": 53536,
+    "buildings": 18224,
+    "green_areas": 2985,
+    "building_parts": 398,
+    "road_areas": 122,
+    "tree_rows": 21
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 17708,
+    "buildings:levels": 460,
+    "building_parts:levels": 266,
+    "buildings:height": 56,
+    "building_parts:missing_or_unparseable": 62,
+    "building_parts:height": 70
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 75450,
+  "elapsed_seconds": 41.6
+}

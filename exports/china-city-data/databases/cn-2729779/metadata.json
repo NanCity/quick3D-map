@@ -1,0 +1,36 @@
+{
+  "key": "cn-2729779",
+  "name": "丽江市",
+  "center": [
+    100.2249797,
+    26.8595868
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2729779.osm.pbf",
+  "source_bytes": 6877687,
+  "source_mtime_ns": 1793601898133303200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2729779.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 26,
+    "roads": 23606,
+    "tree_rows": 6,
+    "green_areas": 1639,
+    "buildings": 20211,
+    "road_areas": 60,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 20176,
+    "buildings:levels": 35,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 45551,
+  "elapsed_seconds": 31.4
+}

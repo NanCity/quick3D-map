@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 4034560,
+    "mtime_ns": 1793605813479438800
+  },
+  "features": 3809,
+  "tiles": 525,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "巢湖市",
+  "license": "ODbL-1.0",
+  "index_bytes": 737280,
+  "pack_bytes": 489696,
+  "pack_sha256": "81b5d1f6e964c680ba3a14fe76ca315787008373eaa2887e4f3f7ce27d2384d2",
+  "elapsed_seconds": 9.9
+}

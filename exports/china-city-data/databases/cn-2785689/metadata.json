@@ -1,0 +1,33 @@
+{
+  "key": "cn-2785689",
+  "name": "攀枝花市",
+  "center": [
+    101.7179276,
+    26.5860102
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2785689.osm.pbf",
+  "source_bytes": 1840461,
+  "source_mtime_ns": 1793601199174510600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2785689.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 7902,
+    "buildings": 3041,
+    "road_areas": 132,
+    "green_areas": 532
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2933,
+    "buildings:levels": 101,
+    "buildings:height": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11607,
+  "elapsed_seconds": 14.1
+}

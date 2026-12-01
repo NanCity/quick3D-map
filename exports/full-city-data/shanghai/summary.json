@@ -1,0 +1,57 @@
+{
+  "city": "shanghai",
+  "source": "E:\\NanCy\\MapViewer\\exports\\full-city-data\\source\\shanghai-261031.osm.pbf",
+  "source_timestamp_utc": "2026-10-31T21:23:06Z",
+  "source_provider": "OpenStreetMap contributors via Geofabrik",
+  "license": "ODbL-1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "boundary": "boundary.geojson",
+  "boundary_policy": "OSM administrative boundary; features intersecting it keep complete geometry",
+  "counts": {
+    "tree_points": 4312,
+    "roads": 212216,
+    "green_areas": 8043,
+    "buildings": 153906,
+    "road_areas": 545,
+    "building_parts": 3547,
+    "tree_rows": 838
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 145133,
+    "buildings:height": 1070,
+    "buildings:levels": 7703,
+    "building_parts:levels": 1061,
+    "building_parts:height": 2119,
+    "building_parts:missing_or_unparseable": 367
+  },
+  "geometry_errors": {
+    "RuntimeError": 4
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 2855329160,
+      "error": "invalid area (area_id=2855329160)"
+    },
+    {
+      "type": "a",
+      "id": 2918876162,
+      "error": "invalid area (area_id=2918876162)"
+    },
+    {
+      "type": "a",
+      "id": 3103513406,
+      "error": "invalid area (area_id=3103513406)"
+    },
+    {
+      "type": "a",
+      "id": 42538833,
+      "error": "invalid area (area_id=42538833)"
+    }
+  ],
+  "tile_count": 4359,
+  "database_features": 383407,
+  "sqlite": "features.sqlite",
+  "tiles_index": "tiles-index.json",
+  "elapsed_seconds": 482.4
+}

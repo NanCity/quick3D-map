@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 32096256,
+    "mtime_ns": 1793609306832701100
+  },
+  "features": 31051,
+  "tiles": 3035,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "十堰市",
+  "license": "ODbL-1.0",
+  "index_bytes": 5664768,
+  "pack_bytes": 3293858,
+  "pack_sha256": "cf418a8478beb9540e84c04bf5109cf38e5ae305fff80c64dbd2c456ded23d92",
+  "elapsed_seconds": 54.9
+}

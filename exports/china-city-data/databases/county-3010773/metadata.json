@@ -1,0 +1,34 @@
+{
+  "key": "county-3010773",
+  "name": "济源市",
+  "center": [
+    112.5810521,
+    35.0945453
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3010773.osm.pbf",
+  "source_bytes": 843485,
+  "source_mtime_ns": 1793603808671349000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3010773.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 3025,
+    "tree_rows": 1,
+    "green_areas": 195,
+    "buildings": 696,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 695,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3922,
+  "elapsed_seconds": 4.6
+}

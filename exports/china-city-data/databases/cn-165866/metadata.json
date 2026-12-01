@@ -1,0 +1,37 @@
+{
+  "key": "cn-165866",
+  "name": "庆阳市",
+  "center": [
+    107.6384287,
+    35.7106146
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-165866.osm.pbf",
+  "source_bytes": 5571081,
+  "source_mtime_ns": 1793602345115587500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-165866.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 30,
+    "roads": 26775,
+    "green_areas": 2559,
+    "buildings": 11503,
+    "road_areas": 8,
+    "tree_rows": 1079,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 11488,
+    "buildings:height": 4,
+    "building_parts:height": 1,
+    "buildings:levels": 11
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 41955,
+  "elapsed_seconds": 30.8
+}

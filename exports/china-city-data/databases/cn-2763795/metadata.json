@@ -1,0 +1,33 @@
+{
+  "key": "cn-2763795",
+  "name": "四平市",
+  "center": [
+    124.364739,
+    43.1669821
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2763795.osm.pbf",
+  "source_bytes": 1240953,
+  "source_mtime_ns": 1793601199223881800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2763795.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 7609,
+    "green_areas": 549,
+    "buildings": 3092,
+    "tree_rows": 5,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3091,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11257,
+  "elapsed_seconds": 10.6
+}

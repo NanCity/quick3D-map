@@ -1,0 +1,38 @@
+{
+  "key": "county-2727734",
+  "name": "大理市",
+  "center": [
+    100.2468841,
+    25.5969683
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2727734.osm.pbf",
+  "source_bytes": 2944435,
+  "source_mtime_ns": 1793604000985807000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2727734.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 166,
+    "roads": 13594,
+    "tree_rows": 224,
+    "road_areas": 76,
+    "green_areas": 1592,
+    "buildings": 11225,
+    "building_parts": 22
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 11157,
+    "buildings:levels": 60,
+    "building_parts:missing_or_unparseable": 12,
+    "buildings:height": 8,
+    "building_parts:levels": 10
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 26899,
+  "elapsed_seconds": 43.0
+}

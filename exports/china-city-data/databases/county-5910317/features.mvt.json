@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2265088,
+    "mtime_ns": 1793607380599693100
+  },
+  "features": 3818,
+  "tiles": 105,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "临夏市",
+  "license": "ODbL-1.0",
+  "index_bytes": 704512,
+  "pack_bytes": 167954,
+  "pack_sha256": "d14d15ab7b1fb03d0c18bd32552fabb180e2ca90a8c8811bd55d1ac91bcd3dc1",
+  "elapsed_seconds": 5.2
+}

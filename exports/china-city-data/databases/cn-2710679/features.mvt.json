@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 8458240,
+    "mtime_ns": 1793607296911233200
+  },
+  "features": 10213,
+  "tiles": 1998,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "克孜勒苏柯尔克孜自治州 قىزىلسۇ قىرغىز ئاپتونوم ئوبلاستى / قىزىلسۇۇ قىرعىز اپتونوم وبلاسى",
+  "license": "ODbL-1.0",
+  "index_bytes": 1904640,
+  "pack_bytes": 988568,
+  "pack_sha256": "89c5202e671f2c110d2aa16390972886aa03bbbc24f0ece496148a6978c55978",
+  "elapsed_seconds": 5.5
+}

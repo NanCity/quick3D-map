@@ -1,0 +1,39 @@
+{
+  "key": "tw-2497975",
+  "name": "南投縣",
+  "center": [
+    120.93291098389277,
+    23.84053335
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-2497975.osm.pbf",
+  "source_bytes": 7167089,
+  "source_mtime_ns": 1793599605669492300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-2497975.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 246,
+    "roads": 34255,
+    "tree_rows": 207,
+    "green_areas": 885,
+    "buildings": 13285,
+    "road_areas": 52,
+    "building_parts": 27
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 12993,
+    "buildings:levels": 276,
+    "buildings:height": 16,
+    "building_parts:height": 5,
+    "building_parts:levels": 21,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 48957,
+  "elapsed_seconds": 89.0
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1495040,
+    "mtime_ns": 1793607182906714500
+  },
+  "features": 2058,
+  "tiles": 409,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "安丘市",
+  "license": "ODbL-1.0",
+  "index_bytes": 442368,
+  "pack_bytes": 191922,
+  "pack_sha256": "936a92c638b58561fe63a46edf839a284d6405a8f8e1503a59a66bfd2b161fbc",
+  "elapsed_seconds": 1.7
+}

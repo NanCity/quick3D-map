@@ -1,0 +1,34 @@
+{
+  "key": "cn-2717249",
+  "name": "德宏傣族景颇族自治州",
+  "center": [
+    98.0201440621353,
+    24.59099595
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2717249.osm.pbf",
+  "source_bytes": 3417902,
+  "source_mtime_ns": 1793602970362335400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2717249.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 17,
+    "roads": 21785,
+    "green_areas": 260,
+    "road_areas": 26,
+    "buildings": 6293,
+    "building_parts": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6293,
+    "building_parts:missing_or_unparseable": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 28385,
+  "elapsed_seconds": 41.5
+}

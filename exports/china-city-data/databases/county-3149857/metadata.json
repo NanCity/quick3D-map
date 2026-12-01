@@ -1,0 +1,32 @@
+{
+  "key": "county-3149857",
+  "name": "祁阳市",
+  "center": [
+    111.8349758,
+    26.5827514
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3149857.osm.pbf",
+  "source_bytes": 520990,
+  "source_mtime_ns": 1793604001020216300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3149857.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1203,
+    "green_areas": 61,
+    "buildings": 67,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 60,
+    "buildings:levels": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1335,
+  "elapsed_seconds": 3.6
+}

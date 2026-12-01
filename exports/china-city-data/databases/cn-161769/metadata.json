@@ -1,0 +1,38 @@
+{
+  "key": "cn-161769",
+  "name": "呼伦贝尔市 ᠬᠥᠯᠥᠨ ᠪᠤᠶᠢᠷ",
+  "center": [
+    119.7370167,
+    49.2125235
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-161769.osm.pbf",
+  "source_bytes": 7868290,
+  "source_mtime_ns": 1793603132319072600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-161769.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 17,
+    "roads": 20086,
+    "buildings": 13297,
+    "green_areas": 3873,
+    "road_areas": 51,
+    "tree_rows": 112,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:levels": 82,
+    "buildings:missing_or_unparseable": 13172,
+    "building_parts:levels": 1,
+    "buildings:height": 43,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 37439,
+  "elapsed_seconds": 69.6
+}

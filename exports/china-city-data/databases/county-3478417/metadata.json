@@ -1,0 +1,41 @@
+{
+  "key": "county-3478417",
+  "name": "玉环市",
+  "center": [
+    121.2276288,
+    28.1395469
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3478417.osm.pbf",
+  "source_bytes": 625912,
+  "source_mtime_ns": 1793603772774546400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3478417.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 4397,
+    "buildings": 423,
+    "green_areas": 114,
+    "building_parts": 2,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 423,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 33242448,
+      "error": "invalid area (area_id=33242448)"
+    }
+  ],
+  "database_features": 4937,
+  "elapsed_seconds": 3.2
+}

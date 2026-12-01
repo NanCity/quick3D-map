@@ -1,0 +1,36 @@
+{
+  "key": "cn-3220387",
+  "name": "安庆市",
+  "center": [
+    117.0515956,
+    30.5276161
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3220387.osm.pbf",
+  "source_bytes": 2759060,
+  "source_mtime_ns": 1793601654145647800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3220387.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 9863,
+    "buildings": 2970,
+    "green_areas": 640,
+    "road_areas": 18,
+    "tree_rows": 22,
+    "building_parts": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2960,
+    "buildings:levels": 10,
+    "building_parts:levels": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 13516,
+  "elapsed_seconds": 11.3
+}

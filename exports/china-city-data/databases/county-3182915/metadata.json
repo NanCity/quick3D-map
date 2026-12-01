@@ -1,0 +1,30 @@
+{
+  "key": "county-3182915",
+  "name": "高安市",
+  "center": [
+    115.3732877,
+    28.4210741
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3182915.osm.pbf",
+  "source_bytes": 595455,
+  "source_mtime_ns": 1793604267750297200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3182915.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1262,
+    "buildings": 216,
+    "green_areas": 136
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 216
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1614,
+  "elapsed_seconds": 3.6
+}

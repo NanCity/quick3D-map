@@ -1,0 +1,36 @@
+{
+  "key": "cn-2753408",
+  "name": "通辽市 ᠲᠦᠩᠯᠢᠶᠣᠤ ᠬᠣᠲᠠ",
+  "center": [
+    122.05877827420088,
+    43.9609857
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2753408.osm.pbf",
+  "source_bytes": 2712524,
+  "source_mtime_ns": 1793601281729153500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2753408.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 16681,
+    "buildings": 7177,
+    "green_areas": 328,
+    "road_areas": 10,
+    "tree_rows": 5,
+    "building_parts": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7176,
+    "building_parts:missing_or_unparseable": 4,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 24207,
+  "elapsed_seconds": 18.8
+}

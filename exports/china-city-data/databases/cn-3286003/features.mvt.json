@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 17461248,
+    "mtime_ns": 1793606347643294100
+  },
+  "features": 19172,
+  "tiles": 2924,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "临汾市",
+  "license": "ODbL-1.0",
+  "index_bytes": 3559424,
+  "pack_bytes": 2065259,
+  "pack_sha256": "593a331fc4ca3e8636583b344f3b43d2c63464fbdf5c6456cc863b826a391a1d",
+  "elapsed_seconds": 44.4
+}

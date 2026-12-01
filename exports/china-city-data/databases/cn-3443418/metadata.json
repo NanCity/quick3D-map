@@ -1,0 +1,44 @@
+{
+  "key": "cn-3443418",
+  "name": "沧州市",
+  "center": [
+    116.8511597,
+    38.3042796
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3443418.osm.pbf",
+  "source_bytes": 5337246,
+  "source_mtime_ns": 1793601732677962400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3443418.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 11,
+    "roads": 45515,
+    "buildings": 27271,
+    "road_areas": 26,
+    "green_areas": 474,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 27217,
+    "buildings:levels": 43,
+    "buildings:height": 11,
+    "building_parts:height": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 43712007,
+      "error": "invalid area (area_id=43712007)"
+    }
+  ],
+  "database_features": 73298,
+  "elapsed_seconds": 38.8
+}

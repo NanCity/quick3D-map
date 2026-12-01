@@ -1,0 +1,38 @@
+{
+  "key": "cn-3296588",
+  "name": "太原市",
+  "center": [
+    112.5437075,
+    37.8699921
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3296588.osm.pbf",
+  "source_bytes": 2937940,
+  "source_mtime_ns": 1793602166587014300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3296588.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 429,
+    "roads": 24416,
+    "tree_rows": 17,
+    "green_areas": 719,
+    "buildings": 10906,
+    "building_parts": 29,
+    "road_areas": 129
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10671,
+    "building_parts:missing_or_unparseable": 18,
+    "buildings:levels": 131,
+    "buildings:height": 104,
+    "building_parts:levels": 11
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 36645,
+  "elapsed_seconds": 14.8
+}

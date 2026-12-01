@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 3362816,
+    "mtime_ns": 1793607537811731700
+  },
+  "features": 5234,
+  "tiles": 521,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "昌吉市",
+  "license": "ODbL-1.0",
+  "index_bytes": 962560,
+  "pack_bytes": 331274,
+  "pack_sha256": "efe4016037c6711e9ecf1b0c01d09b6fa69b4407426d3ff44662719ceb366e89",
+  "elapsed_seconds": 5.1
+}

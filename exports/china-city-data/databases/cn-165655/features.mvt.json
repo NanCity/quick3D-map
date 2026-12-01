@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 15675392,
+    "mtime_ns": 1793606437831551900
+  },
+  "features": 22103,
+  "tiles": 5254,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "酒泉市",
+  "license": "ODbL-1.0",
+  "index_bytes": 4145152,
+  "pack_bytes": 2176391,
+  "pack_sha256": "ac1acf972b4103f8f6d64ccee351d59927c7cf9103b61489c1ac28ff265ae53f",
+  "elapsed_seconds": 10.6
+}

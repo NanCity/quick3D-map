@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 4993024,
+    "mtime_ns": 1793609921852733100
+  },
+  "features": 6792,
+  "tiles": 1464,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "阜新市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1318912,
+  "pack_bytes": 661195,
+  "pack_sha256": "4b23d6c9a6ddb3c15cc14f0b2a3d8e22db1d07ee8b0a57a855a4eb4face7887b",
+  "elapsed_seconds": 2.6
+}

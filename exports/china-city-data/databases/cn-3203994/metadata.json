@@ -1,0 +1,52 @@
+{
+  "key": "cn-3203994",
+  "name": "韶关市",
+  "center": [
+    113.5922116,
+    24.8136095
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3203994.osm.pbf",
+  "source_bytes": 6704368,
+  "source_mtime_ns": 1793602021582966900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3203994.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 949,
+    "roads": 21081,
+    "green_areas": 1444,
+    "buildings": 35288,
+    "road_areas": 127,
+    "building_parts": 90,
+    "tree_rows": 435
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 35194,
+    "buildings:levels": 45,
+    "building_parts:missing_or_unparseable": 51,
+    "buildings:height": 49,
+    "building_parts:levels": 9,
+    "building_parts:height": 30
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 39213991,
+      "error": "invalid area (area_id=39213991)"
+    },
+    {
+      "type": "a",
+      "id": 35226098,
+      "error": "invalid area (area_id=35226098)"
+    }
+  ],
+  "database_features": 59414,
+  "elapsed_seconds": 31.9
+}

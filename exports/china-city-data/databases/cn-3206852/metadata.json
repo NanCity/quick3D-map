@@ -1,0 +1,45 @@
+{
+  "key": "cn-3206852",
+  "name": "南阳市",
+  "center": [
+    112.5292693,
+    33.0010496
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3206852.osm.pbf",
+  "source_bytes": 5932044,
+  "source_mtime_ns": 1793601319946726400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3206852.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 38,
+    "roads": 28491,
+    "green_areas": 553,
+    "buildings": 2851,
+    "road_areas": 83,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2842,
+    "buildings:levels": 8,
+    "buildings:height": 1,
+    "building_parts:height": 1,
+    "building_parts:missing_or_unparseable": 2
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 43339743,
+      "error": "invalid area (area_id=43339743)"
+    }
+  ],
+  "database_features": 32019,
+  "elapsed_seconds": 24.8
+}

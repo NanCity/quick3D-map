@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 397312,
+    "mtime_ns": 1793610349893266400
+  },
+  "features": 525,
+  "tiles": 74,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "阿拉山口市",
+  "license": "ODbL-1.0",
+  "index_bytes": 143360,
+  "pack_bytes": 42413,
+  "pack_sha256": "d01dc5142452ba1e59c9b87178df74fcd91a794b01f528d65e26eb3d6b0aff62",
+  "elapsed_seconds": 0.7
+}

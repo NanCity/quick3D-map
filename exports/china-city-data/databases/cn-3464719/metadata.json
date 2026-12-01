@@ -1,0 +1,39 @@
+{
+  "key": "cn-3464719",
+  "name": "佛山市",
+  "center": [
+    113.1159558,
+    23.0239788
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3464719.osm.pbf",
+  "source_bytes": 8006205,
+  "source_mtime_ns": 1793603285046823100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3464719.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 300,
+    "roads": 66387,
+    "green_areas": 2210,
+    "buildings": 18656,
+    "road_areas": 64,
+    "building_parts": 157,
+    "tree_rows": 150
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 16469,
+    "buildings:height": 531,
+    "buildings:levels": 1656,
+    "building_parts:levels": 19,
+    "building_parts:missing_or_unparseable": 92,
+    "building_parts:height": 46
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 87924,
+  "elapsed_seconds": 132.2
+}

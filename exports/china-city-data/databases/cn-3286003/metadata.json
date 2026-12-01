@@ -1,0 +1,36 @@
+{
+  "key": "cn-3286003",
+  "name": "临汾市",
+  "center": [
+    111.5083202,
+    36.0833056
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3286003.osm.pbf",
+  "source_bytes": 3577334,
+  "source_mtime_ns": 1793603004801692800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3286003.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 118,
+    "roads": 14985,
+    "buildings": 2811,
+    "green_areas": 1210,
+    "road_areas": 11,
+    "building_parts": 1,
+    "tree_rows": 36
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2789,
+    "buildings:levels": 22,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 19172,
+  "elapsed_seconds": 37.0
+}

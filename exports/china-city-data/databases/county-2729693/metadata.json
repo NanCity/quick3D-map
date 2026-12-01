@@ -1,0 +1,35 @@
+{
+  "key": "county-2729693",
+  "name": "香格里拉市",
+  "center": [
+    99.7040577,
+    27.8363076
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2729693.osm.pbf",
+  "source_bytes": 2573219,
+  "source_mtime_ns": 1793604369742042800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2729693.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 12,
+    "roads": 7015,
+    "green_areas": 838,
+    "road_areas": 11,
+    "buildings": 871,
+    "tree_rows": 33
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 840,
+    "buildings:levels": 30,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 8780,
+  "elapsed_seconds": 17.3
+}

@@ -1,0 +1,35 @@
+{
+  "key": "cn-3008552",
+  "name": "大同市",
+  "center": [
+    113.2952665,
+    40.0923194
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3008552.osm.pbf",
+  "source_bytes": 2682235,
+  "source_mtime_ns": 1793602166836163900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3008552.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 14538,
+    "tree_rows": 12,
+    "buildings": 6392,
+    "green_areas": 624,
+    "road_areas": 37
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6384,
+    "buildings:height": 3,
+    "buildings:levels": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 21604,
+  "elapsed_seconds": 18.2
+}

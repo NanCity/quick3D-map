@@ -1,0 +1,38 @@
+{
+  "key": "tw-3339695",
+  "name": "金門縣",
+  "center": [
+    118.35342633677061,
+    24.4198492
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-3339695.osm.pbf",
+  "source_bytes": 1985963,
+  "source_mtime_ns": 1793599590197431300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-3339695.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 108,
+    "roads": 5554,
+    "tree_rows": 59,
+    "green_areas": 1058,
+    "buildings": 4519,
+    "road_areas": 43,
+    "building_parts": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4358,
+    "buildings:levels": 159,
+    "buildings:height": 2,
+    "building_parts:missing_or_unparseable": 2,
+    "building_parts:levels": 9
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 11352,
+  "elapsed_seconds": 10.2
+}

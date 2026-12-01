@@ -1,0 +1,30 @@
+{
+  "key": "county-2783471",
+  "name": "清镇市",
+  "center": [
+    106.4669025,
+    26.5587236
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2783471.osm.pbf",
+  "source_bytes": 449744,
+  "source_mtime_ns": 1793603542123214700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2783471.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1671,
+    "green_areas": 30,
+    "buildings": 138
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 138
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1839,
+  "elapsed_seconds": 2.2
+}

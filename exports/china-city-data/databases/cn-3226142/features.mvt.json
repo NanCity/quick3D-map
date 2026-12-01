@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 36139008,
+    "mtime_ns": 1793609212350886100
+  },
+  "features": 24806,
+  "tiles": 1409,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "铜川市",
+  "license": "ODbL-1.0",
+  "index_bytes": 4456448,
+  "pack_bytes": 3410410,
+  "pack_sha256": "5ae263934f08123c6b1c0feeea2bc57bbce4a137d98a5980ada76eff366b3bed",
+  "elapsed_seconds": 55.1
+}

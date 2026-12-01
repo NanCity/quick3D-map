@@ -1,0 +1,31 @@
+{
+  "key": "county-2770974",
+  "name": "凌海市",
+  "center": [
+    121.3540069,
+    41.1704809
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2770974.osm.pbf",
+  "source_bytes": 1137645,
+  "source_mtime_ns": 1793604631519326700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2770974.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1487,
+    "green_areas": 6,
+    "buildings": 545,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 545
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2039,
+  "elapsed_seconds": 4.3
+}

@@ -1,0 +1,39 @@
+{
+  "key": "cn-2049312",
+  "name": "甘孜藏族自治州 དཀར་མཛེས་བོད་རིགས་རང་སྐྱོང་ཁུལ།",
+  "center": [
+    100.36897257155249,
+    31.089033
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2049312.osm.pbf",
+  "source_bytes": 12307231,
+  "source_mtime_ns": 1793602021490029100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2049312.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 38,
+    "roads": 37522,
+    "buildings": 9288,
+    "green_areas": 1283,
+    "road_areas": 43,
+    "building_parts": 12,
+    "tree_rows": 32
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9180,
+    "buildings:height": 3,
+    "building_parts:missing_or_unparseable": 5,
+    "buildings:levels": 105,
+    "building_parts:height": 4,
+    "building_parts:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 48218,
+  "elapsed_seconds": 34.3
+}

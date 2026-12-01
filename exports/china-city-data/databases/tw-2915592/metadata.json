@@ -1,0 +1,38 @@
+{
+  "key": "tw-2915592",
+  "name": "苗栗縣",
+  "center": [
+    120.87510832612662,
+    24.514349250000002
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-2915592.osm.pbf",
+  "source_bytes": 11077833,
+  "source_mtime_ns": 1793599620683951200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-2915592.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 230,
+    "roads": 41257,
+    "green_areas": 1422,
+    "buildings": 9658,
+    "road_areas": 43,
+    "tree_rows": 106,
+    "building_parts": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9229,
+    "buildings:levels": 424,
+    "buildings:height": 5,
+    "building_parts:missing_or_unparseable": 3,
+    "building_parts:levels": 10
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 52729,
+  "elapsed_seconds": 67.2
+}

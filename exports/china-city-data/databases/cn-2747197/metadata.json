@@ -1,0 +1,37 @@
+{
+  "key": "cn-2747197",
+  "name": "吐鲁番市 تۇرپان شەھىرى",
+  "center": [
+    89.7965308675973,
+    42.41424625
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2747197.osm.pbf",
+  "source_bytes": 2036602,
+  "source_mtime_ns": 1793601319921618100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2747197.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 5981,
+    "tree_rows": 33,
+    "green_areas": 86,
+    "buildings": 1942,
+    "building_parts": 2,
+    "road_areas": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1788,
+    "building_parts:height": 2,
+    "buildings:height": 25,
+    "buildings:levels": 129
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 8058,
+  "elapsed_seconds": 7.1
+}

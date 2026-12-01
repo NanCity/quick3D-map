@@ -1,0 +1,32 @@
+{
+  "key": "county-11033793",
+  "name": "胡杨河市",
+  "center": [
+    84.8250908,
+    44.6936135
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-11033793.osm.pbf",
+  "source_bytes": 164947,
+  "source_mtime_ns": 1793603808615348700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-11033793.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 30,
+    "roads": 428,
+    "buildings": 20,
+    "road_areas": 12,
+    "green_areas": 26
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 20
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 516,
+  "elapsed_seconds": 1.0
+}

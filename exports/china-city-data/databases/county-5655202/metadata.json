@@ -1,0 +1,32 @@
+{
+  "key": "county-5655202",
+  "name": "莱西市",
+  "center": [
+    120.5158492,
+    36.8618279
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5655202.osm.pbf",
+  "source_bytes": 549251,
+  "source_mtime_ns": 1793604337463130800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5655202.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 5938,
+    "green_areas": 44,
+    "buildings": 1142,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1114,
+    "buildings:levels": 28
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7126,
+  "elapsed_seconds": 5.0
+}

@@ -1,0 +1,31 @@
+{
+  "key": "county-2751616",
+  "name": "塔城市",
+  "center": [
+    82.9838309,
+    46.7510282
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2751616.osm.pbf",
+  "source_bytes": 365002,
+  "source_mtime_ns": 1793604267669047500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2751616.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1360,
+    "tree_rows": 5,
+    "green_areas": 38,
+    "buildings": 800
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 800
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2203,
+  "elapsed_seconds": 3.2
+}

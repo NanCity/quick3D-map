@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 16683008,
+    "mtime_ns": 1793607089219871400
+  },
+  "features": 13390,
+  "tiles": 938,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "麻城市",
+  "license": "ODbL-1.0",
+  "index_bytes": 2301952,
+  "pack_bytes": 1569116,
+  "pack_sha256": "c35f83099e625c88c2296bdff87584c68e61bf524ec1bdf62a73962a13cc5e2f",
+  "elapsed_seconds": 48.2
+}

@@ -1,0 +1,37 @@
+{
+  "key": "cn-2778223",
+  "name": "铜仁市",
+  "center": [
+    109.1850203,
+    27.7344748
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2778223.osm.pbf",
+  "source_bytes": 2551310,
+  "source_mtime_ns": 1793601548169717600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2778223.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 50,
+    "roads": 11654,
+    "green_areas": 442,
+    "buildings": 1520,
+    "road_areas": 37,
+    "tree_rows": 17,
+    "building_parts": 10
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1499,
+    "buildings:levels": 20,
+    "buildings:height": 1,
+    "building_parts:missing_or_unparseable": 10
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 13730,
+  "elapsed_seconds": 13.3
+}

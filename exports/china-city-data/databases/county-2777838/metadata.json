@@ -1,0 +1,34 @@
+{
+  "key": "county-2777838",
+  "name": "凯里市",
+  "center": [
+    107.9769525,
+    26.5710542
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2777838.osm.pbf",
+  "source_bytes": 463993,
+  "source_mtime_ns": 1793604033748043100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2777838.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1849,
+    "buildings": 163,
+    "green_areas": 26,
+    "road_areas": 4,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 151,
+    "buildings:height": 12,
+    "building_parts:missing_or_unparseable": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2045,
+  "elapsed_seconds": 4.9
+}

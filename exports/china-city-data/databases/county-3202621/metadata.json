@@ -1,0 +1,33 @@
+{
+  "key": "county-3202621",
+  "name": "湘乡市",
+  "center": [
+    112.5255933,
+    27.7517719
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3202621.osm.pbf",
+  "source_bytes": 511142,
+  "source_mtime_ns": 1793604664754484200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3202621.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 4,
+    "roads": 1548,
+    "tree_rows": 1,
+    "green_areas": 17,
+    "buildings": 192,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 192
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1765,
+  "elapsed_seconds": 2.9
+}

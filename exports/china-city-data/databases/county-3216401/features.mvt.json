@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1548288,
+    "mtime_ns": 1793606722737587600
+  },
+  "features": 2092,
+  "tiles": 343,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "汉川市",
+  "license": "ODbL-1.0",
+  "index_bytes": 421888,
+  "pack_bytes": 193955,
+  "pack_sha256": "ba0c492be818fc2a9b0df5b76d93fb49e29e6d67a9c3402a2c40a6cfc80012f8",
+  "elapsed_seconds": 2.7
+}

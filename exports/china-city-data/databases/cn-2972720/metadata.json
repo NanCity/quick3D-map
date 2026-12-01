@@ -1,0 +1,35 @@
+{
+  "key": "cn-2972720",
+  "name": "株洲市",
+  "center": [
+    113.1283685,
+    27.830618
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2972720.osm.pbf",
+  "source_bytes": 2161838,
+  "source_mtime_ns": 1793601898034047100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2972720.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 171,
+    "roads": 12489,
+    "green_areas": 225,
+    "buildings": 1623,
+    "road_areas": 33,
+    "tree_rows": 67
+  },
+  "building_height_quality": {
+    "buildings:levels": 12,
+    "buildings:missing_or_unparseable": 1600,
+    "buildings:height": 11
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 14608,
+  "elapsed_seconds": 7.5
+}

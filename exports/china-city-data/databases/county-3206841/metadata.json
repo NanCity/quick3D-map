@@ -1,0 +1,32 @@
+{
+  "key": "county-3206841",
+  "name": "邓州市",
+  "center": [
+    112.0818901,
+    32.6880537
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3206841.osm.pbf",
+  "source_bytes": 339027,
+  "source_mtime_ns": 1793603473626119000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3206841.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2527,
+    "road_areas": 1,
+    "buildings": 265,
+    "green_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 258,
+    "buildings:levels": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2796,
+  "elapsed_seconds": 1.9
+}

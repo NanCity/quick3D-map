@@ -1,0 +1,33 @@
+{
+  "key": "cn-1997914",
+  "name": "阿里地区 མངའ་རིས་ས་ཁུལ་",
+  "center": [
+    82.69011167852857,
+    32.7711892
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-1997914.osm.pbf",
+  "source_bytes": 6071911,
+  "source_mtime_ns": 1793603168704421900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-1997914.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 11422,
+    "buildings": 9905,
+    "green_areas": 187,
+    "tree_rows": 1,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9876,
+    "buildings:levels": 29
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 21519,
+  "elapsed_seconds": 22.9
+}

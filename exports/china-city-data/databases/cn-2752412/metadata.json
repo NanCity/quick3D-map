@@ -1,0 +1,33 @@
+{
+  "key": "cn-2752412",
+  "name": "昌吉回族自治州 سانجى خۇيزۇ ئاپتونوم ئوبلاستى",
+  "center": [
+    89.57076265278351,
+    44.446880449999995
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2752412.osm.pbf",
+  "source_bytes": 2720539,
+  "source_mtime_ns": 1793603168581606300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2752412.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 10729,
+    "tree_rows": 136,
+    "buildings": 12460,
+    "green_areas": 413,
+    "road_areas": 13
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10397,
+    "buildings:levels": 2063
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 23751,
+  "elapsed_seconds": 33.8
+}

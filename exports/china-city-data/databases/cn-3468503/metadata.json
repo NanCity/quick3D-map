@@ -1,0 +1,37 @@
+{
+  "key": "cn-3468503",
+  "name": "淄博市",
+  "center": [
+    118.0488401,
+    36.8129564
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3468503.osm.pbf",
+  "source_bytes": 2273052,
+  "source_mtime_ns": 1793601430547888300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3468503.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 5,
+    "roads": 17723,
+    "green_areas": 781,
+    "buildings": 3621,
+    "building_parts": 1,
+    "road_areas": 23,
+    "tree_rows": 239
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3029,
+    "buildings:levels": 190,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:height": 402
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 22393,
+  "elapsed_seconds": 12.1
+}

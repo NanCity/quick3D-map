@@ -1,0 +1,36 @@
+{
+  "key": "cn-2734866",
+  "name": "昌都市 ཆབ་མདོ་ས་ཁུལ།",
+  "center": [
+    97.32008228300444,
+    30.51389215
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2734866.osm.pbf",
+  "source_bytes": 6739242,
+  "source_mtime_ns": 1793602072880772700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2734866.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 53,
+    "roads": 14821,
+    "tree_rows": 2,
+    "buildings": 26630,
+    "green_areas": 130,
+    "road_areas": 3,
+    "building_parts": 25
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 26616,
+    "buildings:levels": 14,
+    "building_parts:missing_or_unparseable": 25
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 41664,
+  "elapsed_seconds": 20.0
+}

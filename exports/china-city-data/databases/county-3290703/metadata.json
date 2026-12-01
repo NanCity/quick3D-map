@@ -1,0 +1,32 @@
+{
+  "key": "county-3290703",
+  "name": "南宫市",
+  "center": [
+    115.3920309,
+    37.3560772
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3290703.osm.pbf",
+  "source_bytes": 247537,
+  "source_mtime_ns": 1793603213903315100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3290703.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1806,
+    "tree_rows": 1,
+    "green_areas": 54,
+    "buildings": 182
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 181,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2043,
+  "elapsed_seconds": 1.5
+}

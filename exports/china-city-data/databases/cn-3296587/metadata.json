@@ -1,0 +1,39 @@
+{
+  "key": "cn-3296587",
+  "name": "晋中市",
+  "center": [
+    112.7383414,
+    37.6866796
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3296587.osm.pbf",
+  "source_bytes": 4398387,
+  "source_mtime_ns": 1793603168685379300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3296587.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 675,
+    "roads": 21363,
+    "tree_rows": 126,
+    "buildings": 8454,
+    "green_areas": 1404,
+    "road_areas": 133,
+    "building_parts": 109
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7383,
+    "building_parts:levels": 82,
+    "buildings:levels": 1059,
+    "building_parts:missing_or_unparseable": 16,
+    "buildings:height": 12,
+    "building_parts:height": 11
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 32264,
+  "elapsed_seconds": 34.0
+}

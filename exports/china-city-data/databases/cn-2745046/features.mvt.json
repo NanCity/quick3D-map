@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 14610432,
+    "mtime_ns": 1793610313712687800
+  },
+  "features": 20332,
+  "tiles": 1925,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "拉萨市 ལྷ་ས་གྲོང་ཁྱེར།",
+  "license": "ODbL-1.0",
+  "index_bytes": 3731456,
+  "pack_bytes": 1434982,
+  "pack_sha256": "9ab778e26ce8436969cd862ca9c3a7591be610691ac0846cbc34554bef56c803",
+  "elapsed_seconds": 9.0
+}

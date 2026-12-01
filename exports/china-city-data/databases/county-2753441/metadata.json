@@ -1,0 +1,32 @@
+{
+  "key": "county-2753441",
+  "name": "乌兰浩特市",
+  "center": [
+    122.0873444,
+    46.0698111
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2753441.osm.pbf",
+  "source_bytes": 318238,
+  "source_mtime_ns": 1793603542015099600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2753441.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1721,
+    "tree_rows": 2,
+    "buildings": 829,
+    "green_areas": 118,
+    "road_areas": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 829
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2681,
+  "elapsed_seconds": 2.8
+}

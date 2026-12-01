@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2371584,
+    "mtime_ns": 1793610370571817200
+  },
+  "features": 3004,
+  "tiles": 602,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "盖州市",
+  "license": "ODbL-1.0",
+  "index_bytes": 598016,
+  "pack_bytes": 303406,
+  "pack_sha256": "1a6b41fe845ddb09574b512a050b9cedc2031d24858176b648eceb42c93a46ce",
+  "elapsed_seconds": 4.2
+}

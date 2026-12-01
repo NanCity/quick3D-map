@@ -1,0 +1,32 @@
+{
+  "key": "county-2693951",
+  "name": "合作市",
+  "center": [
+    102.9089653,
+    34.99306
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2693951.osm.pbf",
+  "source_bytes": 456574,
+  "source_mtime_ns": 1793604664784109500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2693951.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 3,
+    "roads": 1443,
+    "buildings": 808,
+    "green_areas": 143,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 808
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2399,
+  "elapsed_seconds": 4.5
+}

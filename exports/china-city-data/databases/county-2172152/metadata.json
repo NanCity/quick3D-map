@@ -1,0 +1,33 @@
+{
+  "key": "county-2172152",
+  "name": "江油市",
+  "center": [
+    104.7427532,
+    31.780984
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2172152.osm.pbf",
+  "source_bytes": 1529069,
+  "source_mtime_ns": 1793604502890645000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2172152.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 14,
+    "roads": 5377,
+    "buildings": 1412,
+    "green_areas": 826,
+    "road_areas": 9
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1411,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7638,
+  "elapsed_seconds": 13.8
+}

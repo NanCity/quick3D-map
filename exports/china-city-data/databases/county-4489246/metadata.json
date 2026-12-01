@@ -1,0 +1,33 @@
+{
+  "key": "county-4489246",
+  "name": "德令哈市",
+  "center": [
+    97.36011,
+    37.3690819
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4489246.osm.pbf",
+  "source_bytes": 588720,
+  "source_mtime_ns": 1793603278373447600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4489246.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1570,
+    "tree_rows": 11,
+    "buildings": 1515,
+    "green_areas": 30,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1510,
+    "buildings:levels": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3127,
+  "elapsed_seconds": 2.5
+}

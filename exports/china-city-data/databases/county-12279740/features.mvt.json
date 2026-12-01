@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 585728,
+    "mtime_ns": 1793610740212158900
+  },
+  "features": 934,
+  "tiles": 135,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "新星市",
+  "license": "ODbL-1.0",
+  "index_bytes": 212992,
+  "pack_bytes": 68128,
+  "pack_sha256": "a23de1d4b4164f11df95c2041a93ae01b7b2e8eea63aa834e9f73edfa1b88573",
+  "elapsed_seconds": 0.8
+}

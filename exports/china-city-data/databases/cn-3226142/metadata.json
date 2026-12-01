@@ -1,0 +1,39 @@
+{
+  "key": "cn-3226142",
+  "name": "铜川市",
+  "center": [
+    108.9403845,
+    34.8972729
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3226142.osm.pbf",
+  "source_bytes": 3624282,
+  "source_mtime_ns": 1793601160112266400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3226142.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 4256,
+    "green_areas": 17963,
+    "buildings": 2587
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2583,
+    "buildings:levels": 4
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 37266014,
+      "error": "invalid area (area_id=37266014)"
+    }
+  ],
+  "database_features": 24806,
+  "elapsed_seconds": 27.6
+}

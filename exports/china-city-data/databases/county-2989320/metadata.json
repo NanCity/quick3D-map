@@ -1,0 +1,31 @@
+{
+  "key": "county-2989320",
+  "name": "霸州市",
+  "center": [
+    116.3922323,
+    39.1120884
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2989320.osm.pbf",
+  "source_bytes": 438993,
+  "source_mtime_ns": 1793604236071788800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2989320.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 5017,
+    "green_areas": 42,
+    "buildings": 416,
+    "road_areas": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 416
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5480,
+  "elapsed_seconds": 8.8
+}

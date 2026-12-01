@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 720896,
+    "mtime_ns": 1793607558517292800
+  },
+  "features": 1042,
+  "tiles": 344,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "海伦市",
+  "license": "ODbL-1.0",
+  "index_bytes": 233472,
+  "pack_bytes": 121077,
+  "pack_sha256": "a71f12a07cd56c6475f2928aeeee29d87204d83747ac71e4d5997118591eba36",
+  "elapsed_seconds": 2.4
+}

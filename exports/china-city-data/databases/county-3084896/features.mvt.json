@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1736704,
+    "mtime_ns": 1793607311168859100
+  },
+  "features": 1243,
+  "tiles": 288,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "赤壁市",
+  "license": "ODbL-1.0",
+  "index_bytes": 278528,
+  "pack_bytes": 234921,
+  "pack_sha256": "43f9e492487a82a557c25af9890752a03ff37b8c1aedfc844bbc20912412cc06",
+  "elapsed_seconds": 1.9
+}

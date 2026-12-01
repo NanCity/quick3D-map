@@ -1,0 +1,37 @@
+{
+  "key": "cn-2752781",
+  "name": "鄂尔多斯市",
+  "center": [
+    109.7763659,
+    39.6081457
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2752781.osm.pbf",
+  "source_bytes": 5035167,
+  "source_mtime_ns": 1793603132330078800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2752781.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 75,
+    "roads": 22293,
+    "buildings": 26964,
+    "green_areas": 2260,
+    "road_areas": 51,
+    "tree_rows": 765,
+    "building_parts": 7
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 26921,
+    "buildings:levels": 39,
+    "buildings:height": 4,
+    "building_parts:missing_or_unparseable": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 52415,
+  "elapsed_seconds": 66.5
+}

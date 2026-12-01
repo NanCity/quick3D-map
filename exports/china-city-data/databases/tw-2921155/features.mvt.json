@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 24657920,
+    "mtime_ns": 1793607983159198700
+  },
+  "features": 30292,
+  "tiles": 1170,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "臺東縣",
+  "license": "ODbL-1.0",
+  "index_bytes": 5500928,
+  "pack_bytes": 2280235,
+  "pack_sha256": "1b71ff9583df5b4ff82da1d1851ca3b9fb09491a63a2bfb036c8b98af2c6b0cb",
+  "elapsed_seconds": 38.7
+}

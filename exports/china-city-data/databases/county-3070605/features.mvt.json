@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 847872,
+    "mtime_ns": 1793606291280107600
+  },
+  "features": 893,
+  "tiles": 130,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "冷水江市",
+  "license": "ODbL-1.0",
+  "index_bytes": 192512,
+  "pack_bytes": 92766,
+  "pack_sha256": "76a065ce83d651cb9ac20b67bad7d9bc5262f19aacd745e46ea70beb10804369",
+  "elapsed_seconds": 2.4
+}

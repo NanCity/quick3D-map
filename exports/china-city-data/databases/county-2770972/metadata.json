@@ -1,0 +1,35 @@
+{
+  "key": "county-2770972",
+  "name": "北镇市",
+  "center": [
+    121.792778,
+    41.5961111
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2770972.osm.pbf",
+  "source_bytes": 326619,
+  "source_mtime_ns": 1793603400496432800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2770972.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 1477,
+    "green_areas": 54,
+    "buildings": 830,
+    "road_areas": 1,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 661,
+    "buildings:levels": 169,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2364,
+  "elapsed_seconds": 1.7
+}

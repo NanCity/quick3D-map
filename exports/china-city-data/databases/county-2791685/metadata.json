@@ -1,0 +1,33 @@
+{
+  "key": "county-2791685",
+  "name": "彭州市",
+  "center": [
+    103.9400811,
+    30.9807771
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2791685.osm.pbf",
+  "source_bytes": 739506,
+  "source_mtime_ns": 1793604267782294000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2791685.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 5584,
+    "buildings": 1230,
+    "green_areas": 143,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 955,
+    "buildings:levels": 272,
+    "buildings:height": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6961,
+  "elapsed_seconds": 6.5
+}

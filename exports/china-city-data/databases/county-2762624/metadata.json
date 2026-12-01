@@ -1,0 +1,34 @@
+{
+  "key": "county-2762624",
+  "name": "临江市",
+  "center": [
+    126.9128334,
+    41.8092486
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2762624.osm.pbf",
+  "source_bytes": 453996,
+  "source_mtime_ns": 1793604403463362200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2762624.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 1271,
+    "tree_rows": 1,
+    "buildings": 526,
+    "road_areas": 5,
+    "green_areas": 44
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 454,
+    "buildings:levels": 72
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1848,
+  "elapsed_seconds": 4.4
+}

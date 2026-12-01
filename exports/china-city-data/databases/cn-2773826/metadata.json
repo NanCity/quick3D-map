@@ -1,0 +1,38 @@
+{
+  "key": "cn-2773826",
+  "name": "怀化市",
+  "center": [
+    109.9972341,
+    27.5713952
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2773826.osm.pbf",
+  "source_bytes": 3776225,
+  "source_mtime_ns": 1793601800757676900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2773826.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 121,
+    "roads": 13747,
+    "green_areas": 341,
+    "buildings": 2978,
+    "road_areas": 23,
+    "building_parts": 48,
+    "tree_rows": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2953,
+    "building_parts:missing_or_unparseable": 30,
+    "building_parts:levels": 10,
+    "buildings:levels": 25,
+    "building_parts:height": 8
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 17259,
+  "elapsed_seconds": 12.3
+}

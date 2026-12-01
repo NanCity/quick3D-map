@@ -1,0 +1,33 @@
+{
+  "key": "county-2751497",
+  "name": "伊宁市",
+  "center": [
+    81.2747797,
+    43.9052027
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2751497.osm.pbf",
+  "source_bytes": 511006,
+  "source_mtime_ns": 1793604469429185800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2751497.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2353,
+    "green_areas": 64,
+    "buildings": 4815,
+    "tree_rows": 1,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 372,
+    "buildings:levels": 4443
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7234,
+  "elapsed_seconds": 8.0
+}

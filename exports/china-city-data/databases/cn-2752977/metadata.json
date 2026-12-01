@@ -1,0 +1,38 @@
+{
+  "key": "cn-2752977",
+  "name": "乌兰察布市 ᠤᠯᠠᠭᠠᠨᠴᠠᠪ ᠬᠣᠲᠠ",
+  "center": [
+    112.63556900236657,
+    41.77342535
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2752977.osm.pbf",
+  "source_bytes": 3220407,
+  "source_mtime_ns": 1793602166799618400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2752977.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 15504,
+    "buildings": 8519,
+    "green_areas": 339,
+    "road_areas": 31,
+    "building_parts": 1617,
+    "tree_rows": 9
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 6904,
+    "building_parts:missing_or_unparseable": 1616,
+    "buildings:levels": 1612,
+    "buildings:height": 3,
+    "building_parts:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 26020,
+  "elapsed_seconds": 17.2
+}

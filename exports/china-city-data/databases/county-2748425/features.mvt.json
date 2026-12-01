@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 3424256,
+    "mtime_ns": 1793606011381892500
+  },
+  "features": 5784,
+  "tiles": 256,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "喀什市",
+  "license": "ODbL-1.0",
+  "index_bytes": 1052672,
+  "pack_bytes": 279545,
+  "pack_sha256": "6b776067acfc9dbaa228150e4f8d2eb9924a0bd85b2fc621dc6f60cfc3d73f6a",
+  "elapsed_seconds": 9.6
+}

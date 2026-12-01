@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1974272,
+    "mtime_ns": 1793610257846175100
+  },
+  "features": 2640,
+  "tiles": 300,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "琼海市",
+  "license": "ODbL-1.0",
+  "index_bytes": 516096,
+  "pack_bytes": 215860,
+  "pack_sha256": "ec9786a9ff0b22a13f26951fc5206688d8091415fd3c1a7aa4fc8331cca4f034",
+  "elapsed_seconds": 2.3
+}

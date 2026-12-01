@@ -1,0 +1,36 @@
+{
+  "key": "cn-3206796",
+  "name": "十堰市",
+  "center": [
+    110.792752,
+    32.6314877
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3206796.osm.pbf",
+  "source_bytes": 5267927,
+  "source_mtime_ns": 1793601160176724300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3206796.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 14313,
+    "green_areas": 2451,
+    "buildings": 14271,
+    "road_areas": 6,
+    "building_parts": 8
+  },
+  "building_height_quality": {
+    "buildings:levels": 25,
+    "buildings:missing_or_unparseable": 14239,
+    "building_parts:height": 8,
+    "buildings:height": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 31051,
+  "elapsed_seconds": 30.0
+}

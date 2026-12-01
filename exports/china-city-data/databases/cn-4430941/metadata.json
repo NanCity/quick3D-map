@@ -1,0 +1,47 @@
+{
+  "key": "cn-4430941",
+  "name": "苏州市",
+  "center": [
+    120.6212881,
+    31.311123
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-4430941.osm.pbf",
+  "source_bytes": 11927139,
+  "source_mtime_ns": 1793601985329682100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-4430941.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1386,
+    "roads": 99693,
+    "green_areas": 3249,
+    "buildings": 56642,
+    "road_areas": 313,
+    "tree_rows": 318,
+    "building_parts": 302
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 55210,
+    "buildings:height": 192,
+    "buildings:levels": 1240,
+    "building_parts:levels": 25,
+    "building_parts:missing_or_unparseable": 36,
+    "building_parts:height": 241
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 13648736,
+      "error": "invalid area (area_id=13648736)"
+    }
+  ],
+  "database_features": 161903,
+  "elapsed_seconds": 99.8
+}

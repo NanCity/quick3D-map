@@ -1,0 +1,31 @@
+{
+  "key": "county-4595845",
+  "name": "泊头市",
+  "center": [
+    116.5696393,
+    38.0764217
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4595845.osm.pbf",
+  "source_bytes": 455364,
+  "source_mtime_ns": 1793603437075538500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4595845.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3758,
+    "buildings": 1513,
+    "green_areas": 33,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1513
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5305,
+  "elapsed_seconds": 2.8
+}

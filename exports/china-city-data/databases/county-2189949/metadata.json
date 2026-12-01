@@ -1,0 +1,33 @@
+{
+  "key": "county-2189949",
+  "name": "会理市",
+  "center": [
+    102.2438732,
+    26.6600172
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2189949.osm.pbf",
+  "source_bytes": 1490855,
+  "source_mtime_ns": 1793603508945440500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2189949.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 4988,
+    "green_areas": 66,
+    "buildings": 283,
+    "road_areas": 4,
+    "tree_rows": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 283
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5343,
+  "elapsed_seconds": 7.0
+}

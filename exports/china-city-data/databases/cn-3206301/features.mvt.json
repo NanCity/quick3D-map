@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 26734592,
+    "mtime_ns": 1793610139728509500
+  },
+  "features": 23407,
+  "tiles": 3239,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "南平市",
+  "license": "ODbL-1.0",
+  "index_bytes": 4300800,
+  "pack_bytes": 3016678,
+  "pack_sha256": "b2684b7e4b9bf6c118ac5969ad834aea7ae794ed9e21209fe90cf238f85d0e13",
+  "elapsed_seconds": 43.4
+}

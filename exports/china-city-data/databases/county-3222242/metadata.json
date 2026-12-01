@@ -1,0 +1,38 @@
+{
+  "key": "county-3222242",
+  "name": "广德市",
+  "center": [
+    119.4154062,
+    30.8791255
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3222242.osm.pbf",
+  "source_bytes": 1028657,
+  "source_mtime_ns": 1793603970210017500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3222242.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 178,
+    "roads": 2333,
+    "tree_rows": 33,
+    "buildings": 554,
+    "green_areas": 88,
+    "road_areas": 11,
+    "building_parts": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 538,
+    "buildings:levels": 14,
+    "building_parts:levels": 3,
+    "building_parts:height": 2,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3202,
+  "elapsed_seconds": 5.3
+}

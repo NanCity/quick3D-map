@@ -1,0 +1,37 @@
+{
+  "key": "cn-3144724",
+  "name": "龙岩市",
+  "center": [
+    117.0123483,
+    25.0767425
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3144724.osm.pbf",
+  "source_bytes": 3189351,
+  "source_mtime_ns": 1793601281558083800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3144724.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 171,
+    "roads": 13892,
+    "green_areas": 717,
+    "buildings": 2641,
+    "road_areas": 16,
+    "tree_rows": 20,
+    "building_parts": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2612,
+    "buildings:levels": 27,
+    "buildings:height": 2,
+    "building_parts:levels": 5
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 17462,
+  "elapsed_seconds": 18.6
+}

@@ -1,0 +1,57 @@
+{
+  "key": "direct-beijing",
+  "name": "北京市",
+  "center": [
+    116.3912972,
+    39.9057136
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\beijing\\beijing-261101.osm.pbf",
+  "source_bytes": 36982020,
+  "source_mtime_ns": 1793599205436869400,
+  "source_timestamp_utc": "2026-11-01T21:21:36Z",
+  "license": "ODbL-1.0",
+  "boundary": null,
+  "boundary_policy": "provider extract extent",
+  "boundary_repaired": false,
+  "id_policy": "original",
+  "counts": {
+    "tree_points": 4354,
+    "roads": 266380,
+    "buildings": 135554,
+    "green_areas": 16929,
+    "building_parts": 2351,
+    "road_areas": 1526,
+    "tree_rows": 1003
+  },
+  "building_height_quality": {
+    "buildings:height": 1830,
+    "buildings:missing_or_unparseable": 114905,
+    "building_parts:height": 1813,
+    "buildings:levels": 18819,
+    "building_parts:missing_or_unparseable": 194,
+    "building_parts:levels": 344
+  },
+  "geometry_errors": {
+    "RuntimeError": 3
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 87858504,
+      "error": "invalid area (area_id=87858504)"
+    },
+    {
+      "type": "a",
+      "id": 2687373120,
+      "error": "invalid area (area_id=2687373120)"
+    },
+    {
+      "type": "a",
+      "id": 3095980866,
+      "error": "invalid area (area_id=3095980866)"
+    }
+  ],
+  "database_features": 428097,
+  "elapsed_seconds": 1069.7
+}

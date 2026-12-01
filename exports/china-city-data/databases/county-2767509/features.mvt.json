@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 274432,
+    "mtime_ns": 1793610363459684200
+  },
+  "features": 306,
+  "tiles": 54,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "调兵山市",
+  "license": "ODbL-1.0",
+  "index_bytes": 81920,
+  "pack_bytes": 32419,
+  "pack_sha256": "59276abfccd836e4c731257bef82b853429a2b1025ba2b3993748c6d0c149805",
+  "elapsed_seconds": 0.7
+}

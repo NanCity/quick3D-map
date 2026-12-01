@@ -1,0 +1,32 @@
+{
+  "key": "cn-3182912",
+  "name": "新余市",
+  "center": [
+    114.9124505,
+    27.8214162
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3182912.osm.pbf",
+  "source_bytes": 1009810,
+  "source_mtime_ns": 1793601160219724000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3182912.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3757,
+    "buildings": 1397,
+    "green_areas": 165,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1396,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5322,
+  "elapsed_seconds": 9.8
+}

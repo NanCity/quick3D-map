@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 59346944,
+    "mtime_ns": 1793613098699107700
+  },
+  "features": 67185,
+  "tiles": 3735,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "咸阳市",
+  "license": "ODbL-1.0",
+  "index_bytes": 12070912,
+  "pack_bytes": 5332663,
+  "pack_sha256": "3146aa1fd3904d5420f70b7870563f488239dd286831c18b0ba4c760a9117110",
+  "elapsed_seconds": 76.5
+}

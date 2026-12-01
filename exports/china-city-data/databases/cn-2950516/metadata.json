@@ -1,0 +1,36 @@
+{
+  "key": "cn-2950516",
+  "name": "吉安市",
+  "center": [
+    114.961355,
+    27.0937349
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2950516.osm.pbf",
+  "source_bytes": 4227419,
+  "source_mtime_ns": 1793601654071831100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2950516.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 26,
+    "roads": 16484,
+    "green_areas": 1226,
+    "buildings": 2187,
+    "road_areas": 5,
+    "building_parts": 4,
+    "tree_rows": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2184,
+    "buildings:levels": 3,
+    "building_parts:missing_or_unparseable": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 19937,
+  "elapsed_seconds": 20.2
+}

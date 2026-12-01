@@ -1,0 +1,47 @@
+{
+  "key": "cn-2774214",
+  "name": "防城港市",
+  "center": [
+    108.3590243,
+    21.7023451
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2774214.osm.pbf",
+  "source_bytes": 3643749,
+  "source_mtime_ns": 1793601949706593800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2774214.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 219,
+    "roads": 13573,
+    "tree_rows": 194,
+    "green_areas": 924,
+    "buildings": 26858,
+    "road_areas": 94,
+    "building_parts": 420
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 14689,
+    "buildings:levels": 12070,
+    "building_parts:height": 97,
+    "building_parts:missing_or_unparseable": 22,
+    "buildings:height": 99,
+    "building_parts:levels": 301
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 30674838,
+      "error": "invalid area (area_id=30674838)"
+    }
+  ],
+  "database_features": 42282,
+  "elapsed_seconds": 17.6
+}

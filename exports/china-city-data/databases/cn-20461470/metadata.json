@@ -1,0 +1,31 @@
+{
+  "key": "cn-20461470",
+  "name": "草湖项目区",
+  "center": [
+    77.67942369511832,
+    39.6784504
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-20461470.osm.pbf",
+  "source_bytes": 399774,
+  "source_mtime_ns": 1793603094453472500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-20461470.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 4,
+    "roads": 819,
+    "buildings": 242,
+    "green_areas": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 242
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1073,
+  "elapsed_seconds": 4.1
+}

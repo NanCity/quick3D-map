@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1536000,
+    "mtime_ns": 1793610416400660100
+  },
+  "features": 1747,
+  "tiles": 262,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "老河口市",
+  "license": "ODbL-1.0",
+  "index_bytes": 360448,
+  "pack_bytes": 178494,
+  "pack_sha256": "06511a29a7b2b0e0c8e7dd4a0b423335f8713f5bfb7160799396dc6148f8e5b7",
+  "elapsed_seconds": 1.0
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 112345088,
+    "mtime_ns": 1795771157548533800
+  },
+  "features": 151069,
+  "tiles": 5038,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "南京市 · Geofabrik 无高程预览",
+  "license": "ODbL-1.0",
+  "index_bytes": 26886144,
+  "pack_bytes": 8756486,
+  "pack_sha256": "5375b5a7c08b30cc4e2e0a1f3267c1fb5beadc177b2d4a5c3e99277b6a4214d8",
+  "elapsed_seconds": 49.2
+}

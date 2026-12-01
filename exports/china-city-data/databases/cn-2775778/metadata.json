@@ -1,0 +1,39 @@
+{
+  "key": "cn-2775778",
+  "name": "南宁市",
+  "center": [
+    108.318024,
+    22.8157737
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2775778.osm.pbf",
+  "source_bytes": 6217030,
+  "source_mtime_ns": 1793601800657133800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2775778.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 567,
+    "roads": 36976,
+    "green_areas": 1586,
+    "buildings": 8632,
+    "road_areas": 163,
+    "building_parts": 179,
+    "tree_rows": 128
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 7910,
+    "buildings:levels": 585,
+    "building_parts:levels": 106,
+    "buildings:height": 137,
+    "building_parts:missing_or_unparseable": 44,
+    "building_parts:height": 29
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 48231,
+  "elapsed_seconds": 30.8
+}

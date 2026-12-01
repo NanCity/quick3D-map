@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 16187392,
+    "mtime_ns": 1793609724849077200
+  },
+  "features": 22056,
+  "tiles": 1820,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "银川市",
+  "license": "ODbL-1.0",
+  "index_bytes": 3952640,
+  "pack_bytes": 1543148,
+  "pack_sha256": "6c81cfc5c383f6b368ef32960870673d8623b8a6cb173769a808eba91015613f",
+  "elapsed_seconds": 21.5
+}

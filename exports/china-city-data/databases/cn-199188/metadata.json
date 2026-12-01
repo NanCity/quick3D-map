@@ -1,0 +1,38 @@
+{
+  "key": "cn-199188",
+  "name": "鸡西市",
+  "center": [
+    130.9619259,
+    45.2928513
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-199188.osm.pbf",
+  "source_bytes": 3942727,
+  "source_mtime_ns": 1793601654092834500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-199188.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 196,
+    "roads": 24938,
+    "tree_rows": 490,
+    "green_areas": 6970,
+    "buildings": 14422,
+    "road_areas": 127,
+    "building_parts": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 13543,
+    "buildings:levels": 870,
+    "buildings:height": 9,
+    "building_parts:height": 5,
+    "building_parts:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 47151,
+  "elapsed_seconds": 32.7
+}

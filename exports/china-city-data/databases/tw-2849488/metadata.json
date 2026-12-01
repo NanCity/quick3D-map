@@ -1,0 +1,39 @@
+{
+  "key": "tw-2849488",
+  "name": "新竹市",
+  "center": [
+    120.9686833,
+    24.8066333
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-2849488.osm.pbf",
+  "source_bytes": 7658888,
+  "source_mtime_ns": 1793599605706135900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-2849488.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 115,
+    "roads": 15554,
+    "buildings": 6854,
+    "green_areas": 739,
+    "road_areas": 156,
+    "tree_rows": 328,
+    "building_parts": 25
+  },
+  "building_height_quality": {
+    "buildings:levels": 888,
+    "buildings:missing_or_unparseable": 5921,
+    "buildings:height": 45,
+    "building_parts:height": 5,
+    "building_parts:missing_or_unparseable": 1,
+    "building_parts:levels": 19
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 23771,
+  "elapsed_seconds": 34.4
+}

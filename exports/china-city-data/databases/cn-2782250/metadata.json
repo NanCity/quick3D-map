@@ -1,0 +1,35 @@
+{
+  "key": "cn-2782250",
+  "name": "安顺市",
+  "center": [
+    105.9436995,
+    26.2545887
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2782250.osm.pbf",
+  "source_bytes": 2250107,
+  "source_mtime_ns": 1793601199240316300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2782250.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 4,
+    "roads": 10254,
+    "buildings": 1072,
+    "green_areas": 1232,
+    "road_areas": 23,
+    "tree_rows": 7
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1042,
+    "buildings:height": 1,
+    "buildings:levels": 29
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 12592,
+  "elapsed_seconds": 14.6
+}

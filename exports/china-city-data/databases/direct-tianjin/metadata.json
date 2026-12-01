@@ -1,0 +1,52 @@
+{
+  "key": "direct-tianjin",
+  "name": "天津市",
+  "center": [
+    117.1957475,
+    39.0844064
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\tianjin\\tianjin-261101.osm.pbf",
+  "source_bytes": 15010693,
+  "source_mtime_ns": 1793599235212936100,
+  "source_timestamp_utc": "2026-11-01T21:21:36Z",
+  "license": "ODbL-1.0",
+  "boundary": null,
+  "boundary_policy": "provider extract extent",
+  "boundary_repaired": false,
+  "id_policy": "original",
+  "counts": {
+    "tree_points": 1224,
+    "roads": 118867,
+    "buildings": 70569,
+    "green_areas": 5490,
+    "road_areas": 159,
+    "tree_rows": 166,
+    "building_parts": 327
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 68609,
+    "buildings:height": 690,
+    "buildings:levels": 1270,
+    "building_parts:levels": 154,
+    "building_parts:missing_or_unparseable": 101,
+    "building_parts:height": 72
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 1783666812,
+      "error": "invalid area (area_id=1783666812)"
+    },
+    {
+      "type": "a",
+      "id": 3051503218,
+      "error": "invalid area (area_id=3051503218)"
+    }
+  ],
+  "database_features": 196802,
+  "elapsed_seconds": 307.8
+}

@@ -1,0 +1,47 @@
+{
+  "key": "cn-3180745",
+  "name": "赣州市",
+  "center": [
+    114.9287362,
+    25.8332103
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3180745.osm.pbf",
+  "source_bytes": 12105897,
+  "source_mtime_ns": 1793602021464908000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3180745.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 328,
+    "roads": 41078,
+    "buildings": 19184,
+    "green_areas": 3821,
+    "road_areas": 75,
+    "tree_rows": 124,
+    "building_parts": 75
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 14037,
+    "buildings:height": 4938,
+    "buildings:levels": 209,
+    "building_parts:levels": 56,
+    "building_parts:height": 6,
+    "building_parts:missing_or_unparseable": 13
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 33246098,
+      "error": "invalid area (area_id=33246098)"
+    }
+  ],
+  "database_features": 64685,
+  "elapsed_seconds": 49.8
+}

@@ -1,0 +1,39 @@
+{
+  "key": "cn-3077734",
+  "name": "铜陵市",
+  "center": [
+    117.805068,
+    30.9474585
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3077734.osm.pbf",
+  "source_bytes": 1341313,
+  "source_mtime_ns": 1793601319996853800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3077734.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 283,
+    "roads": 5268,
+    "green_areas": 355,
+    "buildings": 2186,
+    "tree_rows": 28,
+    "road_areas": 17,
+    "building_parts": 94
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2100,
+    "buildings:levels": 56,
+    "buildings:height": 30,
+    "building_parts:levels": 69,
+    "building_parts:height": 14,
+    "building_parts:missing_or_unparseable": 11
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 8231,
+  "elapsed_seconds": 5.9
+}

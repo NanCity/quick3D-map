@@ -1,0 +1,34 @@
+{
+  "key": "county-3202619",
+  "name": "韶山市",
+  "center": [
+    112.5217128,
+    27.9182616
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3202619.osm.pbf",
+  "source_bytes": 285472,
+  "source_mtime_ns": 1793604664740480600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3202619.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1003,
+    "tree_rows": 13,
+    "buildings": 919,
+    "green_areas": 85,
+    "road_areas": 20
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 834,
+    "buildings:height": 78,
+    "buildings:levels": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2040,
+  "elapsed_seconds": 3.2
+}

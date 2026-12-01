@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1814528,
+    "mtime_ns": 1793606041822701600
+  },
+  "features": 1335,
+  "tiles": 265,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "祁阳市",
+  "license": "ODbL-1.0",
+  "index_bytes": 286720,
+  "pack_bytes": 230673,
+  "pack_sha256": "8a005b58babc9bcaefed27a142e310d86785199ca23819837a09d56288f8da4a",
+  "elapsed_seconds": 3.2
+}

@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 1589248,
+    "mtime_ns": 1793607670788611800
+  },
+  "features": 2433,
+  "tiles": 116,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "石狮市",
+  "license": "ODbL-1.0",
+  "index_bytes": 462848,
+  "pack_bytes": 144481,
+  "pack_sha256": "d32a08fe4a58a4f69240007b5798455e705bcf9e57643219e4292ae7abb12c83",
+  "elapsed_seconds": 2.4
+}

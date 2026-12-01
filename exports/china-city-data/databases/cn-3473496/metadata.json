@@ -1,0 +1,34 @@
+{
+  "key": "cn-3473496",
+  "name": "盐城市",
+  "center": [
+    120.1577019,
+    33.349559
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3473496.osm.pbf",
+  "source_bytes": 3320619,
+  "source_mtime_ns": 1793603094308187300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3473496.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 33612,
+    "buildings": 10800,
+    "green_areas": 259,
+    "road_areas": 18,
+    "tree_rows": 8
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10058,
+    "buildings:height": 602,
+    "buildings:levels": 140
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 44697,
+  "elapsed_seconds": 52.5
+}

@@ -1,0 +1,32 @@
+{
+  "key": "county-2773980",
+  "name": "平果市",
+  "center": [
+    107.5859958,
+    23.3324001
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2773980.osm.pbf",
+  "source_bytes": 511458,
+  "source_mtime_ns": 1793603970105519900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2773980.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1671,
+    "green_areas": 148,
+    "buildings": 154,
+    "road_areas": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 151,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 1978,
+  "elapsed_seconds": 2.9
+}

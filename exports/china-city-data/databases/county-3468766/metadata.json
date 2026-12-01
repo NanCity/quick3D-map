@@ -1,0 +1,39 @@
+{
+  "key": "county-3468766",
+  "name": "青州市",
+  "center": [
+    118.4738118,
+    36.6843271
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3468766.osm.pbf",
+  "source_bytes": 1049210,
+  "source_mtime_ns": 1793603697886443800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3468766.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 116,
+    "roads": 7167,
+    "tree_rows": 137,
+    "green_areas": 643,
+    "buildings": 2131,
+    "road_areas": 61,
+    "building_parts": 45
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1862,
+    "buildings:levels": 162,
+    "buildings:height": 107,
+    "building_parts:height": 22,
+    "building_parts:missing_or_unparseable": 14,
+    "building_parts:levels": 9
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 10300,
+  "elapsed_seconds": 5.4
+}

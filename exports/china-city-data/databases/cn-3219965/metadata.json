@@ -1,0 +1,44 @@
+{
+  "key": "cn-3219965",
+  "name": "荆门市",
+  "center": [
+    112.1933779,
+    31.0375583
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3219965.osm.pbf",
+  "source_bytes": 1813406,
+  "source_mtime_ns": 1793601355595508600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3219965.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 94,
+    "roads": 9057,
+    "green_areas": 353,
+    "buildings": 2550,
+    "road_areas": 25,
+    "tree_rows": 146,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2547,
+    "buildings:levels": 3,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 40501447,
+      "error": "invalid area (area_id=40501447)"
+    }
+  ],
+  "database_features": 12226,
+  "elapsed_seconds": 7.3
+}

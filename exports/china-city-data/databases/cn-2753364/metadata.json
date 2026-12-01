@@ -1,0 +1,35 @@
+{
+  "key": "cn-2753364",
+  "name": "赤峰市 ᠤᠯᠠᠭᠠᠨᠬᠠᠳᠠ ᠬᠣᠲᠠ",
+  "center": [
+    118.49436019407783,
+    43.264206349999995
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2753364.osm.pbf",
+  "source_bytes": 5724136,
+  "source_mtime_ns": 1793603041672009300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2753364.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 26,
+    "roads": 32584,
+    "buildings": 12500,
+    "green_areas": 2086,
+    "road_areas": 30,
+    "tree_rows": 70
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 12376,
+    "buildings:height": 116,
+    "buildings:levels": 8
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 47296,
+  "elapsed_seconds": 55.7
+}

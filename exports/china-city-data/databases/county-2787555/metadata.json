@@ -1,0 +1,36 @@
+{
+  "key": "county-2787555",
+  "name": "广汉市",
+  "center": [
+    104.2725546,
+    30.9818013
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2787555.osm.pbf",
+  "source_bytes": 711753,
+  "source_mtime_ns": 1793604001042472000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2787555.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 5,
+    "roads": 5887,
+    "green_areas": 79,
+    "buildings": 1595,
+    "building_parts": 10,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1578,
+    "buildings:height": 5,
+    "building_parts:height": 10,
+    "buildings:levels": 12
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7580,
+  "elapsed_seconds": 10.6
+}

@@ -1,0 +1,39 @@
+{
+  "key": "cn-2701949",
+  "name": "兰州市",
+  "center": [
+    103.8394984,
+    36.0526223
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2701949.osm.pbf",
+  "source_bytes": 7280687,
+  "source_mtime_ns": 1793603094405574000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2701949.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 140,
+    "roads": 39364,
+    "buildings": 44124,
+    "building_parts": 509,
+    "green_areas": 1374,
+    "road_areas": 136,
+    "tree_rows": 227
+  },
+  "building_height_quality": {
+    "buildings:height": 1791,
+    "building_parts:height": 465,
+    "buildings:missing_or_unparseable": 41921,
+    "building_parts:levels": 5,
+    "building_parts:missing_or_unparseable": 39,
+    "buildings:levels": 412
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 85874,
+  "elapsed_seconds": 102.0
+}

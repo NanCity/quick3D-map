@@ -1,0 +1,37 @@
+{
+  "key": "tw-3777249",
+  "name": "連江縣",
+  "center": [
+    119.96659036438382,
+    26.19444425
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\taiwan\\tw-3777249.osm.pbf",
+  "source_bytes": 425564,
+  "source_mtime_ns": 1793599642474433800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\tw-3777249.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "tw",
+  "counts": {
+    "tree_points": 7,
+    "roads": 1610,
+    "buildings": 989,
+    "green_areas": 127,
+    "road_areas": 74,
+    "building_parts": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 961,
+    "buildings:levels": 27,
+    "buildings:height": 1,
+    "building_parts:levels": 1,
+    "building_parts:missing_or_unparseable": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2812,
+  "elapsed_seconds": 2.9
+}

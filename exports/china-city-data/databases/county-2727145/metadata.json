@@ -1,0 +1,32 @@
+{
+  "key": "county-2727145",
+  "name": "腾冲市",
+  "center": [
+    98.4936839,
+    25.0283988
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2727145.osm.pbf",
+  "source_bytes": 1071708,
+  "source_mtime_ns": 1793603905840067100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2727145.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 384,
+    "roads": 5377,
+    "buildings": 315,
+    "road_areas": 16,
+    "green_areas": 79
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 315
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 6171,
+  "elapsed_seconds": 6.6
+}

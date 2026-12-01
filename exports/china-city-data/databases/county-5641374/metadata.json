@@ -1,0 +1,32 @@
+{
+  "key": "county-5641374",
+  "name": "滦州市",
+  "center": [
+    118.6974947,
+    39.7397547
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-5641374.osm.pbf",
+  "source_bytes": 625418,
+  "source_mtime_ns": 1793604599075663300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-5641374.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3030,
+    "green_areas": 385,
+    "buildings": 607,
+    "road_areas": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 606,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4028,
+  "elapsed_seconds": 5.8
+}

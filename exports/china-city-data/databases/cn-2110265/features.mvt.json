@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 37625856,
+    "mtime_ns": 1793608863767259300
+  },
+  "features": 26941,
+  "tiles": 5312,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "阿坝藏族羌族自治州 རྔ་བ་བོད་རིགས་ཆ་བ༹ང་རིགས་རང་སྐྱོང་ཁུལ་",
+  "license": "ODbL-1.0",
+  "index_bytes": 5136384,
+  "pack_bytes": 4554327,
+  "pack_sha256": "b3486bf0737850aaee4bef1715c20e2b662bc9aeb54cf5f367ece916547f594e",
+  "elapsed_seconds": 28.1
+}

@@ -1,0 +1,51 @@
+{
+  "key": "cn-3477550",
+  "name": "台州市",
+  "center": [
+    121.4163876,
+    28.6581723
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3477550.osm.pbf",
+  "source_bytes": 5833142,
+  "source_mtime_ns": 1793601800670139600,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3477550.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 38,
+    "roads": 34328,
+    "green_areas": 1120,
+    "buildings": 32396,
+    "road_areas": 56,
+    "building_parts": 4,
+    "tree_rows": 11
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 26281,
+    "buildings:levels": 346,
+    "buildings:height": 5769,
+    "building_parts:missing_or_unparseable": 3,
+    "building_parts:height": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 2
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 31197640,
+      "error": "invalid area (area_id=31197640)"
+    },
+    {
+      "type": "a",
+      "id": 33242448,
+      "error": "invalid area (area_id=33242448)"
+    }
+  ],
+  "database_features": 67953,
+  "elapsed_seconds": 37.4
+}

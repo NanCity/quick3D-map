@@ -1,0 +1,35 @@
+{
+  "key": "county-2773818",
+  "name": "荔浦市",
+  "center": [
+    110.3904799,
+    24.4914297
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2773818.osm.pbf",
+  "source_bytes": 466214,
+  "source_mtime_ns": 1793603575542117700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2773818.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 590,
+    "roads": 1529,
+    "tree_rows": 9,
+    "green_areas": 102,
+    "buildings": 633,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 79,
+    "buildings:height": 62,
+    "buildings:levels": 492
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2865,
+  "elapsed_seconds": 2.8
+}

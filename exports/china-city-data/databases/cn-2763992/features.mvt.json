@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 50528256,
+    "mtime_ns": 1793609151942550400
+  },
+  "features": 76340,
+  "tiles": 5378,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "长春市",
+  "license": "ODbL-1.0",
+  "index_bytes": 13778944,
+  "pack_bytes": 4668124,
+  "pack_sha256": "9410cc32d7ac27ae43c21bad9183d9e2ea512281cfb84d234684cc8f20c0a993",
+  "elapsed_seconds": 32.3
+}

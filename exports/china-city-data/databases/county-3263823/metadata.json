@@ -1,0 +1,34 @@
+{
+  "key": "county-3263823",
+  "name": "孝义市",
+  "center": [
+    111.7724751,
+    37.1452884
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3263823.osm.pbf",
+  "source_bytes": 384513,
+  "source_mtime_ns": 1793603278445447000,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3263823.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 4,
+    "roads": 1757,
+    "tree_rows": 1,
+    "buildings": 427,
+    "green_areas": 48,
+    "road_areas": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 426,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2238,
+  "elapsed_seconds": 2.1
+}

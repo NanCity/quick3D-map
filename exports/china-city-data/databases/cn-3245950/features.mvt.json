@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 7348224,
+    "mtime_ns": 1793612584767694500
+  },
+  "features": 12100,
+  "tiles": 2003,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "亳州市",
+  "license": "ODbL-1.0",
+  "index_bytes": 2269184,
+  "pack_bytes": 932403,
+  "pack_sha256": "c89786c4a5b63147a5a61d48e1bdf570e34363cda1ef0ee68a0bb5ffed106741",
+  "elapsed_seconds": 9.3
+}

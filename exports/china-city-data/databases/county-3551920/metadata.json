@@ -1,0 +1,32 @@
+{
+  "key": "county-3551920",
+  "name": "涿州市",
+  "center": [
+    115.96858,
+    39.4833502
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3551920.osm.pbf",
+  "source_bytes": 547336,
+  "source_mtime_ns": 1793604435387173300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3551920.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 4661,
+    "buildings": 2622,
+    "green_areas": 81,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2615,
+    "buildings:levels": 7
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 7366,
+  "elapsed_seconds": 6.3
+}

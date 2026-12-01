@@ -1,0 +1,46 @@
+{
+  "key": "cn-2777425",
+  "name": "黔南布依族苗族自治州",
+  "center": [
+    107.3243521574596,
+    26.2824769
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2777425.osm.pbf",
+  "source_bytes": 3773593,
+  "source_mtime_ns": 1793601732811505500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2777425.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 103,
+    "roads": 17045,
+    "green_areas": 2600,
+    "buildings": 1143,
+    "road_areas": 47,
+    "tree_rows": 81,
+    "building_parts": 33
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1106,
+    "buildings:height": 6,
+    "buildings:levels": 31,
+    "building_parts:levels": 25,
+    "building_parts:missing_or_unparseable": 8
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 31533642,
+      "error": "invalid area (area_id=31533642)"
+    }
+  ],
+  "database_features": 21052,
+  "elapsed_seconds": 14.7
+}

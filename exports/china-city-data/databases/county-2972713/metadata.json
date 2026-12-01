@@ -1,0 +1,31 @@
+{
+  "key": "county-2972713",
+  "name": "醴陵市",
+  "center": [
+    113.4923249,
+    27.6500795
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2972713.osm.pbf",
+  "source_bytes": 434952,
+  "source_mtime_ns": 1793604000947039200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2972713.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2153,
+    "buildings": 368,
+    "green_areas": 36,
+    "road_areas": 2
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 368
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2559,
+  "elapsed_seconds": 3.0
+}

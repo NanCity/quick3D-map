@@ -1,0 +1,34 @@
+{
+  "key": "cn-2793583",
+  "name": "固原市",
+  "center": [
+    106.2379036,
+    36.0148906
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2793583.osm.pbf",
+  "source_bytes": 2030083,
+  "source_mtime_ns": 1793601239224759400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2793583.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 10840,
+    "buildings": 3548,
+    "green_areas": 507,
+    "road_areas": 7,
+    "tree_rows": 17
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 3547,
+    "buildings:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 14920,
+  "elapsed_seconds": 15.4
+}

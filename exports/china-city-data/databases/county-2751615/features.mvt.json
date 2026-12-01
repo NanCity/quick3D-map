@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2674688,
+    "mtime_ns": 1793610727977450500
+  },
+  "features": 4047,
+  "tiles": 941,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "沙湾市",
+  "license": "ODbL-1.0",
+  "index_bytes": 798720,
+  "pack_bytes": 353060,
+  "pack_sha256": "60765f615481364463b46e2fe76d72809ddfd02adb0de2c0c10e899231e90d1b",
+  "elapsed_seconds": 2.6
+}

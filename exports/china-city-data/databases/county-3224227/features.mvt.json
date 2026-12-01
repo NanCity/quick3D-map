@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 2957312,
+    "mtime_ns": 1793610395371655400
+  },
+  "features": 3861,
+  "tiles": 301,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "永济市",
+  "license": "ODbL-1.0",
+  "index_bytes": 684032,
+  "pack_bytes": 284144,
+  "pack_sha256": "e63106021668f4544640e029e117febcc558a590ff252711961d122f7579e743",
+  "elapsed_seconds": 3.6
+}

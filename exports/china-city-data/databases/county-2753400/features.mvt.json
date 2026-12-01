@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 806912,
+    "mtime_ns": 1793610468496506500
+  },
+  "features": 1270,
+  "tiles": 151,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "霍林郭勒市",
+  "license": "ODbL-1.0",
+  "index_bytes": 266240,
+  "pack_bytes": 80751,
+  "pack_sha256": "1aa2374145bfed7c6416dd161528197cfdc349b3b004b998655cc5a0ea2837fe",
+  "elapsed_seconds": 0.8
+}

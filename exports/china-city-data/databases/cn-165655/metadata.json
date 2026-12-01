@@ -1,0 +1,37 @@
+{
+  "key": "cn-165655",
+  "name": "酒泉市",
+  "center": [
+    98.5098426,
+    39.7437455
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-165655.osm.pbf",
+  "source_bytes": 3688081,
+  "source_mtime_ns": 1793603004869878800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-165655.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 56,
+    "roads": 14975,
+    "buildings": 6457,
+    "green_areas": 490,
+    "road_areas": 36,
+    "building_parts": 1,
+    "tree_rows": 88
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 4619,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:levels": 1837,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 22103,
+  "elapsed_seconds": 26.0
+}

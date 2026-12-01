@@ -1,0 +1,37 @@
+{
+  "key": "county-3431881",
+  "name": "石河子市",
+  "center": [
+    86.0775574,
+    44.3017013
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3431881.osm.pbf",
+  "source_bytes": 334238,
+  "source_mtime_ns": 1793603575531118200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3431881.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 1507,
+    "buildings": 1261,
+    "green_areas": 82,
+    "building_parts": 22,
+    "road_areas": 4
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 693,
+    "buildings:levels": 564,
+    "building_parts:levels": 21,
+    "building_parts:missing_or_unparseable": 1,
+    "buildings:height": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2877,
+  "elapsed_seconds": 2.6
+}

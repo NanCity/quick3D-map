@@ -1,0 +1,32 @@
+{
+  "key": "county-4582214",
+  "name": "吴川市",
+  "center": [
+    110.7736067,
+    21.4442748
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4582214.osm.pbf",
+  "source_bytes": 418374,
+  "source_mtime_ns": 1793604502920645200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4582214.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1798,
+    "green_areas": 22,
+    "buildings": 225,
+    "road_areas": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 224,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2050,
+  "elapsed_seconds": 5.0
+}

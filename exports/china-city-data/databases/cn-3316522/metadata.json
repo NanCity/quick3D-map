@@ -1,0 +1,38 @@
+{
+  "key": "cn-3316522",
+  "name": "绍兴市",
+  "center": [
+    120.576854,
+    29.9992425
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3316522.osm.pbf",
+  "source_bytes": 6627629,
+  "source_mtime_ns": 1793602522341753900,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3316522.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 157,
+    "roads": 34589,
+    "buildings": 9917,
+    "road_areas": 94,
+    "green_areas": 2545,
+    "tree_rows": 8,
+    "building_parts": 49
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 9382,
+    "buildings:levels": 530,
+    "buildings:height": 5,
+    "building_parts:missing_or_unparseable": 40,
+    "building_parts:levels": 9
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 47359,
+  "elapsed_seconds": 33.0
+}

@@ -1,0 +1,38 @@
+{
+  "key": "cn-3020001",
+  "name": "延安市",
+  "center": [
+    109.4873978,
+    36.602796
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3020001.osm.pbf",
+  "source_bytes": 4296555,
+  "source_mtime_ns": 1793602021619111400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3020001.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 221,
+    "roads": 17266,
+    "green_areas": 5031,
+    "buildings": 5461,
+    "road_areas": 31,
+    "building_parts": 150,
+    "tree_rows": 47
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 5406,
+    "building_parts:missing_or_unparseable": 7,
+    "buildings:levels": 53,
+    "buildings:height": 2,
+    "building_parts:levels": 143
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 28207,
+  "elapsed_seconds": 17.9
+}

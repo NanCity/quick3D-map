@@ -1,0 +1,33 @@
+{
+  "key": "county-161800",
+  "name": "扎兰屯市",
+  "center": [
+    122.737009,
+    47.9954052
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-161800.osm.pbf",
+  "source_bytes": 808265,
+  "source_mtime_ns": 1793603575460091200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-161800.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2233,
+    "tree_rows": 1,
+    "buildings": 1756,
+    "green_areas": 416,
+    "road_areas": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1736,
+    "buildings:height": 20
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 4409,
+  "elapsed_seconds": 4.0
+}

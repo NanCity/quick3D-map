@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 23773184,
+    "mtime_ns": 1793612845473629800
+  },
+  "features": 25883,
+  "tiles": 4525,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "忻州市",
+  "license": "ODbL-1.0",
+  "index_bytes": 4804608,
+  "pack_bytes": 2839965,
+  "pack_sha256": "63acae871d8ac7a58a1c8bde4b0254d092eeaefba47eac2140d54def4c5e74a6",
+  "elapsed_seconds": 161.2
+}

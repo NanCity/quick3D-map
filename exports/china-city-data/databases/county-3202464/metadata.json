@@ -1,0 +1,37 @@
+{
+  "key": "county-3202464",
+  "name": "汨罗市",
+  "center": [
+    113.0613336,
+    28.8101339
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3202464.osm.pbf",
+  "source_bytes": 1558586,
+  "source_mtime_ns": 1793603905821065700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3202464.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 24,
+    "roads": 9226,
+    "buildings": 1144,
+    "green_areas": 220,
+    "road_areas": 42,
+    "building_parts": 39
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1079,
+    "buildings:levels": 64,
+    "building_parts:missing_or_unparseable": 35,
+    "buildings:height": 1,
+    "building_parts:levels": 4
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 10695,
+  "elapsed_seconds": 9.7
+}

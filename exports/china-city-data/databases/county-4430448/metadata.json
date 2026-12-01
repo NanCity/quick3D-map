@@ -1,0 +1,36 @@
+{
+  "key": "county-4430448",
+  "name": "石狮市",
+  "center": [
+    118.6439351,
+    24.7337639
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4430448.osm.pbf",
+  "source_bytes": 286814,
+  "source_mtime_ns": 1793603277958023200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-extra-4430448.osm",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 18,
+    "roads": 2175,
+    "green_areas": 43,
+    "buildings": 158,
+    "road_areas": 6,
+    "building_parts": 33
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 126,
+    "buildings:levels": 32,
+    "building_parts:missing_or_unparseable": 3,
+    "building_parts:levels": 30
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2433,
+  "elapsed_seconds": 5.1
+}

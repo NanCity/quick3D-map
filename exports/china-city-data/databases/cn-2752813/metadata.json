@@ -1,0 +1,35 @@
+{
+  "key": "cn-2752813",
+  "name": "巴彦淖尔市 ᠪᠠᠶᠠᠨᠨᠠᠭᠤᠷ ᠬᠣᠲᠠ",
+  "center": [
+    107.47820702694997,
+    41.3169574
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2752813.osm.pbf",
+  "source_bytes": 2317283,
+  "source_mtime_ns": 1793601199187583300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2752813.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 2,
+    "roads": 12216,
+    "buildings": 10323,
+    "green_areas": 173,
+    "road_areas": 6,
+    "tree_rows": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 10318,
+    "buildings:levels": 3,
+    "buildings:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 22723,
+  "elapsed_seconds": 24.6
+}

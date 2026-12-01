@@ -1,0 +1,33 @@
+{
+  "key": "county-3190442",
+  "name": "共青城市",
+  "center": [
+    115.7795008,
+    29.2375504
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3190442.osm.pbf",
+  "source_bytes": 674823,
+  "source_mtime_ns": 1793603874807724400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3190442.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 47,
+    "roads": 1165,
+    "tree_rows": 62,
+    "green_areas": 165,
+    "buildings": 635,
+    "road_areas": 6
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 635
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2080,
+  "elapsed_seconds": 5.5
+}

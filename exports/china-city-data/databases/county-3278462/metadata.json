@@ -1,0 +1,36 @@
+{
+  "key": "county-3278462",
+  "name": "江山市",
+  "center": [
+    118.6226466,
+    28.7417596
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-3278462.osm.pbf",
+  "source_bytes": 1820217,
+  "source_mtime_ns": 1793603328011850100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-3278462.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 6,
+    "roads": 7788,
+    "green_areas": 1350,
+    "buildings": 230,
+    "road_areas": 2,
+    "building_parts": 5
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 229,
+    "buildings:levels": 1,
+    "building_parts:height": 4,
+    "building_parts:levels": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 9381,
+  "elapsed_seconds": 8.5
+}

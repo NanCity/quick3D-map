@@ -1,0 +1,39 @@
+{
+  "key": "cn-3411720",
+  "name": "金华市",
+  "center": [
+    119.6486487,
+    29.1080344
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-3411720.osm.pbf",
+  "source_bytes": 7231561,
+  "source_mtime_ns": 1793602345377459700,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-3411720.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 103,
+    "roads": 39174,
+    "buildings": 22211,
+    "road_areas": 96,
+    "green_areas": 3247,
+    "building_parts": 79,
+    "tree_rows": 80
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 21560,
+    "buildings:levels": 611,
+    "building_parts:levels": 72,
+    "building_parts:missing_or_unparseable": 5,
+    "buildings:height": 40,
+    "building_parts:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 64990,
+  "elapsed_seconds": 49.2
+}

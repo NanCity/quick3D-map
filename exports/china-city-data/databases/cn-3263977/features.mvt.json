@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 86900736,
+    "mtime_ns": 1793610203468600200
+  },
+  "features": 109597,
+  "tiles": 4078,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "福州市",
+  "license": "ODbL-1.0",
+  "index_bytes": 19148800,
+  "pack_bytes": 7324177,
+  "pack_sha256": "124c347bac56ee9639da285cffb9481dbd144c77390fabfea28c001d879e3ad4",
+  "elapsed_seconds": 178.2
+}

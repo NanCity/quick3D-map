@@ -1,0 +1,21 @@
+{
+  "format": "mapviewer-mvt-pack-v1",
+  "source": {
+    "bytes": 839680,
+    "mtime_ns": 1793606205687999200
+  },
+  "features": 1336,
+  "tiles": 265,
+  "zoom": 14,
+  "extent": 65536,
+  "adaptive_extent": true,
+  "maximum_extent": 16777216,
+  "codec": "qt-zlib",
+  "geometry_policy": "whole features; no clipping",
+  "city": "乐陵市",
+  "license": "ODbL-1.0",
+  "index_bytes": 294912,
+  "pack_bytes": 109676,
+  "pack_sha256": "396a6cc3bee6a986d64db32f5a1ef819af5a203bcc1cdfba4aaddec0417df897",
+  "elapsed_seconds": 1.1
+}

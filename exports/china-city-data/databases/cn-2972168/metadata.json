@@ -1,0 +1,35 @@
+{
+  "key": "cn-2972168",
+  "name": "湘西土家族苗族自治州",
+  "center": [
+    109.765823744264,
+    28.679750050000003
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2972168.osm.pbf",
+  "source_bytes": 2116022,
+  "source_mtime_ns": 1793603284879160500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2972168.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 7968,
+    "green_areas": 246,
+    "buildings": 1428,
+    "road_areas": 13,
+    "tree_rows": 19,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 1425,
+    "buildings:levels": 3,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 9675,
+  "elapsed_seconds": 17.5
+}

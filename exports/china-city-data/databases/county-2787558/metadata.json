@@ -1,0 +1,30 @@
+{
+  "key": "county-2787558",
+  "name": "绵竹市",
+  "center": [
+    104.1979778,
+    31.3413886
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2787558.osm.pbf",
+  "source_bytes": 409922,
+  "source_mtime_ns": 1793603542101097300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2787558.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 3654,
+    "green_areas": 43,
+    "buildings": 85
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 85
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 3782,
+  "elapsed_seconds": 2.3
+}

@@ -1,0 +1,39 @@
+{
+  "key": "cn-2789731",
+  "name": "雅安市",
+  "center": [
+    103.0402038,
+    30.0130923
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2789731.osm.pbf",
+  "source_bytes": 2985764,
+  "source_mtime_ns": 1793601949671660100,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2789731.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 199,
+    "roads": 13060,
+    "buildings": 2981,
+    "green_areas": 391,
+    "road_areas": 87,
+    "tree_rows": 48,
+    "building_parts": 1432
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2396,
+    "buildings:height": 9,
+    "buildings:levels": 576,
+    "building_parts:levels": 1312,
+    "building_parts:missing_or_unparseable": 85,
+    "building_parts:height": 35
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 18198,
+  "elapsed_seconds": 9.8
+}

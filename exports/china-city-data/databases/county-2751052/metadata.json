@@ -1,0 +1,36 @@
+{
+  "key": "county-2751052",
+  "name": "博乐市",
+  "center": [
+    82.0504585,
+    44.8528771
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2751052.osm.pbf",
+  "source_bytes": 529222,
+  "source_mtime_ns": 1793604435341521300,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2751052.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 14,
+    "roads": 1730,
+    "tree_rows": 2,
+    "buildings": 495,
+    "green_areas": 201,
+    "road_areas": 8,
+    "building_parts": 3
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 487,
+    "buildings:levels": 8,
+    "building_parts:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2453,
+  "elapsed_seconds": 5.1
+}

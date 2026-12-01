@@ -1,0 +1,38 @@
+{
+  "key": "cn-2697305",
+  "name": "天水市",
+  "center": [
+    105.7062921,
+    34.5797531
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2697305.osm.pbf",
+  "source_bytes": 5950138,
+  "source_mtime_ns": 1793603284844619500,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2697305.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 9,
+    "roads": 28522,
+    "tree_rows": 54,
+    "buildings": 13079,
+    "road_areas": 37,
+    "green_areas": 3202,
+    "building_parts": 12
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 13012,
+    "buildings:height": 61,
+    "building_parts:missing_or_unparseable": 10,
+    "buildings:levels": 6,
+    "building_parts:height": 2
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 44915,
+  "elapsed_seconds": 51.3
+}

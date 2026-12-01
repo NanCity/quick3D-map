@@ -1,0 +1,45 @@
+{
+  "key": "cn-2743978",
+  "name": "山南市 ལྷོ་ཁ་ས་ཁུལ།",
+  "center": [
+    91.30644887067355,
+    28.7710161
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2743978.osm.pbf",
+  "source_bytes": 5524887,
+  "source_mtime_ns": 1793602166506681400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2743978.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 4,
+    "roads": 11892,
+    "buildings": 16961,
+    "green_areas": 665,
+    "road_areas": 6,
+    "tree_rows": 11,
+    "building_parts": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 16527,
+    "buildings:levels": 350,
+    "buildings:height": 84,
+    "building_parts:missing_or_unparseable": 1
+  },
+  "geometry_errors": {
+    "RuntimeError": 1
+  },
+  "geometry_error_examples": [
+    {
+      "type": "a",
+      "id": 2210934,
+      "error": "invalid area (area_id=2210934)"
+    }
+  ],
+  "database_features": 29540,
+  "elapsed_seconds": 15.1
+}

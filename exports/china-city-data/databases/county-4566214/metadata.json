@@ -1,0 +1,32 @@
+{
+  "key": "county-4566214",
+  "name": "巩义市",
+  "center": [
+    113.0160586,
+    34.749075
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-4566214.osm.pbf",
+  "source_bytes": 374253,
+  "source_mtime_ns": 1793604337620044200,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-4566214.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 2047,
+    "green_areas": 59,
+    "buildings": 388
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 385,
+    "buildings:levels": 2,
+    "buildings:height": 1
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2494,
+  "elapsed_seconds": 4.4
+}

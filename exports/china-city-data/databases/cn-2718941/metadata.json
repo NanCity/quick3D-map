@@ -1,0 +1,35 @@
+{
+  "key": "cn-2718941",
+  "name": "文山壮族苗族自治州",
+  "center": [
+    104.8585124720069,
+    23.5802519
+  ],
+  "center_source": "boundary_representative_point",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2718941.osm.pbf",
+  "source_bytes": 4299095,
+  "source_mtime_ns": 1793601949722749800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2718941.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 103,
+    "roads": 17275,
+    "green_areas": 817,
+    "buildings": 2604,
+    "road_areas": 16,
+    "tree_rows": 12
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 2311,
+    "buildings:levels": 272,
+    "buildings:height": 21
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 20827,
+  "elapsed_seconds": 13.9
+}

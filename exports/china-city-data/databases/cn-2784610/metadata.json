@@ -1,0 +1,34 @@
+{
+  "key": "cn-2784610",
+  "name": "儋州市",
+  "center": [
+    109.5697188,
+    19.5173795
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\prefectures\\cn-2784610.osm.pbf",
+  "source_bytes": 1558648,
+  "source_mtime_ns": 1793601732931771800,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\cn-2784610.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "tree_points": 1,
+    "roads": 4470,
+    "buildings": 928,
+    "green_areas": 134,
+    "road_areas": 3,
+    "tree_rows": 1
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 925,
+    "buildings:levels": 3
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 5537,
+  "elapsed_seconds": 3.9
+}

@@ -1,0 +1,32 @@
+{
+  "key": "county-2757018",
+  "name": "虎林市",
+  "center": [
+    132.970081,
+    45.7638077
+  ],
+  "center_source": "place_node",
+  "source": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\cities\\county-cities\\county-2757018.osm.pbf",
+  "source_bytes": 483979,
+  "source_mtime_ns": 1793603364095806400,
+  "source_timestamp_utc": "",
+  "license": "ODbL-1.0",
+  "boundary": "E:\\NanCy\\MapViewer\\exports\\china-city-data\\boundaries\\county-2757018.geojson",
+  "boundary_policy": "intersects; preserve complete geometry",
+  "boundary_repaired": false,
+  "id_policy": "cn",
+  "counts": {
+    "roads": 1557,
+    "tree_rows": 28,
+    "buildings": 797,
+    "green_areas": 169
+  },
+  "building_height_quality": {
+    "buildings:missing_or_unparseable": 553,
+    "buildings:levels": 244
+  },
+  "geometry_errors": {},
+  "geometry_error_examples": [],
+  "database_features": 2551,
+  "elapsed_seconds": 1.8
+}
