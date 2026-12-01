@@ -1,13 +1,18 @@
 {
-  "source_commit": "c553043fbc94cdc50df65d348603be8cb989d336",
+  "source_commit": "b04489d78ca654ed5421b3e94e385c1aa191bb66",
   "cities": [
     "aksu",
     "nanjing"
   ],
   "qt_version": "6.11.1",
   "emscripten_version": "4.0.7",
+  "features": [
+    "map-labels",
+    "label-toggle",
+    "place-name-fonts"
+  ],
   "sha256": {
-    "aksu.wasm": "f5e368c4e93a7d5fe8eb1778457cf72423c9dea4966d0a53173dc91df065c0bc",
+    "aksu.wasm": "24b6e294696829025fcc6bfe37d8bcebc03ce4fa359b82bb6fbf4e4ce2319326",
     "aksu.data": "c1db4f540e5746f67cdaa51fa2971e908a8260d1cedb16d377bdbab465a92211",
     "boot.js": "6286070eed8b36ffd12925eb36adf37970b598900d03593822d2244746d960f0",
     "coi-serviceworker.js": "92df8584c2cc13140e22b1234856f767137232c82641f832cf956f9ebf8308eb",
