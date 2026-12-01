@@ -675,7 +675,7 @@ void PlaceSearch::searchInRegion(const QString &text, const QString &regionCode)
     }
     if (_apiKey.isEmpty())
     {
-        publish(QVariantList(), tr("天地图固定 Key 不可用，请检查程序内配置"));
+        publish(QVariantList(), tr("未配置天地图地名搜索 Key，请检查本机 INI 或环境变量"));
         return;
     }
     _busy = true;
