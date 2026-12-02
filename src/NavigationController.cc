@@ -136,6 +136,16 @@ QGeoCoordinate NavigationController::coordinate() const
     return _coordinate.isValid() ? _coordinate : _start;
 }
 
+QString NavigationController::startName() const
+{
+    return _startName;
+}
+
+QString NavigationController::endName() const
+{
+    return _endName;
+}
+
 QVector3D NavigationController::startPosition() const
 {
     return _map && hasStart() ? _map->scenePosition(_start, 0.6) : QVector3D();
@@ -225,7 +235,7 @@ void NavigationController::invalidate()
     emit poseChanged();
 }
 
-void NavigationController::selectPoint(bool start, double latitude, double longitude)
+void NavigationController::selectPoint(bool start, double latitude, double longitude, const QString &name)
 {
     const QGeoCoordinate point(latitude, longitude);
     if (!point.isValid() || !std::isfinite(latitude) || !std::isfinite(longitude))
@@ -236,10 +246,12 @@ void NavigationController::selectPoint(bool start, double latitude, double longi
     if (start)
     {
         _start = point;
+        _startName = name.simplified().left(200);
     }
     else
     {
         _end = point;
+        _endName = name.simplified().left(200);
     }
     _status = hasStart() && hasEnd() ? tr("起终点已设置，可规划路线") : tr("请继续选择另一个地点");
     emit changed();
@@ -250,6 +262,7 @@ void NavigationController::swapPoints()
 {
     invalidate();
     qSwap(_start, _end);
+    qSwap(_startName, _endName);
     _status = tr("已交换起终点");
     emit changed();
     emit poseChanged();
@@ -267,12 +280,12 @@ void NavigationController::plan()
         fail(tr("起点和终点过近，请重新选择"));
         return;
     }
-    const QString data = CityDataPaths::findDirectory(QStringLiteral("exports/navigation/nanjing"));
+    const QString data = CityDataPaths::findDirectory(QStringLiteral("exports/navigation"));
     const QString tools = CityDataPaths::findDirectory(QStringLiteral("tools"));
     const QString script = QDir(tools).filePath(QStringLiteral("offline_navigation_worker.py"));
     if (data.isEmpty() || tools.isEmpty() || !QFileInfo::exists(script))
     {
-        fail(tr("未找到南京离线路网或算路工具，请检查数据目录"));
+        fail(tr("未找到城市离线路网或算路工具，请检查数据目录"));
         return;
     }
     QString python = qEnvironmentVariable("QUICK3D_MAP_PYTHON");
@@ -307,7 +320,8 @@ void NavigationController::plan()
     request.insert(QStringLiteral("locations"), locations);
     _request = QJsonDocument(request).toJson(QJsonDocument::Compact) + '\n';
     _busy = true;
-    _status = tr("正在使用南京本地路网规划…");
+    _status = tr("正在使用本地离线路网规划…");
+    _timeout.setInterval(_start.distanceTo(_end) > 250000 ? 180000 : 60000);
     _timeout.start();
     emit changed();
     if (_worker.state() == QProcess::NotRunning)
@@ -442,7 +456,7 @@ void NavigationController::adoptRoute(const QJsonObject &response)
     _routeCenter = QGeoCoordinate((south + north) * 0.5, (west + east) * 0.5);
     _routeSpan = QGeoCoordinate(south, west).distanceTo(QGeoCoordinate(north, east));
     _heading = float(_route[0].azimuthTo(_route[1]));
-    _status = tr("路线已就绪，点击“出发”播放行进动画");
+    _status = tr("%1路线已就绪，点击“出发”播放行进动画").arg(response.value(QStringLiteral("city")).toString());
     rebuildGeometry();
     emit routeReady();
 }
@@ -609,6 +623,8 @@ void NavigationController::clear()
     invalidate();
     _start = QGeoCoordinate();
     _end = QGeoCoordinate();
-    _status = tr("请在南京地图设置起点和终点");
+    _startName.clear();
+    _endName.clear();
+    _status = tr("请在南京或阿克苏地图设置起点和终点");
     emit changed();
 }

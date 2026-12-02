@@ -19,7 +19,7 @@ class PlaceSearch : public QObject
     Q_PROPERTY(QString status READ status NOTIFY changed)
     Q_PROPERTY(QVariantList results READ results NOTIFY resultsChanged)
 public:
-    explicit PlaceSearch(QObject *parent = nullptr);
+    explicit PlaceSearch(QObject *parent = nullptr, bool persistentCache = true);
     ~PlaceSearch() override;
     void setApiKey(const QString &key);
     bool busy() const;
@@ -27,6 +27,7 @@ public:
     QVariantList results() const;
     Q_INVOKABLE void search(const QString &text, double latitude, double longitude);
     Q_INVOKABLE void searchInRegion(const QString &text, const QString &regionCode);
+    Q_INVOKABLE void searchMapLabels(const QString &text, const QString &database, double latitude, double longitude);
     Q_INVOKABLE void cancel();
 signals:
     void changed();

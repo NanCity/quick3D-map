@@ -20,6 +20,8 @@ class NavigationController : public QObject
     Q_PROPERTY(QString status READ status NOTIFY changed)
     Q_PROPERTY(QGeoCoordinate startCoordinate READ startCoordinate NOTIFY changed)
     Q_PROPERTY(QGeoCoordinate endCoordinate READ endCoordinate NOTIFY changed)
+    Q_PROPERTY(QString startName READ startName NOTIFY changed)
+    Q_PROPERTY(QString endName READ endName NOTIFY changed)
     Q_PROPERTY(QGeoCoordinate coordinate READ coordinate NOTIFY poseChanged)
     Q_PROPERTY(QVector3D startPosition READ startPosition NOTIFY changed)
     Q_PROPERTY(QVector3D endPosition READ endPosition NOTIFY changed)
@@ -49,6 +51,8 @@ public:
     QString status() const;
     QGeoCoordinate startCoordinate() const;
     QGeoCoordinate endCoordinate() const;
+    QString startName() const;
+    QString endName() const;
     QGeoCoordinate coordinate() const;
     QVector3D startPosition() const;
     QVector3D endPosition() const;
@@ -64,7 +68,7 @@ public:
     void setPlaybackSpeed(double speed);
     QQuick3DGeometry *routeGeometry() const;
 
-    Q_INVOKABLE void selectPoint(bool start, double latitude, double longitude);
+    Q_INVOKABLE void selectPoint(bool start, double latitude, double longitude, const QString &name = QString());
     Q_INVOKABLE void swapPoints();
     Q_INVOKABLE void plan();
     Q_INVOKABLE void depart();
@@ -99,9 +103,11 @@ private:
     quint64 _requestId = 0;
     bool _busy = false;
     QString _mode = QStringLiteral("auto");
-    QString _status = QStringLiteral("请在南京地图设置起点和终点");
+    QString _status = QStringLiteral("请在南京或阿克苏地图设置起点和终点");
     QGeoCoordinate _start;
     QGeoCoordinate _end;
+    QString _startName;
+    QString _endName;
     QGeoCoordinate _coordinate;
     QGeoCoordinate _routeCenter;
     double _routeSpan = 0;

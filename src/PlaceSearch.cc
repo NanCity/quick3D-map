@@ -25,8 +25,10 @@
 #include <QTimer>
 #include <QUrlQuery>
 #include <QUuid>
+#include <QVector>
 #include <QtConcurrent>
 #include <algorithm>
+#include <cmath>
 #include <exception>
 
 namespace
@@ -406,7 +408,172 @@ struct LocalSearchResult
     QVariantList items;
     QString error;
     bool cancelled = false;
+    int matches = 0;
 };
+
+LocalSearchResult runMapLabelSearch(const QString &query, const QString &source,
+                                    const QGeoCoordinate &center, const std::shared_ptr<std::atomic_bool> &cancelled)
+{
+    LocalSearchResult result;
+    try
+    {
+        if (cancelled->load())
+        {
+            result.cancelled = true;
+            return result;
+        }
+        const QFileInfo input(source);
+        const QString database = CityVectorData::indexPath(input.isDir() ? input.absoluteFilePath() : input.absolutePath());
+        if (database.isEmpty() || (!input.isDir() && QFileInfo(database).canonicalFilePath() != input.canonicalFilePath()))
+        {
+            result.error = QStringLiteral("当前城市名称索引不完整，请重新加载城市数据");
+            return result;
+        }
+        struct Candidate
+        {
+            QVariantMap place;
+            QString identity;
+            int rank = 0;
+            double distance = 0;
+        };
+        const auto better = [](const Candidate &left, const Candidate &right) {
+            if (left.rank != right.rank)
+            {
+                return left.rank < right.rank;
+            }
+            if (left.distance != right.distance)
+            {
+                return left.distance < right.distance;
+            }
+            return left.identity < right.identity;
+        };
+        QVector<Candidate> best;
+        best.reserve(MaximumLocalResults + 1);
+        QSet<QString> seen;
+        const QStringList fields =
+        {
+            QStringLiteral("name:zh"), QStringLiteral("name:zh-Hans"), QStringLiteral("name"),
+            QStringLiteral("official_name"), QStringLiteral("short_name"), QStringLiteral("alt_name"),
+            QStringLiteral("name:en"), QStringLiteral("ref")
+        };
+        const QString connection = QStringLiteral("MapLabels-") + QUuid::createUuid().toString();
+        const LocalSqlConnectionScope connectionScope(connection);
+        {
+            auto db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connection);
+            db.setDatabaseName(database);
+            db.setConnectOptions(QStringLiteral("QSQLITE_OPEN_READONLY"));
+            if (!db.open())
+            {
+                result.error = QStringLiteral("无法打开当前城市名称索引：") + db.lastError().text();
+                return result;
+            }
+            QSqlQuery select(db);
+            select.setForwardOnly(true);
+            // 只读名称和范围，不解码 MVT；搜索整个当前城市，不能仅查询镜头中已加载的标注。
+            select.prepare(QStringLiteral("SELECT search_json,min_lat,min_lon,max_lat,max_lon,layer,osm_type,osm_id "
+                "FROM features WHERE layer IN ('buildings','roads','green_areas') AND search_json LIKE ? ESCAPE '\\'"));
+            QString pattern = query;
+            pattern.replace(QStringLiteral("\\"), QStringLiteral("\\\\"));
+            pattern.replace(QStringLiteral("%"), QStringLiteral("\\%"));
+            pattern.replace(QStringLiteral("_"), QStringLiteral("\\_"));
+            select.addBindValue(QLatin1Char('%') + pattern + QLatin1Char('%'));
+            if (!select.exec())
+            {
+                result.error = QStringLiteral("读取地图地名失败：") + select.lastError().text();
+                return result;
+            }
+            while (!cancelled->load() && select.next())
+            {
+                const QJsonObject tags = QJsonDocument::fromJson(select.value(0).toString().toUtf8())
+                    .object().value(QStringLiteral("properties")).toObject();
+                const QString layer = select.value(5).toString();
+                QString name;
+                QString matchedName;
+                int rank = 4;
+                for (qsizetype index = 0; index < fields.size(); ++index)
+                {
+                    const QString value = tags.value(fields[index]).toString().simplified();
+                    // 显示名与地图标注的中文优先顺序一致，道路可用编号兜底。
+                    if (name.isEmpty() && (index < 3 || (layer == QStringLiteral("roads") && fields[index] == QStringLiteral("ref"))))
+                    {
+                        name = value;
+                    }
+                    if (!value.isEmpty() && value.contains(query, Qt::CaseInsensitive))
+                    {
+                        const int candidateRank = value.compare(query, Qt::CaseInsensitive) == 0 ? 0
+                            : value.startsWith(query, Qt::CaseInsensitive) ? 1 : 2;
+                        if (candidateRank < rank)
+                        {
+                            rank = candidateRank;
+                            matchedName = value;
+                        }
+                    }
+                }
+                if (name.isEmpty() || matchedName.isEmpty())
+                {
+                    continue;
+                }
+                const QGeoCoordinate point((select.value(1).toDouble() + select.value(3).toDouble()) * 0.5,
+                                           (select.value(2).toDouble() + select.value(4).toDouble()) * 0.5);
+                if (!point.isValid() || !std::isfinite(point.latitude()) || !std::isfinite(point.longitude()))
+                {
+                    continue;
+                }
+                Candidate candidate;
+                candidate.identity = layer + QLatin1Char('/') + select.value(6).toString()
+                    + QLatin1Char('/') + select.value(7).toString();
+                if (seen.contains(candidate.identity))
+                {
+                    continue;
+                }
+                seen.insert(candidate.identity);
+                ++result.matches;
+                candidate.rank = name.compare(query, Qt::CaseInsensitive) == 0 ? 0 : rank + 1;
+                candidate.distance = center.isValid() ? center.distanceTo(point) : 0;
+                candidate.place.insert(QStringLiteral("name"), name.left(200));
+                candidate.place.insert(QStringLiteral("matchedName"), matchedName.left(200));
+                candidate.place.insert(QStringLiteral("latitude"), point.latitude());
+                candidate.place.insert(QStringLiteral("longitude"), point.longitude());
+                candidate.place.insert(QStringLiteral("distance"), candidate.distance);
+                candidate.place.insert(QStringLiteral("kind"), layer == QStringLiteral("roads") ? QStringLiteral("道路")
+                    : layer == QStringLiteral("green_areas") ? QStringLiteral("绿地 / 地标") : QStringLiteral("建筑 / 地标"));
+                candidate.place.insert(QStringLiteral("database"), source);
+                // 只保留最优 100 个候选，仍继续扫描其余匹配，避免 SQL 行号截断后漏掉精确同名地点。
+                const auto position = std::upper_bound(best.cbegin(), best.cend(), candidate, better);
+                const qsizetype offset = position - best.cbegin();
+                if (offset < MaximumLocalResults)
+                {
+                    best.insert(offset, candidate);
+                    if (best.size() > MaximumLocalResults)
+                    {
+                        best.removeLast();
+                    }
+                }
+            }
+            if (select.lastError().isValid())
+            {
+                result.error = QStringLiteral("地图地名查询中断：") + select.lastError().text();
+            }
+        }
+        result.cancelled = cancelled->load();
+        if (!result.cancelled && result.error.isEmpty())
+        {
+            for (const Candidate &candidate : best)
+            {
+                result.items.append(candidate.place);
+            }
+        }
+    }
+    catch (const std::exception &error)
+    {
+        result.error = QStringLiteral("地图地名搜索失败：") + QString::fromUtf8(error.what());
+    }
+    catch (...)
+    {
+        result.error = QStringLiteral("地图地名搜索失败，请重新加载当前城市");
+    }
+    return result;
+}
 
 LocalSearchResult runLocalNameSearch(const QString &query, const QGeoCoordinate &center,
                                     const std::shared_ptr<std::atomic_bool> &cancelled)
@@ -489,8 +656,12 @@ QVariantList readResults(const QJsonArray &array)
 }
 }
 
-PlaceSearch::PlaceSearch(QObject *parent) : QObject(parent)
+PlaceSearch::PlaceSearch(QObject *parent, bool persistentCache) : QObject(parent)
 {
+    if (!persistentCache)
+    {
+        return;
+    }
     QFile file(cachePath());
     if (file.open(QIODevice::ReadOnly) && file.size() <= MaximumCache)
     {
@@ -659,6 +830,68 @@ void PlaceSearch::search(const QString &text, double latitude, double longitude)
         return runLocalNameSearch(query, center, cancelled);
     }));
 }
+void PlaceSearch::searchMapLabels(const QString &text, const QString &database, double latitude, double longitude)
+{
+    cancel();
+    const QString query = text.simplified();
+    if (query.size() < 2 || query.size() > 120)
+    {
+        publish(QVariantList(), tr("请输入 2～120 个字符的地图地名"));
+        return;
+    }
+    if (database.isEmpty())
+    {
+        publish(QVariantList(), tr("请先定位城市或加载当前城市数据"));
+        return;
+    }
+    _busy = true;
+    _status = tr("正在搜索当前城市的离线地图地名…");
+    emit changed();
+    const quint64 revision = _revision;
+    _localCancelled = std::make_shared<std::atomic_bool>(false);
+    const auto cancelled = _localCancelled;
+    auto *watcher = new QFutureWatcher<LocalSearchResult>(this);
+    connect(watcher, &QFutureWatcher<LocalSearchResult>::finished, this, [this, watcher, revision, cancelled]() {
+        watcher->deleteLater();
+        if (revision != _revision || cancelled->load())
+        {
+            return;
+        }
+        try
+        {
+            const LocalSearchResult result = watcher->result();
+            if (!result.error.isEmpty())
+            {
+                publish(QVariantList(), result.error);
+            }
+            else if (result.cancelled)
+            {
+                publish(QVariantList(), tr("地图地名搜索已取消"));
+            }
+            else
+            {
+                publish(result.items, result.items.isEmpty()
+                    ? tr("当前城市未收录此名称，请尝试完整名称或其他关键词")
+                    : tr("找到 %1 个匹配地点，显示前 %2 个；请选择起点或终点")
+                        .arg(result.matches).arg(result.items.size()));
+            }
+        }
+        catch (const std::exception &error)
+        {
+            publish(QVariantList(), tr("读取地图地名结果失败：%1").arg(QString::fromUtf8(error.what())));
+        }
+        catch (...)
+        {
+            publish(QVariantList(), tr("读取地图地名结果失败，请重试"));
+        }
+    });
+    const QGeoCoordinate center(latitude, longitude);
+    // 独立离线入口不请求在线服务，也不混入联网搜索缓存；数据库连接在工作线程内释放。
+    watcher->setFuture(QtConcurrent::run([query, database, center, cancelled]() {
+        return runMapLabelSearch(query, database, center, cancelled);
+    }));
+}
+
 void PlaceSearch::searchInRegion(const QString &text, const QString &regionCode)
 {
     cancel();

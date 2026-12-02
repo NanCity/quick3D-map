@@ -7,6 +7,7 @@ import Quick3DMap 1.0
 Rectangle
 {
     id: page
+    required property var navigationSearch
     property var center
     property bool activeView: false
     property real bottomInset: 0
@@ -46,6 +47,7 @@ Rectangle
         else
         {
             navigator.pause()
+            page.navigationSearch.cancel()
             locationSync.stop()
             if (loadingPlace)
             {
@@ -625,6 +627,12 @@ Rectangle
                     Layout.fillWidth: true
                     navigation: navigator
                     mapController: terrain
+                    labelSearch: page.navigationSearch
+                    onSearchPlaceSelected: (place) => {
+                        page.centerRequested(QtPositioning.coordinate(Number(place.latitude), Number(place.longitude)))
+                        terrain.followDistance = 700
+                        terrain.elevation = -35
+                    }
                     onReleaseCamera:
                     {
                         if (navigator.coordinate.isValid)
@@ -651,6 +659,19 @@ Rectangle
                             latitude: 32.0417,
                             longitude: 118.7841,
                             regions: ["江苏省", "南京市"]
+                        }))
+                    }
+                    onAksuRequested:
+                    {
+                        navigationPanel.releaseFollow()
+                        navigator.pause()
+                        page.centerRequested(QtPositioning.coordinate(41.1686701, 80.2581875))
+                        page.locateSearchResult((
+                        {
+                            name: qsTr("阿克苏市"),
+                            latitude: 41.1686701,
+                            longitude: 80.2581875,
+                            regions: ["新疆维吾尔自治区", "阿克苏地区", "阿克苏市"]
                         }))
                     }
                 }

@@ -1,4 +1,4 @@
-"""下载省级 OSM 原始数据，生成南京及周边的 Valhalla 离线路网。"""
+"""下载省级 OSM 原始数据，分别生成南京或阿克苏及周边的 Valhalla 离线路网。"""
 
 import argparse
 import gc
@@ -19,6 +19,29 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 TOOLKIT = ROOT / "build-tools" / "navigation"
 DATA_ROOT = ROOT / "exports" / "navigation"
+CITY_PROFILES = {
+    "nanjing": {
+        "name": "南京市", "region": "jiangsu",
+        "locations": [{"lat": 32.0417, "lon": 118.7841}, {"lat": 32.0603, "lon": 118.7969}],
+        "limitations": ["仅使用江苏源数据，安徽一侧道路可能缺失"],
+    },
+    "aksu": {
+        "name": "阿克苏市", "region": "xinjiang", "boundary_relation": 2748928,
+        "locations": [{"lat": 41.1686701, "lon": 80.2581875}, {"lat": 41.174, "lon": 80.272}],
+        "limitations": ["仅包含阿克苏及周边新疆道路，不包含南京至阿克苏的沿途路网"],
+    },
+    "nanjing-aksu": {
+        "name": "南京—阿克苏连续路网", "region": None,
+        "locations": [{"lat": 32.0417, "lon": 118.7841}, {"lat": 41.1686701, "lon": 80.2581875}],
+        "examples": [
+            ("auto", [{"lat": 32.0417, "lon": 118.7841}, {"lat": 41.1686701, "lon": 80.2581875}]),
+            ("auto", [{"lat": 41.1686701, "lon": 80.2581875}, {"lat": 32.0417, "lon": 118.7841}]),
+            ("pedestrian", [{"lat": 32.0417, "lon": 118.7841}, {"lat": 32.0603, "lon": 118.7969}]),
+            ("pedestrian", [{"lat": 41.1686701, "lon": 80.2581875}, {"lat": 41.174, "lon": 80.272}]),
+        ],
+        "limitations": ["仅含江苏、山东、河南、陕西、宁夏、甘肃、新疆的道路，可能需要绕行", "未下载安徽", "长距离跨城示例为驾车，步行保留引擎的距离限制"],
+    },
+}
 if TOOLKIT.is_dir():
     sys.path.insert(0, str(TOOLKIT))
 
@@ -88,7 +111,47 @@ def download_source(region, snapshot, source_dir):
     }
 
 
-def navigation_bounds(margin_km):
+def relation_bounds(source_path, relation_id, expected_name):
+    import osmium
+
+    ways = set()
+    found_name = ""
+    for relation in osmium.FileProcessor(str(source_path), osmium.osm.RELATION):
+        if relation.id == relation_id:
+            found_name = relation.tags.get("name:zh", relation.tags.get("name", ""))
+            ways = {member.ref for member in relation.members if member.type == "w" and member.role in ("outer", "inner", "")}
+            break
+    if not ways or expected_name not in found_name:
+        raise ValueError(f"未找到 {expected_name} 的完整行政边界关系 {relation_id}，实际名称：{found_name}")
+    # 只收集行政边界的成员节点，不能用完整河流、长途公路的外包框代表城市范围。
+    nodes = set()
+    found_ways = set()
+    for way in osmium.FileProcessor(str(source_path), osmium.osm.WAY):
+        if way.id in ways:
+            found_ways.add(way.id)
+            nodes.update(node.ref for node in way.nodes)
+    if found_ways != ways:
+        raise ValueError("省级源数据未收齐城市边界成员道路")
+    west, south, east, north = 180.0, 90.0, -180.0, -90.0
+    remaining = set(nodes)
+    for node in osmium.FileProcessor(str(source_path), osmium.osm.NODE):
+        if node.id in remaining and node.location.valid():
+            west, east = min(west, node.location.lon), max(east, node.location.lon)
+            south, north = min(south, node.location.lat), max(north, node.location.lat)
+            remaining.remove(node.id)
+    if remaining or not nodes:
+        raise ValueError("省级源数据未收齐城市边界节点")
+    print("行政边界", expected_name, relation_id, [west, south, east, north], flush=True)
+    return [west, south, east, north]
+
+
+def navigation_bounds(margin_km, city="nanjing", source_path=None):
+    if city == "aksu":
+        profile = CITY_PROFILES[city]
+        west, south, east, north = relation_bounds(source_path, profile["boundary_relation"], profile["name"])
+        latitude_margin = margin_km * 1000 / 111319.490793
+        longitude_margin = latitude_margin / math.cos(math.radians((south + north) * 0.5))
+        return [west - longitude_margin, south - latitude_margin, east + longitude_margin, north + latitude_margin]
     boundary = json.loads((ROOT / "exports/full-city-data/nanjing/boundary.geojson").read_text(encoding="utf-8"))
 
     def coordinates(value):
@@ -116,11 +179,11 @@ def navigation_bounds(margin_km):
     return [west - longitude_margin, south - latitude_margin, east + longitude_margin, north + latitude_margin]
 
 
-def extract_source(source, source_dir, bounds, region_dir):
+def extract_source(source, source_dir, bounds, region_dir, city="nanjing"):
     import osmium
 
     input_path = source_dir / source["file"]
-    output_path = region_dir / (source["region"] + "-nanjing.osm.pbf")
+    output_path = region_dir / (source["region"] + "-" + city + ".osm.pbf")
     metadata_path = output_path.with_suffix(output_path.suffix + ".json")
     identity = {"source_sha256": source["sha256"], "bounds": bounds}
     if output_path.exists():
@@ -152,9 +215,9 @@ def merge_extracts(paths, output, identity):
     identity_path = output.with_suffix(output.suffix + ".json")
     if output.exists():
         if identity_path.is_file() and json.loads(identity_path.read_text(encoding="utf-8"))["identity"] == identity:
-            print("已复用南京原始路网", flush=True)
+            print("已复用区域原始路网", flush=True)
             return
-        raise ValueError("已有南京路网来源不匹配，拒绝覆盖：" + str(output))
+        raise ValueError("已有区域路网来源不匹配，拒绝覆盖：" + str(output))
     temporary = output.with_name(output.stem + ".part.osm.pbf")
     processors = [osmium.FileProcessor(str(path)) for path in paths]
     counts = {"nodes": 0, "ways": 0, "relations": 0, "restriction_relations": 0}
@@ -170,19 +233,20 @@ def merge_extracts(paths, output, identity):
                 counts["restriction_relations"] += 1
     temporary.replace(output)
     save_json(identity_path, {"identity": identity, "counts": counts, "sha256": file_digest(output)})
-    print("南京原始路网完成", counts, flush=True)
+    print("区域原始路网完成", counts, flush=True)
 
 
-def build_graph(region_dir, pbf, workers):
+def build_graph(region_dir, pbf, workers, city="nanjing"):
     from valhalla import Actor, get_config
 
+    profile = CITY_PROFILES[city]
     manifest_path = region_dir / "manifest.json"
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         if (manifest.get("ready") and manifest.get("pbf_sha256") == file_digest(pbf)
                 and (region_dir / "valhalla.json").is_file()
                 and len(list((region_dir / "tiles").rglob("*.gph"))) == manifest.get("tile_count", -1)):
-            print("南京离线路网已生成", manifest_path, flush=True)
+            print(profile["name"], "离线路网已生成", manifest_path, flush=True)
             return
         raise ValueError("已有路网清单不匹配，拒绝覆盖：" + str(manifest_path))
     # 独立构建目录保留中断现场，避免失败时破坏已有路网。
@@ -194,6 +258,11 @@ def build_graph(region_dir, pbf, workers):
         raise ValueError("已有正式路网目录，拒绝覆盖：" + str(final_tiles))
     config = get_config(tile_extract="", tile_dir=str(tiles), verbose=True)
     config["mjolnir"]["concurrency"] = workers
+    if city == "nanjing-aksu":
+        config["service_limits"]["auto"]["max_distance"] = 8000000.0
+        # 只按需缓存瓦片，避免长途查询把全部图同时留在内存中。
+        config["mjolnir"]["max_cache_size"] = 268435456
+        config["mjolnir"]["use_lru_mem_cache"] = True
     config["mjolnir"]["admin"] = str(build_dir / "admin.sqlite")
     # 清空发行包的 Linux 默认路径；本次只准备不带出发时间的驾车、步行路网。
     for key in ("traffic_extract", "landmarks", "timezone", "transit_dir", "transit_feeds_dir"):
@@ -217,21 +286,23 @@ def build_graph(region_dir, pbf, workers):
         raise ValueError("生成器没有输出路网瓦片，请检查 " + str(log_path))
     actor = Actor(config)
     examples = []
-    for mode in ("auto", "pedestrian"):
+    requests = profile.get("examples", [(mode, profile["locations"]) for mode in ("auto", "pedestrian")])
+    for mode, locations in requests:
         result = actor.route({
-            "locations": [{"lat": 32.0417, "lon": 118.7841}, {"lat": 32.0603, "lon": 118.7969}],
+            "locations": locations,
             "costing": mode, "format": "osrm", "shape_format": "geojson", "language": "zh-CN",
         })
         if isinstance(result, str):
             result = json.loads(result)
         route = result["routes"][0]
         geometry = route["geometry"]
-        if len(geometry.get("coordinates", [])) < 2:
-            raise ValueError("生成后的路线缺少坐标：" + mode)
+        point_count = len(geometry.get("coordinates", []))
+        if not 2 <= point_count <= 100000:
+            raise ValueError("生成后的路线坐标数量超出地图支持范围：" + mode + " " + str(point_count))
         examples.append({"type": "Feature", "geometry": geometry, "properties": {
-            "mode": mode, "distance_m": route["distance"], "duration_s": route["duration"],
+            "mode": mode, "distance_m": route["distance"], "duration_s": route["duration"], "locations": locations,
         }})
-        print("离线算路", mode, route["distance"], "m", route["duration"], "s", flush=True)
+        print("离线算路", mode, route["distance"], "m", route["duration"], "s", "路线点", point_count, flush=True)
     save_json(region_dir / "sample-routes.geojson", {"type": "FeatureCollection", "features": examples})
     tile_count = len(graph_files)
     tile_bytes = sum(path.stat().st_size for path in graph_files)
@@ -245,20 +316,21 @@ def build_graph(region_dir, pbf, workers):
     save_json(region_dir / "valhalla.json", config)
     extraction = json.loads(pbf.with_suffix(pbf.suffix + ".json").read_text(encoding="utf-8"))
     save_json(manifest_path, {
-        "format": "quick3d-map-offline-routing-v1", "city": "南京市", "ready": True,
+        "format": "quick3d-map-offline-routing-v1", "city": profile["name"], "city_id": city, "ready": True,
         "engine": "Valhalla", "engine_package": "pyvalhalla==3.9.3", "modes": ["auto", "pedestrian"],
         "pbf_sha256": file_digest(pbf), "extraction": extraction, "tile_count": tile_count,
         "tile_bytes": tile_bytes, "coordinates": "WGS84", "time_zone": "Asia/Shanghai",
-        "limitations": ["仅使用江苏源数据，安徽一侧道路可能缺失", "无实时交通", "离线算路限于提取区域", "时区数据库未打包，时间相关规则需另外评估"],
+        "limitations": profile["limitations"] + ["无实时交通", "离线算路限于提取区域", "时区数据库未打包，时间相关规则需另外评估"],
         "configuration": "valhalla.json", "license": "ODbL-1.0",
         "attribution": "OpenStreetMap contributors; source extracts provided by Geofabrik",
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     })
-    print("南京驾车、步行离线路网已就绪", manifest_path, flush=True)
+    print(profile["name"], "驾车、步行离线路网已就绪", manifest_path, flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--city", choices=("nanjing", "aksu"), default="nanjing")
     parser.add_argument("--phase", choices=("fetch", "extract", "build", "all"), default="all")
     parser.add_argument("--snapshot", default="261201")
     parser.add_argument("--margin-km", type=float, default=15.0)
@@ -267,22 +339,23 @@ def main():
     if not re.fullmatch(r"\d{6}", arguments.snapshot) or not 0 <= arguments.margin_km <= 50 or not 1 <= arguments.workers <= 8:
         parser.error("日期应为 YYMMDD，缓冲距离为 0–50 km，线程数为 1–8")
     source_dir = DATA_ROOT / "source"
-    region_dir = DATA_ROOT / "nanjing"
+    region_dir = DATA_ROOT / arguments.city
     source_dir.mkdir(parents=True, exist_ok=True)
     region_dir.mkdir(parents=True, exist_ok=True)
-    sources_path = source_dir / ("sources-" + arguments.snapshot + ".json")
+    sources_prefix = "sources-" if arguments.city == "nanjing" else "sources-" + arguments.city + "-"
+    sources_path = source_dir / (sources_prefix + arguments.snapshot + ".json")
     if arguments.phase in ("fetch", "all"):
-        sources = [download_source("jiangsu", arguments.snapshot, source_dir)]
+        sources = [download_source(CITY_PROFILES[arguments.city]["region"], arguments.snapshot, source_dir)]
         save_json(sources_path, sources)
     else:
         sources = json.loads(sources_path.read_text(encoding="utf-8"))
-    pbf = region_dir / "nanjing-routing.osm.pbf"
+    pbf = region_dir / (arguments.city + "-routing.osm.pbf")
     if arguments.phase in ("extract", "all"):
-        bounds = navigation_bounds(arguments.margin_km)
-        paths = [extract_source(source, source_dir, bounds, region_dir) for source in sources]
+        bounds = navigation_bounds(arguments.margin_km, arguments.city, source_dir / sources[0]["file"])
+        paths = [extract_source(source, source_dir, bounds, region_dir, arguments.city) for source in sources]
         merge_extracts(paths, pbf, {"sources": sources, "bounds": bounds, "margin_km": arguments.margin_km})
     if arguments.phase in ("build", "all"):
-        build_graph(region_dir, pbf, arguments.workers)
+        build_graph(region_dir, pbf, arguments.workers, arguments.city)
 
 
 if __name__ == "__main__":

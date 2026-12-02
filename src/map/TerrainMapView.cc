@@ -1,6 +1,7 @@
 #include "TerrainMapView.h"
 #include "TerrainImagery.h"
 #include <QDebug>
+#include <QLoggingCategory>
 #include <QMatrix4x4>
 #include <QMap>
 #include <QPainterPath>
@@ -16,6 +17,8 @@
 
 namespace
 {
+Q_LOGGING_CATEGORY(lcTerrainPerformance, "quick3d.map.performance", QtWarningMsg)
+
 constexpr float FollowFieldOfView = 75;
 constexpr float DefaultFollowDistance = 12;
 constexpr float MaximumFollowDistance = 16000;
@@ -470,7 +473,7 @@ void TerrainMapView::rebuildSceneChunks()
             iterator.value()->deleteLater();
         }
     }
-    qDebug() << "[TerrainQuick3D] scene chunks:" << chunks.size() << "created:" << created << "reused:" << reused
+    qCDebug(lcTerrainPerformance) << "[TerrainQuick3D] scene chunks:" << chunks.size() << "created:" << created << "reused:" << reused
              << "submit ms:" << timer.elapsed() << "upload bytes:" << uploadedBytes << "pending:" << _sceneChunksPending;
 }
 
@@ -785,7 +788,7 @@ void TerrainMapView::setProcessingEnabled(bool enabled)
             {
                 requestScene(false, false, true);
             }
-            qDebug() << "[TerrainPerformance] reused scene on resume; center:" << _meshCenter;
+            qCDebug(lcTerrainPerformance) << "[TerrainPerformance] reused scene on resume; center:" << _meshCenter;
             schedulePresentation();
         }
         else
@@ -939,6 +942,11 @@ void TerrainMapView::setOfflineScene(const QJsonObject &scene)
     clearScene();
     requestScene();
 }
+QString TerrainMapView::cityDatabase() const
+{
+    return _cityDatabase;
+}
+
 void TerrainMapView::setCityDatabase(const QString &path)
 {
     if (_cityDatabase == path)
@@ -947,6 +955,7 @@ void TerrainMapView::setCityDatabase(const QString &path)
     }
     const bool borderChanged = _cityDatabase.isEmpty() != path.isEmpty();
     _cityDatabase = path;
+    emit cityDatabaseChanged();
     cancelScene();
     clearScene();
     // 旧城市元数据可能没有 terrain_mode；运行时统一使用平面，不再按元数据恢复 DEM。
@@ -1549,7 +1558,7 @@ void TerrainMapView::requestScene(bool allowNetwork, bool forceRefresh, bool use
     _sceneViewRequestClock.start();
     if (surface.viewDependent)
     {
-        qDebug() << "[TerrainPerformance] camera city request; visible tiles:" << surface.visibleTileIds.size()
+        qCDebug(lcTerrainPerformance) << "[TerrainPerformance] camera city request; visible tiles:" << surface.visibleTileIds.size()
                  << "prefetch tiles:" << surface.viewTiles.size() - surface.visibleTileIds.size()
                  << "focus:" << surface.viewFocus;
     }

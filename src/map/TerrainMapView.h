@@ -67,6 +67,7 @@ class TerrainMapView : public QQuickItem
     Q_PROPERTY(bool waterVisible MEMBER _waterVisible NOTIFY sceneLayersChanged)
     Q_PROPERTY(bool sceneLoading READ sceneLoading NOTIFY sceneStatusChanged)
     Q_PROPERTY(QString sceneStatus READ sceneStatus NOTIFY sceneStatusChanged)
+    Q_PROPERTY(QString cityDatabase READ cityDatabase NOTIFY cityDatabaseChanged)
     Q_PROPERTY(QString sceneDetails READ sceneDetails NOTIFY sceneStatusChanged)
     Q_PROPERTY(QVariantList sceneLabels READ sceneLabels NOTIFY sceneLabelsChanged)
     Q_PROPERTY(QUrl sceneSourceUrl READ sceneSourceUrl WRITE setSceneSourceUrl NOTIFY sceneSourceUrlChanged)
@@ -135,6 +136,7 @@ public:
     void setLocalVegetation(const QJsonObject &geojson);
     void setOfflineScene(const QJsonObject &scene);
     void setCityDatabase(const QString &path);
+    QString cityDatabase() const;
     Q_INVOKABLE QVariantMap coordinateAt(float x, float y, bool includeBuildings = false, bool includeVegetation = false) const;
     Q_INVOKABLE QVariantMap screenPoint(double latitude, double longitude) const;
     Q_INVOKABLE QVariantMap screenPointAtHeight(double latitude, double longitude, double height) const;
@@ -198,6 +200,7 @@ signals:
     void sceneEnabledChanged();
     void sceneLayersChanged();
     void sceneStatusChanged();
+    void cityDatabaseChanged();
     void sceneLabelsChanged();
     void sceneSourceUrlChanged();
     void vehicleAppearanceChanged();

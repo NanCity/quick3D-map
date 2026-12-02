@@ -19,6 +19,7 @@ ApplicationWindow
     color: "#edf2f7"
 
     required property var placeSearch
+    required property var navigationSearch
     property var viewCenter: QtPositioning.coordinate(saved.latitude, saved.longitude)
     property string locationError: ""
     property string selectedPlaceName: ""
@@ -36,6 +37,7 @@ ApplicationWindow
         saved.latitude = viewCenter.latitude
         saved.longitude = viewCenter.longitude
         window.placeSearch.cancel()
+        window.navigationSearch.cancel()
     }
 
     function searchPlace()
@@ -184,6 +186,7 @@ ApplicationWindow
         id: terrainPage
         anchors.fill: parent
         activeView: true
+        navigationSearch: window.navigationSearch
         center: window.viewCenter
         onCenterRequested: (coordinate) => window.viewCenter = coordinate
     }

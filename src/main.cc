@@ -34,9 +34,12 @@ int main(int argc, char *argv[])
     qmlRegisterType<NavigationController>("Quick3DMap", 1, 0, "NavigationController");
     PlaceSearch search;
     search.setApiKey(TileService::tiandituKey());
+    // 导航名称搜索使用独立状态，不加载联网缓存，也不打断顶部的全国地名搜索。
+    PlaceSearch navigationSearch(nullptr, false);
     QQmlApplicationEngine engine;
     QVariantMap initialProperties;
     initialProperties.insert(QStringLiteral("placeSearch"), QVariant::fromValue(&search));
+    initialProperties.insert(QStringLiteral("navigationSearch"), QVariant::fromValue(&navigationSearch));
     engine.setInitialProperties(initialProperties);
     engine.load(QUrl(QStringLiteral("qrc:/qml/Main.qml")));
     if (engine.rootObjects().isEmpty())

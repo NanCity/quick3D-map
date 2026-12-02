@@ -9,6 +9,9 @@ GroupBox
     id: panel
     required property var navigation
     required property var mapController
+    required property var labelSearch
+    readonly property string sourceDatabase: mapController.cityDatabase
+    property bool labelQuerySubmitted: false
     property string pickTarget: ""
     property string selectionHint: ""
     property bool followCamera: true
@@ -17,7 +20,49 @@ GroupBox
     signal releaseCamera()
     signal overviewRequested()
     signal nanjingRequested()
-    title: qsTr("离线导航 · 南京")
+    signal aksuRequested()
+    signal searchPlaceSelected(var place)
+    title: qsTr("离线导航 · 南京 / 阿克苏")
+    onSourceDatabaseChanged:
+    {
+        // 切城后撤掉旧候选和在途查询，不能把上一个城市的同名地点当成新城市的结果。
+        if (labelSearch)
+        {
+            labelSearch.cancel()
+        }
+        labelQuerySubmitted = false
+        if (labelPopup)
+        {
+            labelPopup.close()
+        }
+    }
+
+    function searchLabels()
+    {
+        labelQuerySubmitted = true
+        labelSearch.searchMapLabels(labelQuery.text, sourceDatabase,
+            mapController.center.latitude, mapController.center.longitude)
+    }
+
+    function useSearchResult(start, place)
+    {
+        if (place.database !== sourceDatabase)
+        {
+            labelSearch.cancel()
+            return
+        }
+        releaseFollow()
+        navigation.pause()
+        pickTarget = ""
+        selectionHint = ""
+        navigation.selectPoint(start, Number(place.latitude), Number(place.longitude), place.name)
+        labelPopup.close()
+        searchPlaceSelected(place)
+        if (navigation.hasStart && navigation.hasEnd)
+        {
+            navigation.plan()
+        }
+    }
 
     function coordinateText(coordinate, available)
     {
@@ -104,11 +149,34 @@ GroupBox
     {
         width: parent.width
         spacing: 8
+        RowLayout
+        {
+            Layout.fillWidth: true
+            Button
+            {
+                Layout.fillWidth: true
+                text: qsTr("定位南京")
+                onClicked: panel.nanjingRequested()
+            }
+            Button
+            {
+                Layout.fillWidth: true
+                text: qsTr("定位阿克苏")
+                onClicked: panel.aksuRequested()
+            }
+        }
         Button
         {
             Layout.fillWidth: true
-            text: qsTr("定位南京离线区域")
-            onClicked: panel.nanjingRequested()
+            text: panel.sourceDatabase !== "" ? qsTr("按地图地名设置起终点") : qsTr("加载城市后搜索地名")
+            enabled: panel.sourceDatabase !== ""
+            onClicked:
+            {
+                panel.releaseFollow()
+                panel.navigation.pause()
+                labelPopup.open()
+                labelQuery.forceActiveFocus()
+            }
         }
         RowLayout
         {
@@ -165,7 +233,8 @@ GroupBox
         Label
         {
             Layout.fillWidth: true
-            text: qsTr("起：") + panel.coordinateText(panel.navigation.startCoordinate, panel.navigation.hasStart)
+            text: qsTr("起：") + (panel.navigation.startName || panel.coordinateText(panel.navigation.startCoordinate, panel.navigation.hasStart))
+            textFormat: Text.PlainText
             color: "#078359"
             font.pixelSize: 12
             wrapMode: Text.WrapAnywhere
@@ -191,7 +260,8 @@ GroupBox
         Label
         {
             Layout.fillWidth: true
-            text: qsTr("终：") + panel.coordinateText(panel.navigation.endCoordinate, panel.navigation.hasEnd)
+            text: qsTr("终：") + (panel.navigation.endName || panel.coordinateText(panel.navigation.endCoordinate, panel.navigation.hasEnd))
+            textFormat: Text.PlainText
             color: "#cf334c"
             font.pixelSize: 12
             wrapMode: Text.WrapAnywhere
@@ -362,6 +432,158 @@ GroupBox
             color: "#64748b"
             wrapMode: Text.WordWrap
             font.pixelSize: 11
+        }
+    }
+
+    Popup
+    {
+        id: labelPopup
+        parent: Overlay.overlay
+        width: Math.min(660, parent.width - 32)
+        height: Math.min(580, parent.height - 32)
+        x: (parent.width - width) / 2
+        y: (parent.height - height) / 2
+        padding: 16
+        modal: true
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        onClosed:
+        {
+            if (panel.labelSearch.busy)
+            {
+                panel.labelSearch.cancel()
+                panel.labelQuerySubmitted = false
+            }
+        }
+        ColumnLayout
+        {
+            anchors.fill: parent
+            spacing: 10
+            RowLayout
+            {
+                Layout.fillWidth: true
+                Label
+                {
+                    Layout.fillWidth: true
+                    text: qsTr("搜索地图地名")
+                    font.bold: true
+                    font.pixelSize: 18
+                }
+                Button
+                {
+                    text: qsTr("关闭")
+                    onClicked: labelPopup.close()
+                }
+            }
+            Label
+            {
+                Layout.fillWidth: true
+                text: qsTr("离线搜索当前城市已收录的建筑、道路和地标，可输入名称或别名。")
+                wrapMode: Text.WordWrap
+                color: "#475569"
+            }
+            RowLayout
+            {
+                Layout.fillWidth: true
+                TextField
+                {
+                    id: labelQuery
+                    Layout.fillWidth: true
+                    placeholderText: qsTr("输入地图上的名称，至少 2 个字")
+                    maximumLength: 120
+                    selectByMouse: true
+                    onAccepted: panel.searchLabels()
+                    onTextEdited:
+                    {
+                        panel.labelQuerySubmitted = false
+                        panel.labelSearch.cancel()
+                    }
+                }
+                Button
+                {
+                    text: panel.labelSearch.busy ? qsTr("搜索中…") : qsTr("搜索")
+                    enabled: !panel.labelSearch.busy && labelQuery.text.trim().length >= 2 && panel.sourceDatabase !== ""
+                    onClicked: panel.searchLabels()
+                }
+            }
+            Label
+            {
+                Layout.fillWidth: true
+                text: panel.labelQuerySubmitted ? panel.labelSearch.status : qsTr("输入关键词后搜索，同名地点可根据距离和坐标选择。")
+                textFormat: Text.PlainText
+                wrapMode: Text.WordWrap
+                color: "#475569"
+            }
+            ListView
+            {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                spacing: 8
+                model: panel.labelSearch.results
+                ScrollBar.vertical: ScrollBar
+                {
+                }
+                delegate: Frame
+                {
+                    id: resultRow
+                    required property var modelData
+                    width: ListView.view.width
+                    implicitHeight: resultLayout.implicitHeight + topPadding + bottomPadding
+                    contentItem: ColumnLayout
+                    {
+                        id: resultLayout
+                        spacing: 5
+                        Label
+                        {
+                            Layout.fillWidth: true
+                            text: resultRow.modelData.name
+                            textFormat: Text.PlainText
+                            font.bold: true
+                            wrapMode: Text.WordWrap
+                        }
+                        Label
+                        {
+                            Layout.fillWidth: true
+                            text: resultRow.modelData.kind + qsTr(" · 距当前视图 ")
+                                + (resultRow.modelData.distance >= 1000
+                                    ? (resultRow.modelData.distance / 1000).toFixed(1) + " km"
+                                    : Math.round(resultRow.modelData.distance) + " m")
+                                + "\n" + Number(resultRow.modelData.latitude).toFixed(5)
+                                + ", " + Number(resultRow.modelData.longitude).toFixed(5)
+                                + (resultRow.modelData.matchedName !== resultRow.modelData.name
+                                    ? qsTr("\n匹配别名：") + resultRow.modelData.matchedName : "")
+                            textFormat: Text.PlainText
+                            color: "#64748b"
+                            font.pixelSize: 12
+                            wrapMode: Text.WrapAnywhere
+                        }
+                        RowLayout
+                        {
+                            Layout.fillWidth: true
+                            Button
+                            {
+                                Layout.fillWidth: true
+                                text: qsTr("设为起点")
+                                onClicked: panel.useSearchResult(true, resultRow.modelData)
+                            }
+                            Button
+                            {
+                                Layout.fillWidth: true
+                                text: qsTr("设为终点")
+                                onClicked: panel.useSearchResult(false, resultRow.modelData)
+                            }
+                        }
+                    }
+                }
+            }
+            Label
+            {
+                Layout.fillWidth: true
+                text: qsTr("搜索位置为地物轮廓附近，不一定是入口；导航会吸附到附近可通行道路。南京至阿克苏驾车会自动使用已生成的连续路网，步行保留区域距离限制。")
+                wrapMode: Text.WordWrap
+                font.pixelSize: 11
+                color: "#64748b"
+            }
         }
     }
 }
