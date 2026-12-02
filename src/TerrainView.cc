@@ -1,10 +1,10 @@
 #include "TerrainView.h"
 
-TerrainView::TerrainView(QQuickItem *parent) : ACFLyTerrainView(parent)
+TerrainView::TerrainView(QQuickItem *parent) : TerrainMapView(parent)
 {
-    connect(this, &ACFLyTerrainView::cameraChanged, this, &TerrainView::viewDistanceChanged);
-    connect(this, &ACFLyTerrainView::statusChanged, this, &TerrainView::originalStatusChanged);
-    connect(this, &TerrainView::dataSourceChanged, this, &ACFLyTerrainView::reload);
+    connect(this, &TerrainMapView::cameraChanged, this, &TerrainView::viewDistanceChanged);
+    connect(this, &TerrainMapView::statusChanged, this, &TerrainView::originalStatusChanged);
+    connect(this, &TerrainView::dataSourceChanged, this, &TerrainMapView::reload);
     configureCityTerrainDirectory();
 }
 TerrainView::~TerrainView()
@@ -40,7 +40,7 @@ void TerrainView::setTerrainServiceUrl(const QUrl &url)
 }
 QString TerrainView::errorText() const
 {
-    const QString originalError = ACFLyTerrainView::errorText();
+    const QString originalError = TerrainMapView::errorText();
     const QString queryError = property("terrainQueryError").toString();
     if (originalError.isEmpty())
     {
@@ -51,7 +51,7 @@ QString TerrainView::errorText() const
 void TerrainView::resetCamera()
 {
     // 与原 Terrain3DPane.showBrowseArea 一致，独立窗口默认处于地图浏览模式。
-    ACFLyTerrainView::resetCamera();
+    TerrainMapView::resetCamera();
     setFollowDistance(qMax(300.0, spanMeters() * 0.65));
 }
 

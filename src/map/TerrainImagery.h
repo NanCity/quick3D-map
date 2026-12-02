@@ -14,12 +14,12 @@
 class QNetworkReply;
 
 // 一次区域影像请求：复用地图瓦片缓存，限制并发与图集尺寸，不持有飞行控制对象。
-class ACFLyTerrainImagery : public QObject
+class TerrainImagery : public QObject
 {
     Q_OBJECT
 public:
-    explicit ACFLyTerrainImagery(QObject *parent = nullptr);
-    ~ACFLyTerrainImagery() override;
+    explicit TerrainImagery(QObject *parent = nullptr);
+    ~TerrainImagery() override;
     void request(const QGeoCoordinate &center, double span, const QString &mapType, int quality = 0);
     void cancel();
     static QPointF project(const QGeoCoordinate &coordinate);

@@ -1,6 +1,7 @@
-#include "ACFLyTerrainScene.h"
+#include "TerrainScene.h"
 #include "CityVectorData.h"
 #include "SimulationTerrain.h"
+#include "TerrainQuick3DGeometry.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -44,6 +45,29 @@ constexpr int MaximumResponseBytes = 8 * 1024 * 1024;
 constexpr int MaximumLayerVertices = 360000;
 constexpr int MaximumTrees = 240;
 constexpr int MaximumLocalTrees = 1000;
+constexpr int CityProgressInterval = 75;
+
+bool prepareCityRenderData(TerrainScene::Mesh &mesh, const std::shared_ptr<std::atomic_bool> &cancelled)
+{
+    // 12288 是 3 和 2 的公倍数，拆批不会截断三角形或线段，也不改变法线。
+    constexpr qsizetype BatchVertices = 12288;
+    for (int layer = 0; layer < TerrainScene::LayerCount; ++layer)
+    {
+        const auto &vertices = mesh.layers[layer];
+        auto &batches = mesh.renderLayers[layer];
+        for (qsizetype first = 0; first < vertices.size(); first += BatchVertices)
+        {
+            if (cancelled->load())
+            {
+                return false;
+            }
+            auto data = TerrainQuick3DGeometry::prepareVertices(vertices, layer == TerrainScene::Waterways,
+                                                               first, qMin(BatchVertices, vertices.size() - first));
+            batches.append(std::make_shared<const TerrainRenderData>(std::move(data)));
+        }
+    }
+    return !cancelled->load();
+}
 
 QString citySourceKey(const QString &path)
 {
@@ -194,7 +218,7 @@ QVector<int> triangulate(QPolygonF &ring)
 
 // 带洞面按所有顶点的水平分带做奇偶填充，不用跨越庭院的桥接边。
 // 每个分带内边的顺序不变，因此可拆成不覆盖内洞的梯形。
-QVector<QPointF> normalizedSurfaceTriangles(QVector<QPolygonF> &rings)
+QVector<QPointF> normalizedSurfaceTriangles(QVector<QPolygonF> &rings, bool normalized = false)
 {
     QVector<QPointF> result;
     if (rings.size() == 1)
@@ -211,7 +235,7 @@ QVector<QPointF> normalizedSurfaceTriangles(QVector<QPolygonF> &rings)
     int points = 0;
     for (QPolygonF &ring : rings)
     {
-        if (triangulate(ring).isEmpty())
+        if (!normalized && triangulate(ring).isEmpty())
         {
             return result;
         }
@@ -285,7 +309,7 @@ QVector<QPointF> surfaceTriangles(QVector<QPolygonF> rings)
     return normalizedSurfaceTriangles(rings);
 }
 
-// 水域先裁到 DEM 单元，再做奇偶扫描填充；复杂岸线和岛洞不受建筑耳切的 512 点限制。
+// 水域使用奇偶扫描填充；起伏地形先裁到 DEM 单元，复杂岸线和岛洞不受建筑耳切的 512 点限制。
 QVector<QPointF> waterSurfaceTriangles(const QVector<QPolygonF> &rings, int maximumVertices,
                                      const std::shared_ptr<std::atomic_bool> &cancelled, bool &limited, bool &valid)
 {
@@ -388,7 +412,7 @@ QJsonObject stringTags(const QJsonObject &properties)
     return tags;
 }
 
-void triangle(QVector<ACFLyTerrainScene::Vertex> &vertices, const QVector3D &a, const QVector3D &b,
+void triangle(QVector<TerrainScene::Vertex> &vertices, const QVector3D &a, const QVector3D &b,
               const QVector3D &c, const QVector3D &color)
 {
     const QVector3D points[] =
@@ -397,7 +421,7 @@ void triangle(QVector<ACFLyTerrainScene::Vertex> &vertices, const QVector3D &a, 
     };
     for (const QVector3D &point : points)
     {
-        ACFLyTerrainScene::Vertex vertex;
+        TerrainScene::Vertex vertex;
         vertex.x = point.x();
         vertex.y = point.y();
         vertex.z = point.z();
@@ -411,7 +435,7 @@ void triangle(QVector<ACFLyTerrainScene::Vertex> &vertices, const QVector3D &a, 
 class SceneBuilder
 {
 public:
-    explicit SceneBuilder(const ACFLyTerrainScene::Surface &surface, const std::shared_ptr<std::atomic_bool> &cancelled)
+    explicit SceneBuilder(const TerrainScene::Surface &surface, const std::shared_ptr<std::atomic_bool> &cancelled)
         : _surface(surface), _cancelled(cancelled)
     {
         _half = surface.span * 0.5;
@@ -437,6 +461,11 @@ public:
     }
     double ground(const QPointF &p) const
     {
+        if (_surface.flatTerrain)
+        {
+            // 全国零高程已知为常量，不为每个轮廓点和三角形顶点重复执行 DEM 采样。
+            return -_surface.baseAltitude;
+        }
         // 道路、机模防穿透和动力学共用 DEM 三角面采样，边缘裁剪误差仍限制在网格内。
         return _groundSurface.altitudeAtLocal(qBound(-_half, p.x(), _half), qBound(-_half, p.y(), _half))
             - _surface.baseAltitude;
@@ -567,9 +596,9 @@ public:
         }
         return rings;
     }
-    void building(QVector<QPolygonF> rings, const QJsonObject &tags, ACFLyTerrainScene::Mesh &mesh) const
+    void building(QVector<QPolygonF> rings, const QJsonObject &tags, TerrainScene::Mesh &mesh) const
     {
-        auto &vertices = mesh.layers[ACFLyTerrainScene::Buildings];
+        auto &vertices = mesh.layers[TerrainScene::Buildings];
         if (rings.isEmpty())
         {
             ++mesh.skipped;
@@ -582,15 +611,21 @@ public:
         }
         QPainterPath footprint;
         footprint.setFillRule(Qt::OddEvenFill);
+        QVector<int> singleRingTriangles;
         for (QPolygonF &ring : rings)
         {
-            if (triangulate(ring).isEmpty())
+            const QVector<int> indices = triangulate(ring);
+            if (indices.isEmpty())
             {
                 ++mesh.skipped;
                 return;
             }
             footprint.addPolygon(ring);
             footprint.closeSubpath();
+            if (rings.size() == 1)
+            {
+                singleRingTriangles = indices;
+            }
         }
         const QRectF bounds(-_half, -_half, _surface.span, _surface.span);
         if (!footprint.boundingRect().intersects(bounds))
@@ -598,14 +633,31 @@ public:
             return;
         }
         // 在地形边缘裁出闭合截面，跨边界建筑不再整栋消失。
-        if (!bounds.contains(footprint.boundingRect()))
+        const bool clippedToBounds = !bounds.contains(footprint.boundingRect());
+        if (clippedToBounds)
         {
             QPainterPath boundary;
             boundary.addRect(bounds);
             const auto clipped = footprint.intersected(boundary).toSubpathPolygons();
             rings = clipped.toVector();
         }
-        const QVector<QPointF> roofTriangles = normalizedSurfaceTriangles(rings);
+        QVector<QPointF> roofTriangles;
+        if (!clippedToBounds && rings.size() == 1)
+        {
+            // 常见单环建筑直接复用校验时的耳切结果，避免再次自交检查和三角化。
+            const QPolygonF &ring = rings.first();
+            roofTriangles.reserve(singleRingTriangles.size());
+            for (int i = 0; i + 2 < singleRingTriangles.size(); i += 3)
+            {
+                roofTriangles << ring[singleRingTriangles[i]] << ring[singleRingTriangles[i + 2]]
+                              << ring[singleRingTriangles[i + 1]];
+            }
+        }
+        else
+        {
+            // 裁剪后的新轮廓仍需校验；未裁剪的多环继续按奇偶规则保留庭院内洞。
+            roofTriangles = normalizedSurfaceTriangles(rings, !clippedToBounds);
+        }
         if (roofTriangles.isEmpty())
         {
             ++mesh.skipped;
@@ -657,7 +709,7 @@ public:
             const double t = qBound(0.0, (across(p) - acrossMin) / acrossSize, 1.0);
             return base + height - roofHeight + roofHeight * (gabled ? 1 - std::abs(t * 2 - 1) : (skillion ? t : 1));
         };
-        QVector<ACFLyTerrainScene::Vertex> generated;
+        QVector<TerrainScene::Vertex> generated;
         auto roofTriangle = [&](const QPointF &a, const QPointF &b, const QPointF &c) {
             if (std::abs(cross(a, b, c)) < 0.000001)
             {
@@ -766,7 +818,7 @@ public:
 
     // 将道路、面状地物逐片裁剪到 DEM 三角形，长道路和水面不会穿进山坡。
     void drape(const QPointF &a, const QPointF &b, const QPointF &c, const QVector3D &color,
-               double offset, QVector<ACFLyTerrainScene::Vertex> &vertices, bool &limited) const
+               double offset, QVector<TerrainScene::Vertex> &vertices, bool &limited) const
     {
         if (vertices.size() >= MaximumLayerVertices)
         {
@@ -821,6 +873,34 @@ public:
             }
             return clipped;
         };
+        if (_surface.flatTerrain)
+        {
+            // 零高程平面只需裁到分块边界，不再逐 DEM 单元拆成大量共面三角形。
+            ClipPolygon polygon = clip(source, QPointF(-_half, -_half), QPointF(_half, -_half));
+            polygon = clip(polygon, QPointF(_half, -_half), QPointF(_half, _half));
+            polygon = clip(polygon, QPointF(_half, _half), QPointF(-_half, _half));
+            polygon = clip(polygon, QPointF(-_half, _half), QPointF(-_half, -_half));
+            for (int i = 1; i + 1 < polygon.size; ++i)
+            {
+                if (_cancelled->load())
+                {
+                    return;
+                }
+                if (vertices.size() + 3 > MaximumLayerVertices)
+                {
+                    limited = true;
+                    return;
+                }
+                const auto &points = polygon.points;
+                if (std::abs(cross(points[0], points[i], points[i + 1])) > 0.00001)
+                {
+                    triangle(vertices, position(points[0], ground(points[0]) + offset),
+                             position(points[i], ground(points[i]) + offset),
+                             position(points[i + 1], ground(points[i + 1]) + offset), color);
+                }
+            }
+            return;
+        }
         for (int z = firstZ; z <= lastZ; ++z)
         {
             if (_cancelled->load())
@@ -891,7 +971,7 @@ public:
         }
     }
 
-    void road(const QJsonArray &geometry, const QJsonObject &tags, ACFLyTerrainScene::Mesh &mesh) const
+    void road(const QJsonArray &geometry, const QJsonObject &tags, TerrainScene::Mesh &mesh) const
     {
         if (geometry.size() < 2 || geometry.size() > 2048
             || tags.value(QStringLiteral("tunnel")).toString() == QStringLiteral("yes")
@@ -914,7 +994,7 @@ public:
                 : (type == QStringLiteral("footway") || type == QStringLiteral("path") || type == QStringLiteral("cycleway") ? 2.5 : 6));
         }
         width = qBound(1.0, width, 30.0);
-        auto &vertices = mesh.layers[ACFLyTerrainScene::Roads];
+        auto &vertices = mesh.layers[TerrainScene::Roads];
         const int initialSize = vertices.size();
         for (int i = 1; i < geometry.size(); ++i)
         {
@@ -939,8 +1019,8 @@ public:
             }
             const QPointF normal(-(b.y() - a.y()) / distance * width * 0.5, (b.x() - a.x()) / distance * width * 0.5);
             const QVector3D color(0.37f, 0.46f, 0.55f);
-            drape(a + normal, a - normal, b + normal, color, ACFLyTerrainScene::GroundOverlayOffset, vertices, mesh.limited);
-            drape(b + normal, a - normal, b - normal, color, ACFLyTerrainScene::GroundOverlayOffset, vertices, mesh.limited);
+            drape(a + normal, a - normal, b + normal, color, TerrainScene::GroundOverlayOffset, vertices, mesh.limited);
+            drape(b + normal, a - normal, b - normal, color, TerrainScene::GroundOverlayOffset, vertices, mesh.limited);
             if (vertices.size() >= MaximumLayerVertices)
             {
                 mesh.limited = true;
@@ -950,7 +1030,7 @@ public:
         mesh.roads += vertices.size() > initialSize ? 1 : 0;
     }
 
-    void waterway(const QJsonArray &geometry, const QJsonObject &tags, ACFLyTerrainScene::Mesh &mesh) const
+    void waterway(const QJsonArray &geometry, const QJsonObject &tags, TerrainScene::Mesh &mesh) const
     {
         if (geometry.size() < 2 || geometry.size() > 2048 || tags.value(QStringLiteral("tunnel")).toString() == QStringLiteral("yes")
             || tags.value(QStringLiteral("tunnel")).toString() == QStringLiteral("culvert")
@@ -963,7 +1043,7 @@ public:
             mesh.limited = true;
             return;
         }
-        auto &vertices = mesh.layers[ACFLyTerrainScene::Waterways];
+        auto &vertices = mesh.layers[TerrainScene::Waterways];
         const qsizetype initial = vertices.size();
         for (int index = 1; index < geometry.size(); ++index)
         {
@@ -1054,9 +1134,9 @@ public:
                 for (int endpoint = segment - 1; endpoint <= segment; ++endpoint)
                 {
                     const QPointF p = a + direction * cuts[endpoint];
-                    ACFLyTerrainScene::Vertex vertex;
+                    TerrainScene::Vertex vertex;
                     vertex.x = float(p.x());
-                    vertex.y = float(ground(p) + ACFLyTerrainScene::GroundOverlayOffset);
+                    vertex.y = float(ground(p) + TerrainScene::GroundOverlayOffset);
                     vertex.z = float(p.y());
                     vertex.r = 0.16f;
                     vertex.g = 0.60f;
@@ -1072,7 +1152,7 @@ public:
         mesh.waterways += vertices.size() > initial ? 1 : 0;
     }
 
-    void tree(const QPointF &p, double height, double radius, ACFLyTerrainScene::Mesh &mesh, bool symbolic, bool local = false) const
+    void tree(const QPointF &p, double height, double radius, TerrainScene::Mesh &mesh, bool symbolic, bool local = false) const
     {
         if (!inside(p, radius) || (!local && _vegetationCoverage.contains(p)))
         {
@@ -1083,7 +1163,7 @@ public:
             mesh.limited = true;
             return;
         }
-        auto &vertices = mesh.layers[ACFLyTerrainScene::Vegetation];
+        auto &vertices = mesh.layers[TerrainScene::Vegetation];
         if (vertices.size() + 72 > MaximumLayerVertices)
         {
             mesh.limited = true;
@@ -1125,7 +1205,7 @@ public:
         mesh.localForestTrees += local ? 1 : 0;
     }
 
-    void crown(QVector<QPolygonF> rings, double height, double crownBase, ACFLyTerrainScene::Mesh &mesh) const
+    void crown(QVector<QPolygonF> rings, double height, double crownBase, TerrainScene::Mesh &mesh) const
     {
         QPainterPath outline;
         outline.setFillRule(Qt::OddEvenFill);
@@ -1165,7 +1245,7 @@ public:
             }
         }
         const double base = ground(anchor);
-        QVector<ACFLyTerrainScene::Vertex> generated;
+        QVector<TerrainScene::Vertex> generated;
         for (int i = 0; i < triangles.size(); i += 3)
         {
             triangle(generated, position(triangles[i], base + height), position(triangles[i + 1], base + height),
@@ -1211,7 +1291,7 @@ public:
             triangle(generated, position(a, base), position(a, base + crownBase), position(b, base), QVector3D(0.40f, 0.28f, 0.16f));
             triangle(generated, position(a, base + crownBase), position(b, base + crownBase), position(b, base), QVector3D(0.40f, 0.28f, 0.16f));
         }
-        auto &vertices = mesh.layers[ACFLyTerrainScene::Vegetation];
+        auto &vertices = mesh.layers[TerrainScene::Vegetation];
         if (vertices.size() + generated.size() > MaximumLayerVertices)
         {
             mesh.limited = true;
@@ -1223,7 +1303,7 @@ public:
         ++mesh.localCrowns;
     }
 
-    void forest(const QVector<QPolygonF> &rings, double height, double spacing, ACFLyTerrainScene::Mesh &mesh) const
+    void forest(const QVector<QPolygonF> &rings, double height, double spacing, TerrainScene::Mesh &mesh) const
     {
         if (rings.isEmpty())
         {
@@ -1264,7 +1344,7 @@ public:
         }
     }
 
-    void roadArea(const QVector<QPolygonF> &rings, ACFLyTerrainScene::Mesh &mesh) const
+    void roadArea(const QVector<QPolygonF> &rings, TerrainScene::Mesh &mesh) const
     {
         const auto triangles = surfaceTriangles(rings);
         if (triangles.isEmpty())
@@ -1272,7 +1352,7 @@ public:
             ++mesh.skipped;
             return;
         }
-        auto &vertices = mesh.layers[ACFLyTerrainScene::Roads];
+        auto &vertices = mesh.layers[TerrainScene::Roads];
         const int initial = vertices.size();
         for (int i = 0; i < triangles.size(); i += 3)
         {
@@ -1281,15 +1361,48 @@ public:
                 return;
             }
             drape(triangles[i], triangles[i + 1], triangles[i + 2], QVector3D(0.37f, 0.46f, 0.55f),
-                  ACFLyTerrainScene::GroundOverlayOffset, vertices, mesh.limited);
+                  TerrainScene::GroundOverlayOffset, vertices, mesh.limited);
         }
         mesh.roads += vertices.size() > initial ? 1 : 0;
     }
 
-    void waterArea(const QPainterPath &region, ACFLyTerrainScene::Mesh &mesh) const
+    void waterArea(const QPainterPath &region, TerrainScene::Mesh &mesh) const
     {
-        QVector<ACFLyTerrainScene::Vertex> generated;
-        const qsizetype available = MaximumLayerVertices - mesh.layers[ACFLyTerrainScene::Water].size();
+        QVector<TerrainScene::Vertex> generated;
+        const qsizetype available = MaximumLayerVertices - mesh.layers[TerrainScene::Water].size();
+        if (_surface.flatTerrain)
+        {
+            // 平面水域优先整片三角化并保留岛洞；复杂岸线超额或异常时回退原有分格流程。
+            bool limited = false;
+            bool valid = true;
+            const auto points = waterSurfaceTriangles(region.toSubpathPolygons().toVector(), int(available),
+                                                      _cancelled, limited, valid);
+            if (_cancelled->load())
+            {
+                return;
+            }
+            if (valid && !limited)
+            {
+                generated.reserve(points.size());
+                const double altitude = -_surface.baseAltitude + TerrainScene::GroundOverlayOffset;
+                for (int i = 0; i + 2 < points.size(); i += 3)
+                {
+                    if (_cancelled->load())
+                    {
+                        return;
+                    }
+                    triangle(generated, position(points[i], altitude), position(points[i + 1], altitude),
+                             position(points[i + 2], altitude), QVector3D(0.16f, 0.60f, 0.88f));
+                }
+                if (!generated.isEmpty() && !_cancelled->load())
+                {
+                    mesh.layers[TerrainScene::Water] += generated;
+                    ++mesh.areas;
+                    ++mesh.waterAreas;
+                }
+                return;
+            }
+        }
         const QRectF bounds = region.boundingRect();
         const int last = _surface.gridSize - 2;
         const int firstZ = qBound(0, int(std::floor((bounds.top() + _half) / _cell)), last);
@@ -1366,9 +1479,9 @@ public:
                     for (int i = 0; i + 2 < points.size(); i += 3)
                     {
                         // 水域是 DEM 上的可视化覆盖层，不从局部岸线中位数推测水平水位。
-                        triangle(generated, position(points[i], ground(points[i]) + ACFLyTerrainScene::GroundOverlayOffset),
-                                 position(points[i + 1], ground(points[i + 1]) + ACFLyTerrainScene::GroundOverlayOffset),
-                                 position(points[i + 2], ground(points[i + 2]) + ACFLyTerrainScene::GroundOverlayOffset),
+                        triangle(generated, position(points[i], ground(points[i]) + TerrainScene::GroundOverlayOffset),
+                                 position(points[i + 1], ground(points[i + 1]) + TerrainScene::GroundOverlayOffset),
+                                 position(points[i + 2], ground(points[i + 2]) + TerrainScene::GroundOverlayOffset),
                                  QVector3D(0.16f, 0.60f, 0.88f));
                     }
                 }
@@ -1376,13 +1489,13 @@ public:
         }
         if (!generated.isEmpty() && !_cancelled->load())
         {
-            mesh.layers[ACFLyTerrainScene::Water] += generated;
+            mesh.layers[TerrainScene::Water] += generated;
             ++mesh.areas;
             ++mesh.waterAreas;
         }
     }
 
-    void area(QVector<QPolygonF> rings, bool water, bool forest, ACFLyTerrainScene::Mesh &mesh) const
+    void area(QVector<QPolygonF> rings, bool water, bool forest, TerrainScene::Mesh &mesh) const
     {
         // 水域独立配额，不能因附近绿地先达到上限而整片漏掉河流与湖泊。
         if ((water ? mesh.waterAreas : mesh.areas - mesh.waterAreas) >= 160)
@@ -1416,7 +1529,7 @@ public:
             ++mesh.skipped;
             return;
         }
-        auto &vertices = mesh.layers[ACFLyTerrainScene::Vegetation];
+        auto &vertices = mesh.layers[TerrainScene::Vegetation];
         const int initialSize = vertices.size();
         const QVector3D color(0.63f, 0.80f, 0.58f);
         QPainterPath footprint;
@@ -1460,7 +1573,7 @@ public:
     }
 
 private:
-    const ACFLyTerrainScene::Surface &_surface;
+    const TerrainScene::Surface &_surface;
     SimulationTerrain _groundSurface;
     const std::shared_ptr<std::atomic_bool> _cancelled;
     QPainterPath _vegetationCoverage;
@@ -1470,7 +1583,7 @@ private:
 };
 }
 
-struct ACFLyTerrainScene::CityTileCache
+struct TerrainScene::CityTileCache
 {
     struct Entry
     {
@@ -1487,14 +1600,14 @@ struct ACFLyTerrainScene::CityTileCache
     quint64 epoch = 0;
 };
 
-struct ACFLyTerrainScene::CityTileProgress
+struct TerrainScene::CityTileProgress
 {
     QMutex mutex;
     Mesh mesh;
     bool dirty = false;
 };
 
-ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface, const QString &sourceKey,
+TerrainScene::Mesh TerrainScene::buildCityTiles(const Surface &surface, const QString &sourceKey,
     const std::shared_ptr<CityTileCache> &cache, const std::shared_ptr<std::atomic_bool> &cancelled,
     const std::shared_ptr<CityTileProgress> &progress)
 {
@@ -1503,12 +1616,16 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
     constexpr qsizetype ActiveVertices = MaximumLayerVertices * LayerCount;
     QElapsedTimer timer;
     timer.start();
+    QElapsedTimer progressTimer;
+    progressTimer.start();
     struct Candidate
     {
         QString key;
         QGeoCoordinate center;
         double distance = 0;
         bool retained = false;
+        bool containsCenter = false;
+        bool inView = true;
     };
     const QFileInfo sourceBefore(surface.cityDatabase);
     if (!sourceBefore.isFile())
@@ -1542,33 +1659,61 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
     }
     // 纬向固定为 2 km，同一纬度行按其中心纬度确定经向步长；编号与相机原点无关。
     const double latitudeStep = TileSpan / MetersPerDegree;
-    const double north = surface.span * 0.5 / MetersPerDegree;
-    const double east = north / std::cos(qDegreesToRadians(surface.center.latitude()));
-    QVector<Candidate> candidates;
-    const int firstRow = int(std::floor((surface.center.latitude() - north) / latitudeStep));
-    const int lastRow = int(std::floor((surface.center.latitude() + north) / latitudeStep));
     const int tileGrid = surface.gridSize == 129 ? 33 : (surface.gridSize == 65 ? 17 : 9);
-    for (int row = firstRow; row <= lastRow; ++row)
+    QVector<QPoint> tileCoordinates = surface.viewTiles;
+    if (!surface.viewDependent)
     {
-        const double latitude = (row + 0.5) * latitudeStep;
-        const double longitudeStep = latitudeStep / std::cos(qDegreesToRadians(latitude));
-        const int firstColumn = int(std::floor((surface.center.longitude() - east + 180) / longitudeStep));
-        const int lastColumn = int(std::floor((surface.center.longitude() + east + 180) / longitudeStep));
-        for (int column = firstColumn; column <= lastColumn; ++column)
+        // 没有相机信息的调用方继续按原来的中心范围加载，显式空视野则不回退查询背后的区域。
+        const double north = surface.span * 0.5 / MetersPerDegree;
+        const double east = north / std::cos(qDegreesToRadians(surface.center.latitude()));
+        const int firstRow = int(std::floor((surface.center.latitude() - north) / latitudeStep));
+        const int lastRow = int(std::floor((surface.center.latitude() + north) / latitudeStep));
+        for (int row = firstRow; row <= lastRow; ++row)
         {
-            Candidate candidate;
-            candidate.center = QGeoCoordinate(latitude, -180 + (column + 0.5) * longitudeStep);
-            if (!candidate.center.isValid())
+            const double latitude = (row + 0.5) * latitudeStep;
+            const double longitudeStep = latitudeStep / std::cos(qDegreesToRadians(latitude));
+            const int firstColumn = int(std::floor((surface.center.longitude() - east + 180) / longitudeStep));
+            const int lastColumn = int(std::floor((surface.center.longitude() + east + 180) / longitudeStep));
+            for (int column = firstColumn; column <= lastColumn; ++column)
             {
-                continue;
+                tileCoordinates.append(QPoint(column, row));
             }
-            candidate.key = sourceKey + QStringLiteral("/%1/%2/%3/%4").arg(epoch).arg(tileGrid).arg(row).arg(column);
-            candidate.distance = surface.center.distanceTo(candidate.center);
-            candidate.retained = surface.retainedTileKeys.contains(candidate.key);
-            candidates.append(candidate);
         }
     }
+    const QGeoCoordinate focus = surface.viewFocus.isValid() ? surface.viewFocus : surface.center;
+    QVector<Candidate> candidates;
+    for (const auto &coordinate : tileCoordinates)
+    {
+        const int row = coordinate.y();
+        const int column = coordinate.x();
+        const double latitude = (row + 0.5) * latitudeStep;
+        const double longitudeStep = latitudeStep / std::cos(qDegreesToRadians(latitude));
+        Candidate candidate;
+        candidate.center = QGeoCoordinate(latitude, -180 + (column + 0.5) * longitudeStep);
+        if (!candidate.center.isValid())
+        {
+            continue;
+        }
+        const QString id = QStringLiteral("%1/%2").arg(row).arg(column);
+        candidate.key = sourceKey + QStringLiteral("/%1/%2/").arg(epoch).arg(tileGrid) + id;
+        candidate.distance = focus.distanceTo(candidate.center);
+        candidate.retained = surface.retainedTileKeys.contains(candidate.key);
+        candidate.inView = !surface.viewDependent || surface.visibleTileIds.contains(id);
+        candidate.containsCenter = row == int(std::floor(focus.latitude() / latitudeStep))
+            && column == int(std::floor((focus.longitude() + 180) / longitudeStep));
+        candidates.append(candidate);
+    }
     std::sort(candidates.begin(), candidates.end(), [](const Candidate &a, const Candidate &b) {
+        // 先满足视野内地物，再用剩余预算预取边缘，防止旧的屏幕外分块挤占新视野。
+        if (a.inView != b.inView)
+        {
+            return a.inView;
+        }
+        // 纬度行的经向网格彼此错开，按距离排序可能先加载不包含当前视图中心的块。
+        if (a.containsCenter != b.containsCenter)
+        {
+            return a.containsCenter;
+        }
         if (a.retained != b.retained)
         {
             return a.retained;
@@ -1576,25 +1721,41 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
         return a.distance == b.distance ? a.key < b.key : a.distance < b.distance;
     });
     int remainingRetained = int(std::count_if(candidates.cbegin(), candidates.cend(), [](const Candidate &candidate) {
-        return candidate.retained;
+        return candidate.retained && candidate.inView;
     }));
+    const bool hasRetainedInView = remainingRetained > 0;
     bool firstBatch = true;
     Mesh result;
     qsizetype vertexCount = 0;
     QVector<qsizetype> layerVertices(LayerCount, 0);
+    const auto acceptedVertexCount = [&](const Mesh &mesh) -> qsizetype {
+        qsizetype count = 0;
+        for (int layer = 0; layer < LayerCount; ++layer)
+        {
+            count += mesh.layers[layer].size();
+            if (layerVertices[layer] + mesh.layers[layer].size() > MaximumLayerVertices)
+            {
+                return -1;
+            }
+        }
+        return vertexCount + count <= ActiveVertices ? count : -1;
+    };
     int hits = 0;
     int loaded = 0;
+    int renderPreparationSkipped = 0;
     qint64 readMilliseconds = 0;
     qint64 buildMilliseconds = 0;
+    qint64 renderMilliseconds = 0;
     QSet<QString> labelKeys;
     QHash<QString, std::weak_ptr<const Mesh>> visible;
+    const auto readCache = CityVectorData::createReadCache(surface.cityDatabase);
     for (const auto &candidate : candidates)
     {
         if (cancelled->load())
         {
             return Mesh();
         }
-        if (candidate.retained)
+        if (candidate.retained && candidate.inView)
         {
             --remainingRetained;
         }
@@ -1631,7 +1792,65 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
             tileSurface.flatTerrain = true;
             QElapsedTimer phaseTimer;
             phaseTimer.start();
-            const auto data = CityVectorData::load(surface.cityDatabase, candidate.center, TileSpan, cancelled);
+            if (progress && firstBatch && result.tiles.isEmpty() && !hasRetainedInView)
+            {
+                // 首次进入或转向全新视野时先显示少量中心建筑，不等待道路、水面和植被完成。
+                // 预览使用独立编号且不进入完整块缓存，后续整块替换时不会误用不完整几何。
+                const auto previewData = CityVectorData::load(surface.cityDatabase, candidate.center, TileSpan,
+                                                              cancelled, readCache, true, focus);
+                const qint64 previewReadTime = phaseTimer.elapsed();
+                if (cancelled->load())
+                {
+                    return Mesh();
+                }
+                if (!previewData.error.isEmpty())
+                {
+                    result.error = previewData.error;
+                    return result;
+                }
+                Mesh preview = build(previewData.scene, tileSurface, cancelled);
+                readMilliseconds += previewReadTime;
+                buildMilliseconds += phaseTimer.elapsed() - previewReadTime;
+                if (preview.valid && preview.buildings > 0 && !cancelled->load())
+                {
+                    QElapsedTimer renderTimer;
+                    renderTimer.start();
+                    if (!prepareCityRenderData(preview, cancelled))
+                    {
+                        return Mesh();
+                    }
+                    renderMilliseconds += renderTimer.elapsed();
+                    if (citySourceKey(surface.cityDatabase) != sourceKey)
+                    {
+                        result.error = tr("城市数据库在加载期间发生变化，请重新加载");
+                        return result;
+                    }
+                    preview.limited = preview.limited || previewData.limited;
+                    preview.legacyWaterData = previewData.legacyWaterData;
+                    Mesh snapshot;
+                    Tile tile;
+                    tile.key = candidate.key + QStringLiteral("/preview");
+                    tile.center = candidate.center;
+                    tile.mesh = std::make_shared<Mesh>(std::move(preview));
+                    snapshot.tiles.append(tile);
+                    snapshot.labels = tile.mesh->labels;
+                    snapshot.buildings = tile.mesh->buildings;
+                    snapshot.estimatedBuildings = tile.mesh->estimatedBuildings;
+                    snapshot.limited = tile.mesh->limited;
+                    snapshot.legacyWaterData = tile.mesh->legacyWaterData;
+                    snapshot.valid = true;
+                    {
+                        QMutexLocker lock(&progress->mutex);
+                        progress->mesh = std::move(snapshot);
+                        progress->dirty = true;
+                    }
+                    qDebug() << "[TerrainPerformance] city building preview ready ms:" << timer.elapsed()
+                             << "buildings:" << tile.mesh->buildings << "read ms:" << readMilliseconds
+                             << "build ms:" << buildMilliseconds << "render prepare ms:" << renderMilliseconds;
+                }
+                phaseTimer.restart();
+            }
+            const auto data = CityVectorData::load(surface.cityDatabase, candidate.center, TileSpan, cancelled, readCache);
             const qint64 readTime = phaseTimer.elapsed();
             readMilliseconds += readTime;
             if (!data.error.isEmpty())
@@ -1645,14 +1864,36 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
             {
                 return mesh;
             }
+            ++loaded;
+            if (acceptedVertexCount(mesh) < 0)
+            {
+                // 当前视野已容纳不下此块时，不再做法线、指纹和顶点去重，也不挤占网格 LRU。
+                result.limited = true;
+                ++renderPreparationSkipped;
+                continue;
+            }
+            QElapsedTimer renderTimer;
+            renderTimer.start();
+            if (!prepareCityRenderData(mesh, cancelled))
+            {
+                return Mesh();
+            }
+            renderMilliseconds += renderTimer.elapsed();
             mesh.limited = mesh.limited || data.limited;
             mesh.legacyWaterData = data.legacyWaterData;
             tileMesh = std::make_shared<Mesh>(std::move(mesh));
-            ++loaded;
             qint64 bytes = qint64(sizeof(Mesh)) + tileMesh->labels.size() * 256;
             for (const auto &vertices : tileMesh->layers)
             {
                 bytes += vertices.size() * qint64(sizeof(Vertex));
+            }
+            // LRU 同时计入后台渲染缓冲，避免转换后实际常驻内存超出原有预算。
+            for (const auto &batches : tileMesh->renderLayers)
+            {
+                for (const auto &batch : batches)
+                {
+                    bytes += qint64(sizeof(TerrainRenderData)) + batch->vertices.size() + batch->indices.size();
+                }
             }
             QMutexLocker lock(&cache->mutex);
             // 取消后的半成品不能进入缓存；手动刷新也不能被旧任务重新填回。
@@ -1685,15 +1926,8 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
                 }
             }
         }
-        qsizetype tileVertices = 0;
-        bool layerBudgetExceeded = false;
-        for (int layer = 0; layer < LayerCount; ++layer)
-        {
-            tileVertices += tileMesh->layers[layer].size();
-            layerBudgetExceeded = layerBudgetExceeded
-                || layerVertices[layer] + tileMesh->layers[layer].size() > MaximumLayerVertices;
-        }
-        if (layerBudgetExceeded || vertexCount + tileVertices > ActiveVertices)
+        const qsizetype tileVertices = acceptedVertexCount(*tileMesh);
+        if (tileVertices < 0)
         {
             result.limited = true;
             continue;
@@ -1749,10 +1983,12 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
                 result.labels.append(value);
             }
         }
-        // 先收齐仍在窗口内的旧块，再发布新快照，避免补块期间反而移除已有建筑。
+        // 先收齐新视野内的旧块再发布；屏幕外的预取块不阻塞可见区域更新。
         // 邮箱只保留最新一份结果，按时间合并通知，不为每个瓦片堆积历史大网格。
-        if (progress && remainingRetained == 0 && !cancelled->load())
+        if (progress && remainingRetained == 0 && (firstBatch || progressTimer.elapsed() >= CityProgressInterval)
+            && !cancelled->load())
         {
+            // 快照生成也按读取周期合并，避免缓存连续命中时反复复制瓦片列表和标注数组。
             if (citySourceKey(surface.cityDatabase) != sourceKey)
             {
                 result.error = tr("城市数据库在加载期间发生变化，请重新加载");
@@ -1772,6 +2008,7 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
                          << "build ms:" << buildMilliseconds;
             }
             firstBatch = false;
+            progressTimer.restart();
         }
     }
     const QFileInfo sourceAfter(surface.cityDatabase);
@@ -1806,13 +2043,14 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::buildCityTiles(const Surface &surface
     result.valid = !cancelled->load();
     qDebug() << "[TerrainPerformance] city tiles; reused:" << hits << "loaded:" << loaded
              << "visible:" << result.tiles.size() << "vertices:" << vertexCount << "elapsed ms:" << timer.elapsed()
-             << "read ms:" << readMilliseconds << "build ms:" << buildMilliseconds;
+             << "read ms:" << readMilliseconds << "build ms:" << buildMilliseconds
+             << "render prepare ms:" << renderMilliseconds << "render prepare skipped:" << renderPreparationSkipped;
     return result;
 }
 
-ACFLyTerrainScene::ACFLyTerrainScene(QObject *parent) : QObject(parent), _cityTileCache(std::make_shared<CityTileCache>())
+TerrainScene::TerrainScene(QObject *parent) : QObject(parent), _cityTileCache(std::make_shared<CityTileCache>())
 {
-    _cityTileProgressTimer.setInterval(75);
+    _cityTileProgressTimer.setInterval(CityProgressInterval);
     connect(&_cityTileProgressTimer, &QTimer::timeout, this, [this]() {
         const auto progress = _cityTileProgress;
         if (!progress)
@@ -1845,12 +2083,12 @@ ACFLyTerrainScene::ACFLyTerrainScene(QObject *parent) : QObject(parent), _cityTi
     });
 }
 
-ACFLyTerrainScene::~ACFLyTerrainScene()
+TerrainScene::~TerrainScene()
 {
     cancel();
 }
 
-void ACFLyTerrainScene::abortNetwork()
+void TerrainScene::abortNetwork()
 {
     _timeout.stop();
     if (_reply)
@@ -1863,7 +2101,7 @@ void ACFLyTerrainScene::abortNetwork()
     _response.clear();
 }
 
-void ACFLyTerrainScene::cancel()
+void TerrainScene::cancel()
 {
     ++_revision;
     if (_cancelled)
@@ -1875,7 +2113,7 @@ void ACFLyTerrainScene::cancel()
     abortNetwork();
 }
 
-void ACFLyTerrainScene::request(const Surface &surface, const QUrl &endpoint, bool allowNetwork, bool forceRefresh)
+void TerrainScene::request(const Surface &surface, const QUrl &endpoint, bool allowNetwork, bool forceRefresh)
 {
     cancel();
     const quint64 revision = _revision;
@@ -2030,7 +2268,7 @@ void ACFLyTerrainScene::request(const Surface &surface, const QUrl &endpoint, bo
     }
 }
 
-void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
+void TerrainScene::startCache(const Request &request, quint64 revision)
 {
     auto *watcher = new QFutureWatcher<BuildResult>(this);
     const auto cancelled = _cancelled;
@@ -2053,7 +2291,7 @@ void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
     watcher->setFuture(QtConcurrent::run([request, cancelled]() {
         BuildResult result;
         QJsonObject cachedRoot;
-        ACFLyTerrainSceneCache::Lookup candidate;
+        TerrainSceneCache::Lookup candidate;
         bool databaseFailed = false;
         for (int attempt = 0; attempt < 3; ++attempt)
         {
@@ -2061,7 +2299,7 @@ void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
             {
                 return result;
             }
-            const auto cached = ACFLyTerrainSceneCache::read(request.area, request.surface.center);
+            const auto cached = TerrainSceneCache::read(request.area, request.surface.center);
             if (!cached.error.isEmpty())
             {
                 result.cacheError = cached.error;
@@ -2077,9 +2315,9 @@ void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
                 if (!cancelled->load())
                 {
                     // 同时比较旧内容，避免被取消的查询删除同键刚更新的新数据。
-                    ACFLyTerrainSceneCache::remove(cached.region.key, cached.data);
+                    TerrainSceneCache::remove(cached.region.key, cached.data);
                 }
-                result.cacheError = ACFLyTerrainScene::tr("已忽略损坏的地物缓存");
+                result.cacheError = TerrainScene::tr("已忽略损坏的地物缓存");
                 continue;
             }
             candidate = cached;
@@ -2088,20 +2326,20 @@ void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
                 // 部分邻区数据不能遮蔽当前精确旧文件；先尝试迁移完整旧缓存。
                 break;
             }
-            result.cacheLabel = ACFLyTerrainScene::tr("数据库缓存");
+            result.cacheLabel = TerrainScene::tr("数据库缓存");
             result.mesh = build(cachedRoot, request.surface, cancelled);
             return result;
         }
         if (!cancelled->load() && !candidate.found)
         {
-            const auto legacy = ACFLyTerrainSceneCache::read(request.legacyArea, request.surface.center);
+            const auto legacy = TerrainSceneCache::read(request.legacyArea, request.surface.center);
             QJsonObject root;
             if (legacy.found && (!request.allowNetwork || legacy.complete || (!request.surface.fullCoverage && legacy.centerCovered))
                 && parseSceneResponse(legacy.data, root))
             {
                 result.mesh = build(root, request.surface, cancelled);
                 result.partial = !legacy.complete;
-                result.cacheLabel = ACFLyTerrainScene::tr("旧版本地数据库");
+                result.cacheLabel = TerrainScene::tr("旧版本地数据库");
                 return result;
             }
         }
@@ -2118,9 +2356,9 @@ void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
                     auto area = request.downloadArea;
                     area.source = request.legacyArea.source;
                     area.key = request.legacyArea.key;
-                    const bool saved = ACFLyTerrainSceneCache::write(area, data, &error);
-                    result.cacheLabel = saved ? ACFLyTerrainScene::tr("数据库缓存 · 已迁移旧数据")
-                                              : ACFLyTerrainScene::tr("旧文件缓存");
+                    const bool saved = TerrainSceneCache::write(area, data, &error);
+                    result.cacheLabel = saved ? TerrainScene::tr("数据库缓存 · 已迁移旧数据")
+                                              : TerrainScene::tr("旧文件缓存");
                     result.cacheError = error;
                     result.mesh = build(root, request.surface, cancelled);
                     // 迁移不删除原文件，数据库写入失败时旧缓存仍然可读。
@@ -2130,7 +2368,7 @@ void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
         }
         if (candidate.found && (!request.allowNetwork || candidate.complete || (!request.surface.fullCoverage && candidate.centerCovered)))
         {
-            result.cacheLabel = ACFLyTerrainScene::tr("数据库缓存");
+            result.cacheLabel = TerrainScene::tr("数据库缓存");
             result.partial = !candidate.complete;
             result.mesh = build(cachedRoot, request.surface, cancelled);
             return result;
@@ -2141,16 +2379,16 @@ void ACFLyTerrainScene::startCache(const Request &request, quint64 revision)
             || !request.surface.localVegetation.value(QStringLiteral("features")).toArray().isEmpty()))
         {
             result.mesh = build(QJsonObject(), request.surface, cancelled);
-            result.cacheLabel = ACFLyTerrainScene::tr("本地地物；此区域在线地物未缓存");
+            result.cacheLabel = TerrainScene::tr("本地地物；此区域在线地物未缓存");
             return result;
         }
-        result.mesh.error = databaseFailed ? ACFLyTerrainScene::tr("暂时无法读取本地地物数据库，请稍后重试")
-                                           : ACFLyTerrainScene::tr("此区域尚无本地地物缓存");
+        result.mesh.error = databaseFailed ? TerrainScene::tr("暂时无法读取本地地物数据库，请稍后重试")
+                                           : TerrainScene::tr("此区域尚无本地地物缓存");
         return result;
     }));
 }
 
-void ACFLyTerrainScene::startNetwork(const Request &request, quint64 revision)
+void TerrainScene::startNetwork(const Request &request, quint64 revision)
 {
     if (revision != _revision)
     {
@@ -2212,7 +2450,7 @@ void ACFLyTerrainScene::startNetwork(const Request &request, quint64 revision)
     _timeout.start();
 }
 
-void ACFLyTerrainScene::fallbackToCache(const Request &request, quint64 revision, const QString &notice)
+void TerrainScene::fallbackToCache(const Request &request, quint64 revision, const QString &notice)
 {
     if (revision != _revision)
     {
@@ -2226,7 +2464,7 @@ void ACFLyTerrainScene::fallbackToCache(const Request &request, quint64 revision
     startCache(fallback, revision);
 }
 
-void ACFLyTerrainScene::startBuild(const QByteArray &data, const Request &request, quint64 revision)
+void TerrainScene::startBuild(const QByteArray &data, const Request &request, quint64 revision)
 {
     auto *watcher = new QFutureWatcher<BuildResult>(this);
     const auto cancelled = _cancelled;
@@ -2255,7 +2493,7 @@ void ACFLyTerrainScene::startBuild(const QByteArray &data, const Request &reques
         {
             return result;
         }
-        result.saved = ACFLyTerrainSceneCache::write(request.downloadArea, data, &result.cacheError);
+        result.saved = TerrainSceneCache::write(request.downloadArea, data, &result.cacheError);
         if (!cancelled->load())
         {
             result.mesh = build(root, request.surface, cancelled);
@@ -2264,7 +2502,7 @@ void ACFLyTerrainScene::startBuild(const QByteArray &data, const Request &reques
     }));
 }
 
-void ACFLyTerrainScene::publish(const BuildResult &result, const QString &notice, bool complete)
+void TerrainScene::publish(const BuildResult &result, const QString &notice, bool complete)
 {
     const Mesh &mesh = result.mesh;
     qDebug() << "[TerrainScene] mesh; valid:" << mesh.valid << "buildings:" << mesh.buildings << "trees:" << mesh.trees
@@ -2319,7 +2557,7 @@ void ACFLyTerrainScene::publish(const BuildResult &result, const QString &notice
     }
 }
 
-ACFLyTerrainScene::Mesh ACFLyTerrainScene::build(const QJsonObject &root, const Surface &surface,
+TerrainScene::Mesh TerrainScene::build(const QJsonObject &root, const Surface &surface,
                                               const std::shared_ptr<std::atomic_bool> &cancelled)
 {
     QElapsedTimer timer;
@@ -2613,7 +2851,7 @@ ACFLyTerrainScene::Mesh ACFLyTerrainScene::build(const QJsonObject &root, const 
     return mesh;
 }
 
-QVector<ACFLyTerrainScene::Vertex> ACFLyTerrainScene::aircraft()
+QVector<TerrainScene::Vertex> TerrainScene::aircraft()
 {
     QVector<Vertex> vertices;
     const QVector3D blue(0.04f, 0.39f, 0.78f);

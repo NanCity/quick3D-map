@@ -1,19 +1,37 @@
 #pragma once
 
-#include "ACFLyTerrainScene.h"
+#include "TerrainScene.h"
 #include <QImage>
 #include <QAbstractListModel>
 #include <QVariantMap>
 #include <QQuick3DGeometry>
 #include <QQuick3DTextureData>
+#include <QVector3D>
+
+// 可跨线程传递的纯数据；QQuick3DGeometry 对象始终在界面线程创建和更新。
+struct TerrainRenderData
+{
+    QByteArray fingerprint;
+    QByteArray vertices;
+    QByteArray indices;
+    QVector3D lower;
+    QVector3D upper;
+    bool lines = false;
+    bool shortIndices = false;
+};
 
 // 将现有米制网格交给 Quick 3D；几何、地理采样和仿真状态仍各自独立。
 class TerrainQuick3DGeometry : public QQuick3DGeometry
 {
 public:
     explicit TerrainQuick3DGeometry(QObject *owner);
-    void setVertices(const QVector<ACFLyTerrainScene::Vertex> &vertices, bool lines = false);
+    void setVertices(const QVector<TerrainScene::Vertex> &vertices, bool lines = false);
+    static TerrainRenderData prepareVertices(const QVector<TerrainScene::Vertex> &vertices,
+                                             bool lines = false, qsizetype first = 0, qsizetype count = -1);
+    void setPreparedVertices(const TerrainRenderData &data);
 private:
+    static TerrainRenderData convertVertices(const QVector<TerrainScene::Vertex> &vertices,
+                                             bool lines, qsizetype first, qsizetype count, QByteArray fingerprint);
     QByteArray _fingerprint;
 };
 

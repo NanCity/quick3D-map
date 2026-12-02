@@ -18,10 +18,10 @@ SOURCES += \
     src/TerrainView.cc \
     src/CitySample.cc \
     src/SimulationTerrain.cc \
-    src/map/ACFLyTerrainView.cc \
-    src/map/ACFLyTerrainImagery.cc \
-    src/map/ACFLyTerrainScene.cc \
-    src/map/ACFLyTerrainSceneCache.cc \
+    src/map/TerrainMapView.cc \
+    src/map/TerrainImagery.cc \
+    src/map/TerrainScene.cc \
+    src/map/TerrainSceneCache.cc \
     src/map/CityVectorData.cc \
     src/map/CityMvtData.cc \
     src/map/TerrainQuick3DGeometry.cc
@@ -32,10 +32,10 @@ HEADERS += \
     src/CityDataPaths.h \
     src/TerrainView.h \
     src/SimulationTerrain.h \
-    src/map/ACFLyTerrainView.h \
-    src/map/ACFLyTerrainImagery.h \
-    src/map/ACFLyTerrainScene.h \
-    src/map/ACFLyTerrainSceneCache.h \
+    src/map/TerrainMapView.h \
+    src/map/TerrainImagery.h \
+    src/map/TerrainScene.h \
+    src/map/TerrainSceneCache.h \
     src/map/CityVectorData.h \
     src/map/CityMvtData.h \
     src/map/TerrainQuick3DGeometry.h

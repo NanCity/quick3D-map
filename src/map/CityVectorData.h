@@ -6,7 +6,7 @@
 #include <atomic>
 #include <memory>
 
-// 在后台按范围索引读取城市 MVT，不持有 GUI 或长期数据库连接。
+// 在后台按范围索引读取城市 MVT；数据库连接仅在一次后台任务内复用，不持有 GUI。
 class CityVectorData
 {
 public:
@@ -29,6 +29,11 @@ public:
         bool legacyWaterData = false;
         bool limited = false;
     };
+    // 同一次后台补块任务复用数据库连接、元数据和有界解码缓存；仅限创建它的工作线程使用。
+    struct ReadCache;
+    static std::shared_ptr<ReadCache> createReadCache(const QString &path);
     static Result load(const QString &path, const QGeoCoordinate &center, double span,
-                       const std::shared_ptr<std::atomic_bool> &cancelled);
+                       const std::shared_ptr<std::atomic_bool> &cancelled,
+                       const std::shared_ptr<ReadCache> &cache = nullptr, bool buildingsOnly = false,
+                       const QGeoCoordinate &priorityCenter = QGeoCoordinate());
 };

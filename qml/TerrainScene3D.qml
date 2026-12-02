@@ -91,6 +91,9 @@ View3D
     Model
     {
         geometry: terrainScene.controller.terrainGeometry
+        // 复用两个三角形，只平移和缩放地面显示范围，不增加网格与城市地物加载量。
+        position: terrainScene.viewState.groundPosition
+        scale: terrainScene.viewState.groundScale
         visible: terrainScene.controller.terrainReady
         materials: [surfaceMaterial]
         castsShadows: false

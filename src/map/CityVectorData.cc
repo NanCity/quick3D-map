@@ -5,8 +5,10 @@
 #include <QFile>
 #include <QDir>
 #include <QDebug>
+#include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QLoggingCategory>
 #include <QHash>
 #include <QCache>
 #include <QCryptographicHash>
@@ -15,14 +17,20 @@
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <QThread>
 #include <QUuid>
 #include <QVariant>
 #include <QtMath>
 #include <QtEndian>
 #include <cmath>
+#include <algorithm>
+#include <utility>
 
 namespace
 {
+// 逐块图层明细默认关闭，避免大量调试输出拖慢加载；性能汇总和错误继续保留。
+Q_LOGGING_CATEGORY(cityDataTrace, "quick3d.map.citydata", QtInfoMsg)
+
 struct MvtTile
 {
     QHash<qint64, CityMvtData::Feature> features;
@@ -37,6 +45,10 @@ public:
     }
     bool open(QSqlDatabase &database, QString &error)
     {
+        if (ready)
+        {
+            return true;
+        }
         QSqlQuery format(database);
         if (!format.exec(QStringLiteral("SELECT key,value FROM mvt_info")))
         {
@@ -55,26 +67,43 @@ public:
             error = QStringLiteral("MVT 数据包缺失、版本不支持或文件头无效：%1").arg(file.fileName());
             return false;
         }
+        ready = true;
         return true;
     }
     QJsonObject read(QSqlDatabase &database, qint64 tileId, qint64 fid, const QString &layer,
                      QString &error, const std::shared_ptr<std::atomic_bool> &cancelled)
     {
         std::unique_ptr<MvtTile> temporary;
-        MvtTile *tile = cache.object(tileId);
+        MvtTile *tile = tileId == oversizedId ? oversizedTile.get() : cache.object(tileId);
         if (!tile)
         {
-            QSqlQuery query(database);
-            query.prepare(QStringLiteral("SELECT z,x,y,byte_offset,byte_length,raw_bytes,sha256 FROM mvt_tiles WHERE tile_id=?"));
-            query.addBindValue(tileId);
+            oversizedTile.reset();
+            oversizedId = 0;
+            QElapsedTimer timer;
+            timer.start();
+            if (!tileQuery)
+            {
+                tileQuery = std::make_unique<QSqlQuery>(database);
+                tileQuery->setForwardOnly(true);
+                tileQuery->prepare(QStringLiteral("SELECT z,x,y,byte_offset,byte_length,raw_bytes,sha256 FROM mvt_tiles WHERE tile_id=?"));
+            }
+            QSqlQuery &query = *tileQuery;
+            query.bindValue(0, tileId);
             if (!query.exec() || !query.next())
             {
                 error = QStringLiteral("MVT 分块索引缺失或查询失败：%1").arg(query.lastError().text());
+                query.finish();
                 return QJsonObject();
             }
+            const int zoom = query.value(0).toInt();
+            const int tileX = query.value(1).toInt();
+            const int tileY = query.value(2).toInt();
             const qint64 offset = query.value(3).toLongLong();
             const qint64 length = query.value(4).toLongLong();
             const qint64 rawBytes = query.value(5).toLongLong();
+            const QByteArray checksum = query.value(6).toByteArray();
+            // 复制完索引字段即释放活动结果，保留已准备语句供下一个包重新绑定参数。
+            query.finish();
             // 解压前校验大小和偏移，不能信任封包中的长度前缀而分配任意内存。
             if (offset < 8 || length < 5 || length > 33 * 1024 * 1024 || rawBytes <= 0 || rawBytes > 32 * 1024 * 1024
                 || length > file.size() || offset > file.size() - length || !file.seek(offset))
@@ -84,7 +113,7 @@ public:
             }
             const QByteArray encoded = file.read(length);
             if (encoded.size() != length || qFromBigEndian<quint32>(encoded.constData()) != quint64(rawBytes)
-                || QCryptographicHash::hash(encoded, QCryptographicHash::Sha256) != query.value(6).toByteArray())
+                || QCryptographicHash::hash(encoded, QCryptographicHash::Sha256) != checksum)
             {
                 error = QStringLiteral("MVT 分块截断或校验失败");
                 return QJsonObject();
@@ -95,8 +124,8 @@ public:
             }
             const QByteArray raw = qUncompress(encoded);
             temporary = std::make_unique<MvtTile>();
-            if (raw.size() != rawBytes || !CityMvtData::decode(raw, query.value(0).toInt(), query.value(1).toInt(),
-                query.value(2).toInt(), temporary->features, error, cancelled.get()))
+            if (raw.size() != rawBytes || !CityMvtData::decode(raw, zoom, tileX,
+                tileY, temporary->features, error, cancelled.get()))
             {
                 if (error.isEmpty())
                 {
@@ -105,12 +134,23 @@ public:
                 return QJsonObject();
             }
             tile = temporary.get();
-            // 一次范围查询内复用解码结果；超大块仅临时使用，避免缓存插入失败后悬空。
+            ++decodedTiles;
+            decodeNanoseconds += timer.nsecsElapsed();
+            // 相邻场景块共用有界缓存；超大包只保留当前一个，连续取要素时不重复解码。
             const int cost = int(raw.size() * 8 / 1024 + 1);
             if (cost <= cache.maxCost())
             {
                 cache.insert(tileId, temporary.release(), cost);
             }
+            else
+            {
+                oversizedId = tileId;
+                oversizedTile = std::move(temporary);
+            }
+        }
+        else
+        {
+            ++cacheHits;
         }
         const auto found = tile->features.constFind(fid);
         if (found == tile->features.cend() || found.value().layer != layer)
@@ -120,9 +160,20 @@ public:
         }
         return found.value().object;
     }
+    int decodedTiles = 0;
+    int cacheHits = 0;
+    qint64 decodeNanoseconds = 0;
+    void clearQueries()
+    {
+        tileQuery.reset();
+    }
 private:
+    std::unique_ptr<QSqlQuery> tileQuery;
     QFile file;
     QCache<qint64, MvtTile> cache;
+    std::unique_ptr<MvtTile> oversizedTile;
+    qint64 oversizedId = 0;
+    bool ready = false;
 };
 
 void appendLabel(QJsonArray &labels, const QString &layer, const QJsonObject &feature)
@@ -402,6 +453,62 @@ void appendFeature(QJsonArray &elements, const QString &layer, const QJsonObject
 }
 }
 
+struct CityVectorData::ReadCache
+{
+    explicit ReadCache(const QString &source) : path(source), reader(source)
+    {
+    }
+    ~ReadCache()
+    {
+        // 准备好的语句也持有数据库资源，必须在关闭连接之前销毁。
+        for (auto &query : selectionQueries)
+        {
+            query.reset();
+        }
+        reader.clearQueries();
+        if (!connection.isEmpty())
+        {
+            // 各次 load 的查询已离开作用域，先释放最后一个连接句柄，再从 Qt 注册表移除。
+            database.close();
+            database = QSqlDatabase();
+            QSqlDatabase::removeDatabase(connection);
+        }
+    }
+    bool open(QString &error)
+    {
+        if (database.isOpen())
+        {
+            return true;
+        }
+        if (connection.isEmpty())
+        {
+            connection = QStringLiteral("CityVector-") + QUuid::createUuid().toString();
+            database = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connection);
+            database.setDatabaseName(path);
+            database.setConnectOptions(QStringLiteral("QSQLITE_OPEN_READONLY"));
+        }
+        if (!database.open())
+        {
+            error = QStringLiteral("无法打开全市矢量数据库：%1").arg(database.lastError().text());
+            return false;
+        }
+        return true;
+    }
+    const QString path;
+    QThread *const ownerThread = QThread::currentThread();
+    MvtReader reader;
+    QString connection;
+    QSqlDatabase database;
+    std::unique_ptr<QSqlQuery> selectionQueries[2];
+    bool metadataRead = false;
+    bool legacyWaterData = true;
+};
+
+std::shared_ptr<CityVectorData::ReadCache> CityVectorData::createReadCache(const QString &path)
+{
+    return std::make_shared<ReadCache>(path);
+}
+
 QString CityVectorData::indexPath(const QString &cityDirectory)
 {
     if (cityDirectory.isEmpty() || !QFileInfo(cityDirectory).isDir())
@@ -515,40 +622,51 @@ CityVectorData::PreviewLocation CityVectorData::previewLocation(const QString &p
 }
 
 CityVectorData::Result CityVectorData::load(const QString &path, const QGeoCoordinate &center, double span,
-                                           const std::shared_ptr<std::atomic_bool> &cancelled)
+                                           const std::shared_ptr<std::atomic_bool> &cancelled,
+                                           const std::shared_ptr<ReadCache> &cache, bool buildingsOnly,
+                                           const QGeoCoordinate &priorityCenter)
 {
+    QElapsedTimer timer;
+    timer.start();
     Result result;
     if (!QFileInfo(path).isFile() || QFileInfo(path).fileName() != QStringLiteral("features.mvt.sqlite"))
     {
         result.error = QStringLiteral("MVT 城市索引不存在或格式不支持：%1").arg(path);
         return result;
     }
-    // 老库即使能加载建筑道路，也可能完全没有水域；明确提示数据缺失，不能当作渲染成功。
-    const QDir directory = QFileInfo(path).dir();
-    QFile metadata(directory.filePath(QStringLiteral("metadata.json")));
-    if (!metadata.exists())
+    // 连接、SQLite 页缓存和包解码缓存共用一次后台任务的生命周期，不能跨线程复用句柄。
+    const auto readCache = cache && cache->path == path && cache->ownerThread == QThread::currentThread()
+        ? cache : createReadCache(path);
+    if (!readCache->metadataRead)
     {
-        metadata.setFileName(directory.filePath(QStringLiteral("summary.json")));
-    }
-    result.legacyWaterData = true;
-    if (metadata.open(QIODevice::ReadOnly))
-    {
-        result.legacyWaterData = QJsonDocument::fromJson(metadata.read(1024 * 1024)).object()
-            .value(QStringLiteral("water_data_version")).toInt() < 1;
-    }
-    const QString connection = QStringLiteral("CityVector-") + QUuid::createUuid().toString();
-    {
-        QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connection);
-        db.setDatabaseName(path);
-        db.setConnectOptions(QStringLiteral("QSQLITE_OPEN_READONLY"));
-        if (!db.open())
+        const QDir directory = QFileInfo(path).dir();
+        QFile metadata(directory.filePath(QStringLiteral("metadata.json")));
+        if (!metadata.exists())
         {
-            result.error = QStringLiteral("无法打开全市矢量数据库：%1").arg(db.lastError().text());
+            metadata.setFileName(directory.filePath(QStringLiteral("summary.json")));
+        }
+        // 老库缺少水域时仍需提示；同一任务内不再为每个分块重复解析元数据。
+        if (metadata.open(QIODevice::ReadOnly))
+        {
+            readCache->legacyWaterData = QJsonDocument::fromJson(metadata.read(1024 * 1024)).object()
+                .value(QStringLiteral("water_data_version")).toInt() < 1;
+        }
+        readCache->metadataRead = true;
+    }
+    result.legacyWaterData = readCache->legacyWaterData;
+    {
+        QSqlDatabase &db = readCache->database;
+        if (!readCache->open(result.error))
+        {
             qWarning() << "[FullCity]" << result.error << "path:" << path;
         }
         else
         {
-            MvtReader mvtReader(path);
+            // 缓存仅在本次后台任务内生效，跨来源或新任务不沿用旧包和文件句柄。
+            MvtReader &mvtReader = readCache->reader;
+            const int decodedBefore = mvtReader.decodedTiles;
+            const int hitsBefore = mvtReader.cacheHits;
+            const qint64 decodeBefore = mvtReader.decodeNanoseconds;
             const bool mvtReady = mvtReader.open(db, result.error);
             // RTree 保存完整要素范围，使用地形范围相交查询，不按分块中心遗漏跨界要素。
             const double north = span * 0.5 / 111319.490793;
@@ -577,9 +695,15 @@ CityVectorData::Result CityVectorData::load(const QString &path, const QGeoCoord
             for (const auto &layer : layers)
             {
                 const QString name = QString::fromLatin1(layer.name);
-                limits.insert(name, layer.limit);
+                if (buildingsOnly && name != QStringLiteral("buildings") && name != QStringLiteral("building_parts"))
+                {
+                    continue;
+                }
+                // 首屏预览只取少量附近建筑；完整补块继续使用原有各图层配额。
+                const int limit = buildingsOnly ? (name == QStringLiteral("buildings") ? 512 : 128) : layer.limit;
+                limits.insert(name, limit);
                 selectedLayers.append(QStringLiteral("'%1'").arg(name));
-                limitCase += QStringLiteral(" WHEN '%1' THEN %2").arg(name).arg(layer.limit + 1);
+                limitCase += QStringLiteral(" WHEN '%1' THEN %2").arg(name).arg(limit + 1);
             }
             limitCase += QStringLiteral(" ELSE 0 END");
             // 一次 RTree 查询先按图层筛选编号，再解码命中的 MVT。
@@ -594,18 +718,34 @@ CityVectorData::Result CityVectorData::load(const QString &path, const QGeoCoord
                 "SELECT r.layer,r.proximity,f.fid,f.mvt_tile FROM ranked r CROSS JOIN features f "
                 "WHERE f.fid=r.fid AND r.proximity<=%2 ORDER BY r.layer,r.proximity")
                 .arg(selectedLayers.join(QLatin1Char(',')), limitCase);
-            QSqlQuery query(db);
-            query.setForwardOnly(true);
-            query.prepare(sql);
-            query.addBindValue(center.longitude());
-            query.addBindValue(center.longitude());
-            query.addBindValue(center.latitude());
-            query.addBindValue(center.latitude());
-            query.addBindValue(center.longitude() + east);
-            query.addBindValue(center.longitude() - east);
-            query.addBindValue(center.latitude() + north);
-            query.addBindValue(center.latitude() - north);
+            auto &selection = readCache->selectionQueries[buildingsOnly ? 1 : 0];
+            if (!selection)
+            {
+                // 完整块和预览各保留一条已准备语句，后续分块只更新绑定参数。
+                selection = std::make_unique<QSqlQuery>(db);
+                selection->setForwardOnly(true);
+                selection->prepare(sql);
+            }
+            QSqlQuery &query = *selection;
+            // 预览优先选择靠近实际视图中心的建筑，避免视图中心在块边缘时先加载远处。
+            const QGeoCoordinate sortCenter = buildingsOnly && priorityCenter.isValid() ? priorityCenter : center;
+            query.bindValue(0, sortCenter.longitude());
+            query.bindValue(1, sortCenter.longitude());
+            query.bindValue(2, sortCenter.latitude());
+            query.bindValue(3, sortCenter.latitude());
+            query.bindValue(4, center.longitude() + east);
+            query.bindValue(5, center.longitude() - east);
+            query.bindValue(6, center.latitude() + north);
+            query.bindValue(7, center.latitude() - north);
             // 取消后不再启动排序，也不把取消本身作为数据库故障。
+            struct SelectedFeature
+            {
+                QString layer;
+                qint64 tileId = 0;
+                qint64 fid = 0;
+                QJsonObject object;
+            };
+            QVector<SelectedFeature> selected;
             if (mvtReady && !cancelled->load() && !query.exec())
             {
                 result.error = QStringLiteral("查询全市矢量失败：%1").arg(query.lastError().text());
@@ -621,12 +761,48 @@ CityVectorData::Result CityVectorData::load(const QString &path, const QGeoCoord
                         continue;
                     }
                     ++counts[layerName];
-                    const QJsonObject feature = mvtReader.read(db, query.value(3).toLongLong(), query.value(2).toLongLong(),
-                                                               layerName, result.error, cancelled);
-                    if (!result.error.isEmpty() || cancelled->load())
+                    SelectedFeature feature;
+                    feature.layer = layerName;
+                    feature.tileId = query.value(3).toLongLong();
+                    feature.fid = query.value(2).toLongLong();
+                    selected.append(std::move(feature));
+                }
+                if (query.lastError().isValid())
+                {
+                    result.error = QStringLiteral("读取全市矢量失败：%1").arg(query.lastError().text());
+                }
+            }
+            query.finish();
+            const qint64 queryMilliseconds = timer.elapsed();
+            QVector<qsizetype> decodeOrder;
+            decodeOrder.reserve(selected.size());
+            for (qsizetype index = 0; index < selected.size(); ++index)
+            {
+                decodeOrder.append(index);
+            }
+            // 读取顺序按数据包聚合，避免距离排序导致缓存抖动；输出仍保留原来的图层和距离顺序。
+            std::sort(decodeOrder.begin(), decodeOrder.end(), [&selected](qsizetype a, qsizetype b) {
+                return selected[a].tileId < selected[b].tileId;
+            });
+            for (qsizetype index : decodeOrder)
+            {
+                if (cancelled->load() || !result.error.isEmpty())
+                {
+                    break;
+                }
+                auto &feature = selected[index];
+                feature.object = mvtReader.read(db, feature.tileId, feature.fid, feature.layer, result.error, cancelled);
+            }
+            if (result.error.isEmpty() && !cancelled->load())
+            {
+                for (const auto &selectedFeature : selected)
+                {
+                    if (cancelled->load())
                     {
                         break;
                     }
+                    const QString &layerName = selectedFeature.layer;
+                    const QJsonObject &feature = selectedFeature.object;
                     if (!feature.isEmpty())
                     {
                         const auto properties = feature.value(QStringLiteral("properties")).toObject();
@@ -652,15 +828,15 @@ CityVectorData::Result CityVectorData::load(const QString &path, const QGeoCoord
                         appendFeature(elements, layerName, feature, sequence);
                     }
                 }
-                if (query.lastError().isValid())
-                {
-                    result.error = QStringLiteral("读取全市矢量失败：%1").arg(query.lastError().text());
-                }
             }
-            query.finish();
+            qDebug() << "[TerrainPerformance] city vector read; buildings only:" << buildingsOnly
+                     << "selected:" << selected.size() << "decoded packs:" << mvtReader.decodedTiles - decodedBefore
+                     << "cache hits:" << mvtReader.cacheHits - hitsBefore << "query ms:" << queryMilliseconds
+                     << "decode ms:" << (mvtReader.decodeNanoseconds - decodeBefore) / 1000000.0
+                     << "elapsed ms:" << timer.elapsed();
             for (const auto &layer : layers)
             {
-                qDebug() << "[FullCity] layer:" << layer.name << "features:" << counts.value(QString::fromLatin1(layer.name))
+                qCDebug(cityDataTrace) << "[FullCity] layer:" << layer.name << "features:" << counts.value(QString::fromLatin1(layer.name))
                          << "center:" << center << "span:" << span;
             }
             result.scene.insert(QStringLiteral("elements"), elements);
@@ -682,13 +858,11 @@ CityVectorData::Result CityVectorData::load(const QString &path, const QGeoCoord
                 labels.append(label);
             }
             result.scene.insert(QStringLiteral("labels"), labels);
-            qDebug() << "[FullCity] labels; buildings:" << buildingLabels.size()
+            qCDebug(cityDataTrace) << "[FullCity] labels; buildings:" << buildingLabels.size()
                      << "roads:" << roadLabels.size() << "green:" << greenLabels.size()
                      << "landmarks:" << landmarkLabels.size();
-            db.close();
         }
     }
-    QSqlDatabase::removeDatabase(connection);
     if (!result.error.isEmpty())
     {
         qWarning() << "[FullCity] query failed:" << result.error << "database:" << path;

@@ -5,7 +5,7 @@
 #include <QString>
 
 // 本助手在调用线程内完成一次数据库访问，不跨线程保留连接或查询对象。
-class ACFLyTerrainSceneCache
+class TerrainSceneCache
 {
 public:
     struct Region

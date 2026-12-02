@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ACFLyTerrainSceneCache.h"
+#include "TerrainSceneCache.h"
 #include <QByteArray>
 #include <QGeoCoordinate>
 #include <QJsonObject>
@@ -9,6 +9,7 @@
 #include <QNetworkAccessManager>
 #include <QObject>
 #include <QPointer>
+#include <QPoint>
 #include <QSet>
 #include <QString>
 #include <QTimer>
@@ -19,9 +20,10 @@
 
 class QNetworkReply;
 class QJsonObject;
+struct TerrainRenderData;
 
 // 轻量地物采用真实矢量位置，工作线程生成几何，GUI 和渲染线程只接收不可变快照。
-class ACFLyTerrainScene : public QObject
+class TerrainScene : public QObject
 {
     Q_OBJECT
 
@@ -58,6 +60,11 @@ public:
         bool fullCoverage = false;
         bool flatTerrain = false;
         QSet<QString> retainedTileKeys;
+        // 相机选择使用全球分块的列、行编号；空列表表示当前视野没有可加载地物。
+        bool viewDependent = false;
+        QVector<QPoint> viewTiles;
+        QSet<QString> visibleTileIds;
+        QGeoCoordinate viewFocus;
     };
     enum Layer
     {
@@ -78,6 +85,8 @@ public:
     struct Mesh
     {
         QVector<Vertex> layers[LayerCount];
+        // 城市块在后台转换并拆成有界上传批次，原始顶点继续供拾取和碰撞查询使用。
+        QVector<std::shared_ptr<const TerrainRenderData>> renderLayers[LayerCount];
         // 城市平面分块保留各自的地理原点，拖动时只更新模型变换，不改写顶点。
         QVector<Tile> tiles;
         QJsonArray labels;
@@ -100,16 +109,16 @@ public:
         QString error;
     };
 
-    explicit ACFLyTerrainScene(QObject *parent = nullptr);
-    ~ACFLyTerrainScene() override;
+    explicit TerrainScene(QObject *parent = nullptr);
+    ~TerrainScene() override;
     void request(const Surface &surface, const QUrl &endpoint, bool allowNetwork, bool forceRefresh = false);
     void cancel();
     static QVector<Vertex> aircraft();
 
 signals:
     void statusChanged(const QString &message);
-    void updated(const ACFLyTerrainScene::Mesh &mesh, const QString &message);
-    void completed(const ACFLyTerrainScene::Mesh &mesh, const QString &message);
+    void updated(const TerrainScene::Mesh &mesh, const QString &message);
+    void completed(const TerrainScene::Mesh &mesh, const QString &message);
 
 private:
     struct CityTileCache;
@@ -122,9 +131,9 @@ private:
     {
         Surface surface;
         QUrl endpoint;
-        ACFLyTerrainSceneCache::Region area;
-        ACFLyTerrainSceneCache::Region downloadArea;
-        ACFLyTerrainSceneCache::Region legacyArea;
+        TerrainSceneCache::Region area;
+        TerrainSceneCache::Region downloadArea;
+        TerrainSceneCache::Region legacyArea;
         QString legacyPath;
         QString query;
         QString notice;

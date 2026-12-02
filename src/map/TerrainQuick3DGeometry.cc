@@ -60,6 +60,30 @@ QHash<int, QByteArray> TerrainSceneChunkModel::roleNames() const
 
 void TerrainSceneChunkModel::synchronize(const QVariantList &chunks)
 {
+    if (chunks.size() >= _chunks.size())
+    {
+        qsizetype prefix = 0;
+        while (prefix < _chunks.size() && _chunks[prefix] == chunks[prefix].toMap())
+        {
+            ++prefix;
+        }
+        if (prefix == _chunks.size())
+        {
+            if (prefix == chunks.size())
+            {
+                return;
+            }
+            // 分批上传通常只在尾部追加，直接批量插入，省去全表键索引与逐条行通知。
+            _chunks.reserve(chunks.size());
+            beginInsertRows(QModelIndex(), int(prefix), int(chunks.size() - 1));
+            for (qsizetype row = prefix; row < chunks.size(); ++row)
+            {
+                _chunks.append(chunks[row].toMap());
+            }
+            endInsertRows();
+            return;
+        }
+    }
     QSet<QString> desired;
     for (const QVariant &value : chunks)
     {
@@ -233,36 +257,50 @@ TerrainQuick3DGeometry::TerrainQuick3DGeometry(QObject *owner)
     QObject::setParent(owner);
 }
 
-void TerrainQuick3DGeometry::setVertices(const QVector<ACFLyTerrainScene::Vertex> &vertices, bool lines)
+void TerrainQuick3DGeometry::setVertices(const QVector<TerrainScene::Vertex> &vertices, bool lines)
 {
     const QByteArrayView source(reinterpret_cast<const char *>(vertices.constData()),
-                                vertices.size() * qsizetype(sizeof(ACFLyTerrainScene::Vertex)));
+                                vertices.size() * qsizetype(sizeof(TerrainScene::Vertex)));
     QByteArray fingerprint = QCryptographicHash::hash(source, QCryptographicHash::Sha256);
     fingerprint.append(lines ? 'L' : 'T');
     if (_fingerprint == fingerprint)
     {
         return;
     }
-    _fingerprint = fingerprint;
-    clear();
-    setStride(sizeof(RenderVertex));
-    setPrimitiveType(lines ? PrimitiveType::Lines : PrimitiveType::Triangles);
-    addAttribute(Attribute::PositionSemantic, offsetof(RenderVertex, position), Attribute::F32Type);
-    addAttribute(Attribute::NormalSemantic, offsetof(RenderVertex, normal), Attribute::F32Type);
-    addAttribute(Attribute::ColorSemantic, offsetof(RenderVertex, color), Attribute::F32Type);
+    setPreparedVertices(convertVertices(vertices, lines, 0, vertices.size(), std::move(fingerprint)));
+}
+
+TerrainRenderData TerrainQuick3DGeometry::prepareVertices(const QVector<TerrainScene::Vertex> &vertices,
+                                                         bool lines, qsizetype first, qsizetype count)
+{
+    first = qBound(qsizetype(0), first, vertices.size());
+    count = count < 0 ? vertices.size() - first : qMin(count, vertices.size() - first);
+    const QByteArrayView source(count == 0 ? nullptr : reinterpret_cast<const char *>(vertices.constData() + first),
+                                count * qsizetype(sizeof(TerrainScene::Vertex)));
+    QByteArray fingerprint = QCryptographicHash::hash(source, QCryptographicHash::Sha256);
+    fingerprint.append(lines ? 'L' : 'T');
+    return convertVertices(vertices, lines, first, count, std::move(fingerprint));
+}
+
+TerrainRenderData TerrainQuick3DGeometry::convertVertices(const QVector<TerrainScene::Vertex> &vertices,
+                                                         bool lines, qsizetype first, qsizetype count, QByteArray fingerprint)
+{
+    TerrainRenderData prepared;
+    prepared.lines = lines;
+    prepared.fingerprint = std::move(fingerprint);
     // 当前材质只读取位置、法线和颜色，避免上传未使用的纹理与覆盖字段。
-    QByteArray data(vertices.size() * qsizetype(sizeof(RenderVertex)), Qt::Uninitialized);
+    QByteArray data(count * qsizetype(sizeof(RenderVertex)), Qt::Uninitialized);
     auto *output = reinterpret_cast<RenderVertex *>(data.data());
     QVector3D lower(std::numeric_limits<float>::max(), std::numeric_limits<float>::max(), std::numeric_limits<float>::max());
     QVector3D upper = -lower;
     QVector3D normal(0, 1, 0);
-    for (qsizetype index = 0; index < vertices.size(); ++index)
+    for (qsizetype index = 0; index < count; ++index)
     {
-        if (!lines && index % 3 == 0 && index + 2 < vertices.size())
+        if (!lines && index % 3 == 0 && index + 2 < count)
         {
-            const auto &a = vertices[index];
-            const auto &b = vertices[index + 1];
-            const auto &c = vertices[index + 2];
+            const auto &a = vertices[first + index];
+            const auto &b = vertices[first + index + 1];
+            const auto &c = vertices[first + index + 2];
             normal = QVector3D::crossProduct(QVector3D(b.x - a.x, b.y - a.y, b.z - a.z),
                                              QVector3D(c.x - a.x, c.y - a.y, c.z - a.z)).normalized();
             if (normal.isNull())
@@ -270,7 +308,7 @@ void TerrainQuick3DGeometry::setVertices(const QVector<ACFLyTerrainScene::Vertex
                 normal = QVector3D(0, 1, 0);
             }
         }
-        const auto &sourceVertex = vertices[index];
+        const auto &sourceVertex = vertices[first + index];
         RenderVertex &vertex = output[index];
         vertex.position[0] = canonicalZero(sourceVertex.x);
         vertex.position[1] = canonicalZero(sourceVertex.y);
@@ -290,17 +328,34 @@ void TerrainQuick3DGeometry::setVertices(const QVector<ACFLyTerrainScene::Vertex
             upper[axis] = qMax(upper[axis], vertex.position[axis]);
         }
     }
-    // 每块的包围盒供相机视锥裁剪使用，空网格不携带无穷大的范围。
-    setBounds(vertices.isEmpty() ? QVector3D() : lower, vertices.isEmpty() ? QVector3D() : upper);
-    QByteArray indices;
-    bool shortIndices = false;
-    compactVertices(data, indices, shortIndices, lines);
-    if (!indices.isEmpty())
+    prepared.lower = count == 0 ? QVector3D() : lower;
+    prepared.upper = count == 0 ? QVector3D() : upper;
+    compactVertices(data, prepared.indices, prepared.shortIndices, lines);
+    prepared.vertices = std::move(data);
+    return prepared;
+}
+
+void TerrainQuick3DGeometry::setPreparedVertices(const TerrainRenderData &data)
+{
+    if (_fingerprint == data.fingerprint)
     {
-        addAttribute(Attribute::IndexSemantic, 0, shortIndices ? Attribute::U16Type : Attribute::U32Type);
-        setIndexData(indices);
+        return;
     }
-    setVertexData(data);
+    _fingerprint = data.fingerprint;
+    clear();
+    setStride(sizeof(RenderVertex));
+    setPrimitiveType(data.lines ? PrimitiveType::Lines : PrimitiveType::Triangles);
+    addAttribute(Attribute::PositionSemantic, offsetof(RenderVertex, position), Attribute::F32Type);
+    addAttribute(Attribute::NormalSemantic, offsetof(RenderVertex, normal), Attribute::F32Type);
+    addAttribute(Attribute::ColorSemantic, offsetof(RenderVertex, color), Attribute::F32Type);
+    // 包围盒与缓冲一起提交，空网格不携带无穷大的范围。
+    setBounds(data.lower, data.upper);
+    if (!data.indices.isEmpty())
+    {
+        addAttribute(Attribute::IndexSemantic, 0, data.shortIndices ? Attribute::U16Type : Attribute::U32Type);
+        setIndexData(data.indices);
+    }
+    setVertexData(data.vertices);
     update();
 }
 

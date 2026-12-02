@@ -1,4 +1,4 @@
-#include "ACFLyTerrainSceneCache.h"
+#include "TerrainSceneCache.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -20,11 +20,11 @@ constexpr qint64 MaximumPayloadBytes = 512LL * 1024 * 1024;
 constexpr int MaximumEntries = 4096;
 constexpr double CoordinateTolerance = 0.00000001;
 
-using Region = ACFLyTerrainSceneCache::Region;
+using Region = TerrainSceneCache::Region;
 
 QString message(const char *text)
 {
-    return QCoreApplication::translate("ACFLyTerrainSceneCache", text);
+    return QCoreApplication::translate("TerrainSceneCache", text);
 }
 
 QString databaseError(const QString &operation, const QSqlError &error)
@@ -98,7 +98,7 @@ private:
 class DatabaseSession
 {
 public:
-    DatabaseSession() : _connectionName(QStringLiteral("ACFLyTerrainScene-") + QUuid::createUuid().toString())
+    DatabaseSession() : _connectionName(QStringLiteral("TerrainScene-") + QUuid::createUuid().toString())
     {
     }
 
@@ -123,7 +123,7 @@ public:
 
     bool open(QString &error)
     {
-        const QString path = ACFLyTerrainSceneCache::databasePath();
+        const QString path = TerrainSceneCache::databasePath();
         if (path.isEmpty() || !QDir().mkpath(QFileInfo(path).absolutePath()))
         {
             error = message("无法创建地物数据库目录");
@@ -278,7 +278,7 @@ bool betterCandidate(const Candidate &candidate, const Candidate &best)
 }
 }
 
-QString ACFLyTerrainSceneCache::databasePath()
+QString TerrainSceneCache::databasePath()
 {
     // 独立测试与自定义缓存目录必须同时隔离地物数据库，避免写入日常场景缓存。
     const QString overridePath = qEnvironmentVariable("QUICK3D_MAP_CACHE_ROOT");
@@ -290,7 +290,7 @@ QString ACFLyTerrainSceneCache::databasePath()
     return root.isEmpty() ? QString() : QDir(root).filePath(QStringLiteral("MapCache/terrain-scene.sqlite"));
 }
 
-ACFLyTerrainSceneCache::Lookup ACFLyTerrainSceneCache::read(const Region &requestedRegion, const QGeoCoordinate &center)
+TerrainSceneCache::Lookup TerrainSceneCache::read(const Region &requestedRegion, const QGeoCoordinate &center)
 {
     Lookup result;
     if (!validRegion(requestedRegion) || !center.isValid())
@@ -400,7 +400,7 @@ ACFLyTerrainSceneCache::Lookup ACFLyTerrainSceneCache::read(const Region &reques
     return result;
 }
 
-bool ACFLyTerrainSceneCache::write(const Region &inputRegion, const QByteArray &data, QString *error)
+bool TerrainSceneCache::write(const Region &inputRegion, const QByteArray &data, QString *error)
 {
     QString failure;
     if (error)
@@ -519,7 +519,7 @@ bool ACFLyTerrainSceneCache::write(const Region &inputRegion, const QByteArray &
     return success;
 }
 
-void ACFLyTerrainSceneCache::remove(const QString &key, const QByteArray &expectedData)
+void TerrainSceneCache::remove(const QString &key, const QByteArray &expectedData)
 {
     if (key.isEmpty() || key.size() > 256 || expectedData.isEmpty() || expectedData.size() > MaximumEntryBytes)
     {

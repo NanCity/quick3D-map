@@ -1,8 +1,10 @@
-#include "ACFLyTerrainView.h"
-#include "ACFLyTerrainImagery.h"
+#include "TerrainMapView.h"
+#include "TerrainImagery.h"
 #include <QDebug>
 #include <QMatrix4x4>
 #include <QMap>
+#include <QPainterPath>
+#include <QPolygonF>
 #include <QQuickWindow>
 #include <QSettings>
 #include <QtMath>
@@ -10,6 +12,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utility>
 
 namespace
 {
@@ -20,6 +23,47 @@ constexpr float MotionTimeConstant = 0.08f;
 constexpr float MotionPositionTolerance = 0.01f;
 constexpr float MotionHeadingTolerance = 0.05f;
 constexpr float MotionJumpDistance = 100;
+constexpr double MetersPerDegree = 111319.490793;
+
+QPolygonF groundHull(QVector<QPointF> points)
+{
+    std::sort(points.begin(), points.end(), [](const QPointF &a, const QPointF &b) {
+        return a.x() == b.x() ? a.y() < b.y() : a.x() < b.x();
+    });
+    points.erase(std::unique(points.begin(), points.end()), points.end());
+    if (points.size() < 3)
+    {
+        return QPolygonF();
+    }
+    const auto cross = [](const QPointF &a, const QPointF &b, const QPointF &c) {
+        return (b.x() - a.x()) * (c.y() - a.y()) - (b.y() - a.y()) * (c.x() - a.x());
+    };
+    QPolygonF hull;
+    for (const auto &point : points)
+    {
+        while (hull.size() >= 2 && cross(hull[hull.size() - 2], hull.last(), point) <= 0)
+        {
+            hull.removeLast();
+        }
+        hull.append(point);
+    }
+    const qsizetype lowerSize = hull.size();
+    for (qsizetype index = points.size() - 2; index >= 0; --index)
+    {
+        while (hull.size() > lowerSize && cross(hull[hull.size() - 2], hull.last(), points[index]) <= 0)
+        {
+            hull.removeLast();
+        }
+        hull.append(points[index]);
+    }
+    hull.removeLast();
+    return hull.size() >= 3 ? hull : QPolygonF();
+}
+
+QString cityTileId(const QPoint &tile)
+{
+    return QStringLiteral("%1/%2").arg(tile.y()).arg(tile.x());
+}
 
 float boundedFollowDistance(float distance, float aspect)
 {
@@ -79,14 +123,14 @@ FollowView followView(const QVector3D &target, float heading, float azimuth, flo
 
 }
 
-ACFLyTerrainView::ACFLyTerrainView(QQuickItem *parent) : QQuickItem(parent)
+TerrainMapView::TerrainMapView(QQuickItem *parent) : QQuickItem(parent)
 {
     _terrainGeometry = new TerrainQuick3DGeometry(this);
     _sceneChunkModel = new TerrainSceneChunkModel(this);
     _aircraftGeometry = new TerrainQuick3DGeometry(this);
     _trackGeometry = new TerrainQuick3DGeometry(this);
     _imageryTexture = new TerrainQuick3DTexture(this);
-    _aircraftVertices = ACFLyTerrainScene::aircraft();
+    _aircraftVertices = TerrainScene::aircraft();
     // 机身与四个旋翼只上传一次；动画仅改变旋翼节点，不重建整机顶点。
     QVector<Vertex> body;
     std::array<QVector<Vertex>, 4> rotors;
@@ -121,9 +165,16 @@ ACFLyTerrainView::ACFLyTerrainView(QQuickItem *parent) : QQuickItem(parent)
     _propellerClock.start();
     _presentationTimer.setSingleShot(true);
     _presentationTimer.setTimerType(Qt::PreciseTimer);
-    connect(&_presentationTimer, &QTimer::timeout, this, &ACFLyTerrainView::synchronizePresentation);
-    connect(this, &QQuickItem::widthChanged, this, &ACFLyTerrainView::schedulePresentation);
-    connect(this, &QQuickItem::heightChanged, this, &ACFLyTerrainView::schedulePresentation);
+    connect(&_presentationTimer, &QTimer::timeout, this, &TerrainMapView::synchronizePresentation);
+    connect(this, &QQuickItem::widthChanged, this, &TerrainMapView::schedulePresentation);
+    connect(this, &QQuickItem::heightChanged, this, &TerrainMapView::schedulePresentation);
+    _sceneViewTimer.setSingleShot(true);
+    _sceneViewTimer.setInterval(120);
+    connect(&_sceneViewTimer, &QTimer::timeout, this, &TerrainMapView::updateSceneView);
+    connect(this, &TerrainMapView::cameraChanged, this, &TerrainMapView::scheduleSceneViewUpdate);
+    connect(this, &TerrainMapView::centerChanged, this, &TerrainMapView::scheduleSceneViewUpdate);
+    connect(this, &QQuickItem::widthChanged, this, &TerrainMapView::scheduleSceneViewUpdate);
+    connect(this, &QQuickItem::heightChanged, this, &TerrainMapView::scheduleSceneViewUpdate);
     const QSettings settings;
     bool spanValid = false;
     const double savedSpan = settings.value(QStringLiteral("Map3D/spanMeters"), 8000).toDouble(&spanValid);
@@ -154,20 +205,20 @@ ACFLyTerrainView::ACFLyTerrainView(QQuickItem *parent) : QQuickItem(parent)
             requestImagery();
         }
     });
-    connect(this, &ACFLyTerrainView::cameraChanged, &_imageryReloadTimer, qOverload<>(&QTimer::start));
-    connect(this, &ACFLyTerrainView::centerChanged, &_imageryReloadTimer, qOverload<>(&QTimer::start));
-    connect(&_reloadTimer, &QTimer::timeout, this, &ACFLyTerrainView::requestTerrain);
-    connect(this, &ACFLyTerrainView::cameraChanged, this, &ACFLyTerrainView::schedulePresentation);
-    connect(this, &ACFLyTerrainView::centerChanged, this, &ACFLyTerrainView::schedulePresentation);
+    connect(this, &TerrainMapView::cameraChanged, &_imageryReloadTimer, qOverload<>(&QTimer::start));
+    connect(this, &TerrainMapView::centerChanged, &_imageryReloadTimer, qOverload<>(&QTimer::start));
+    connect(&_reloadTimer, &QTimer::timeout, this, &TerrainMapView::requestTerrain);
+    connect(this, &TerrainMapView::cameraChanged, this, &TerrainMapView::schedulePresentation);
+    connect(this, &TerrainMapView::centerChanged, this, &TerrainMapView::schedulePresentation);
     const auto fitCameraDistance = [this]() {
         setFollowDistance(_followDistance);
     };
     connect(this, &QQuickItem::widthChanged, this, fitCameraDistance);
     connect(this, &QQuickItem::heightChanged, this, fitCameraDistance);
-    connect(this, &ACFLyTerrainView::sceneLayersChanged, this, &ACFLyTerrainView::schedulePresentation);
-    connect(this, &ACFLyTerrainView::vehicleAppearanceChanged, this, &ACFLyTerrainView::schedulePresentation);
-    connect(this, &ACFLyTerrainView::vehicleArmedChanged, this, &ACFLyTerrainView::schedulePresentation);
-    connect(this, &ACFLyTerrainView::vehiclePositionAvailableChanged, this, [this]() {
+    connect(this, &TerrainMapView::sceneLayersChanged, this, &TerrainMapView::schedulePresentation);
+    connect(this, &TerrainMapView::vehicleAppearanceChanged, this, &TerrainMapView::schedulePresentation);
+    connect(this, &TerrainMapView::vehicleArmedChanged, this, &TerrainMapView::schedulePresentation);
+    connect(this, &TerrainMapView::vehiclePositionAvailableChanged, this, [this]() {
         if (!_vehiclePositionAvailable)
         {
             _heightReferenceTimer.stop();
@@ -180,8 +231,8 @@ ACFLyTerrainView::ACFLyTerrainView(QQuickItem *parent) : QQuickItem(parent)
         schedulePresentation();
     });
     _heightReferenceTimer.setSingleShot(true);
-    connect(&_heightReferenceTimer, &QTimer::timeout, this, &ACFLyTerrainView::updateHeightReference);
-    connect(this, &ACFLyTerrainView::vehicleHeightInputsChanged, this, [this]() {
+    connect(&_heightReferenceTimer, &QTimer::timeout, this, &TerrainMapView::updateHeightReference);
+    connect(this, &TerrainMapView::vehicleHeightInputsChanged, this, [this]() {
         // 延后一轮再读取定位、相对高度和停机状态，避免同一遥测包的绑定先后顺序影响参考值。
         if (_vehicleGrounded)
         {
@@ -192,17 +243,17 @@ ACFLyTerrainView::ACFLyTerrainView(QQuickItem *parent) : QQuickItem(parent)
     });
     _sceneSourceUrl = QSettings().value(QStringLiteral("FlightMap3D/sceneSourceUrl"),
                                       QStringLiteral("https://overpass-api.de/api/interpreter")).toUrl();
-    _sceneQuery = new ACFLyTerrainScene(this);
-    connect(_sceneQuery, &ACFLyTerrainScene::statusChanged, this, [this](const QString &message) {
+    _sceneQuery = new TerrainScene(this);
+    connect(_sceneQuery, &TerrainScene::statusChanged, this, [this](const QString &message) {
         _sceneStatus = message;
         emit sceneStatusChanged();
     });
-    connect(_sceneQuery, &ACFLyTerrainScene::updated, this,
-            [this](const ACFLyTerrainScene::Mesh &mesh, const QString &message) {
+    connect(_sceneQuery, &TerrainScene::updated, this,
+            [this](const TerrainScene::Mesh &mesh, const QString &message) {
         adoptSceneMesh(mesh, message, false);
     });
-    connect(_sceneQuery, &ACFLyTerrainScene::completed, this,
-            [this](const ACFLyTerrainScene::Mesh &mesh, const QString &message) {
+    connect(_sceneQuery, &TerrainScene::completed, this,
+            [this](const TerrainScene::Mesh &mesh, const QString &message) {
         adoptSceneMesh(mesh, message, true);
     });
     connect(this, &QQuickItem::windowChanged, this, [this](QQuickWindow *window) {
@@ -214,7 +265,7 @@ ACFLyTerrainView::ACFLyTerrainView(QQuickItem *parent) : QQuickItem(parent)
     synchronizePresentation();
 }
 
-ACFLyTerrainView::~ACFLyTerrainView()
+TerrainMapView::~TerrainMapView()
 {
     _presentationTimer.stop();
     cancelScene();
@@ -222,47 +273,47 @@ ACFLyTerrainView::~ACFLyTerrainView()
     cancelTerrainReload();
 }
 
-QQuick3DGeometry *ACFLyTerrainView::terrainGeometry() const
+QQuick3DGeometry *TerrainMapView::terrainGeometry() const
 {
     return _terrainGeometry;
 }
 
-QQuick3DGeometry *ACFLyTerrainView::aircraftGeometry() const
+QQuick3DGeometry *TerrainMapView::aircraftGeometry() const
 {
     return _aircraftGeometry;
 }
 
-QVariantList ACFLyTerrainView::aircraftRotors() const
+QVariantList TerrainMapView::aircraftRotors() const
 {
     return _aircraftRotors;
 }
 
-QQuick3DGeometry *ACFLyTerrainView::trackGeometry() const
+QQuick3DGeometry *TerrainMapView::trackGeometry() const
 {
     return _trackGeometry;
 }
 
-QQuick3DTextureData *ACFLyTerrainView::imageryTexture() const
+QQuick3DTextureData *TerrainMapView::imageryTexture() const
 {
     return _imageryTexture;
 }
 
-QVariantList ACFLyTerrainView::sceneChunks() const
+QVariantList TerrainMapView::sceneChunks() const
 {
     return _sceneChunks;
 }
 
-QAbstractItemModel *ACFLyTerrainView::sceneChunkModel() const
+QAbstractItemModel *TerrainMapView::sceneChunkModel() const
 {
     return _sceneChunkModel;
 }
 
-QVariantMap ACFLyTerrainView::renderState() const
+QVariantMap TerrainMapView::renderState() const
 {
     return _renderState;
 }
 
-void ACFLyTerrainView::schedulePresentation()
+void TerrainMapView::schedulePresentation()
 {
     // 界面线程合并同一轮属性更新；静止场景不启用常驻刷新，也不等待仿真线程。
     if (_processingEnabled && !_presentationTimer.isActive())
@@ -271,13 +322,20 @@ void ACFLyTerrainView::schedulePresentation()
     }
 }
 
-void ACFLyTerrainView::rebuildSceneChunks()
+void TerrainMapView::rebuildSceneChunks()
 {
+    QElapsedTimer timer;
+    timer.start();
+    _sceneChunksPending = false;
     QHash<QString, TerrainQuick3DGeometry *> geometries;
     QVariantList chunks;
+    // 已显示数量可直接作为下一批容量下界，避免每轮补块重新扩容与重建哈希桶。
+    geometries.reserve(_chunkGeometries.size() + 4);
+    chunks.reserve(_sceneChunks.size() + 4);
     constexpr float ChunkSize = 1000;
     int created = 0;
     int reused = 0;
+    qint64 uploadedBytes = 0;
     if (!_scene.tiles.isEmpty())
     {
         for (const auto &tile : _scene.tiles)
@@ -286,43 +344,57 @@ void ACFLyTerrainView::rebuildSceneChunks()
             // 经度米制尺度随纬度变化；只缩放模型，不重写或重新上传已缓存的顶点。
             const QVector3D scale(std::cos(qDegreesToRadians(_meshCenter.latitude()))
                 / std::cos(qDegreesToRadians(tile.center.latitude())), 1, 1);
-            for (int layer = 0; layer < ACFLyTerrainScene::LayerCount; ++layer)
+            for (int layer = 0; layer < TerrainScene::LayerCount; ++layer)
             {
                 const auto &vertices = tile.mesh->layers[layer];
                 if (vertices.isEmpty())
                 {
                     continue;
                 }
-                const QString key = tile.key + QLatin1Char('/') + QString::number(layer);
-                auto *geometry = _chunkGeometries.value(key, nullptr);
-                if (!geometry)
+                const auto &batches = tile.mesh->renderLayers[layer];
+                for (qsizetype batch = 0; batch < batches.size(); ++batch)
                 {
-                    geometry = new TerrainQuick3DGeometry(this);
-                    geometry->setVertices(vertices, layer == ACFLyTerrainScene::Waterways);
-                    ++created;
+                    const QString key = tile.key + QLatin1Char('/') + QString::number(layer)
+                        + QLatin1Char('/') + QString::number(batch);
+                    auto *geometry = _chunkGeometries.value(key, nullptr);
+                    if (!geometry)
+                    {
+                        // 每轮最多提交四个小网格，并限制界面线程的提交时间和缓冲量。
+                        // 已显示的块仍完整复用；下一轮从最新场景继续，不排队保存过期快照。
+                        if (created > 0 && (created >= 4 || timer.elapsed() >= 4
+                            || uploadedBytes + batches[batch]->vertices.size() + batches[batch]->indices.size() > 2 * 1024 * 1024))
+                        {
+                            _sceneChunksPending = true;
+                            continue;
+                        }
+                        geometry = new TerrainQuick3DGeometry(this);
+                        geometry->setPreparedVertices(*batches[batch]);
+                        uploadedBytes += batches[batch]->vertices.size() + batches[batch]->indices.size();
+                        ++created;
+                    }
+                    else
+                    {
+                        ++reused;
+                    }
+                    geometries.insert(key, geometry);
+                    QVariantMap chunk;
+                    chunk.insert(QStringLiteral("key"), key);
+                    chunk.insert(QStringLiteral("layer"), layer);
+                    chunk.insert(QStringLiteral("geometry"), QVariant::fromValue(static_cast<QQuick3DGeometry *>(geometry)));
+                    chunk.insert(QStringLiteral("position"), QVariant::fromValue(offset));
+                    chunk.insert(QStringLiteral("scale"), QVariant::fromValue(scale));
+                    chunks.append(chunk);
                 }
-                else
-                {
-                    ++reused;
-                }
-                geometries.insert(key, geometry);
-                QVariantMap chunk;
-                chunk.insert(QStringLiteral("key"), key);
-                chunk.insert(QStringLiteral("layer"), layer);
-                chunk.insert(QStringLiteral("geometry"), QVariant::fromValue(static_cast<QQuick3DGeometry *>(geometry)));
-                chunk.insert(QStringLiteral("position"), QVariant::fromValue(offset));
-                chunk.insert(QStringLiteral("scale"), QVariant::fromValue(scale));
-                chunks.append(chunk);
             }
         }
     }
     else
     {
-        for (int layer = 0; layer < ACFLyTerrainScene::LayerCount; ++layer)
+        for (int layer = 0; layer < TerrainScene::LayerCount; ++layer)
         {
             QMap<quint64, QVector<Vertex>> groups;
             const auto &vertices = _scene.layers[layer];
-            const bool lines = layer == ACFLyTerrainScene::Waterways;
+            const bool lines = layer == TerrainScene::Waterways;
             const qsizetype primitiveSize = lines ? 2 : 3;
             for (qsizetype index = 0; index + primitiveSize <= vertices.size(); index += primitiveSize)
             {
@@ -398,10 +470,11 @@ void ACFLyTerrainView::rebuildSceneChunks()
             iterator.value()->deleteLater();
         }
     }
-    qDebug() << "[TerrainQuick3D] scene chunks:" << chunks.size() << "created:" << created << "reused:" << reused;
+    qDebug() << "[TerrainQuick3D] scene chunks:" << chunks.size() << "created:" << created << "reused:" << reused
+             << "submit ms:" << timer.elapsed() << "upload bytes:" << uploadedBytes << "pending:" << _sceneChunksPending;
 }
 
-void ACFLyTerrainView::rebuildTrackGeometry()
+void TerrainMapView::rebuildTrackGeometry()
 {
     QVector<Vertex> vertices;
     for (const QVariant &segment : _flightPath)
@@ -419,7 +492,7 @@ void ACFLyTerrainView::rebuildTrackGeometry()
             }
             // 航迹沿记录高度绘制，只在贴地时留出间隙，不能整体高于飞机半米。
             const QVector3D point = localPosition(coordinate,
-                qMax(ground + ACFLyTerrainScene::VehicleGroundClearance, coordinate.altitude()));
+                qMax(ground + TerrainScene::VehicleGroundClearance, coordinate.altitude()));
             Vertex vertex;
             vertex.x = point.x();
             vertex.y = point.y();
@@ -439,7 +512,7 @@ void ACFLyTerrainView::rebuildTrackGeometry()
     _trackGeometry->setVertices(vertices, true);
 }
 
-bool ACFLyTerrainView::updateVehicleMotion(bool showAircraft, const QVector3D &position, float heading)
+bool TerrainMapView::updateVehicleMotion(bool showAircraft, const QVector3D &position, float heading)
 {
     const qint64 elapsed = _motionClock.isValid() ? _motionClock.nsecsElapsed() : 0;
     _motionClock.start();
@@ -479,7 +552,7 @@ bool ACFLyTerrainView::updateVehicleMotion(bool showAircraft, const QVector3D &p
     return _motionPending;
 }
 
-void ACFLyTerrainView::synchronizePresentation()
+void TerrainMapView::synchronizePresentation()
 {
     const bool meshChanged = _presentedMeshRevision != _meshRevision;
     if (meshChanged)
@@ -489,7 +562,7 @@ void ACFLyTerrainView::synchronizePresentation()
         _motionReady = false;
     }
     const bool sceneChanged = _presentedSceneRevision != _sceneRevision;
-    if (sceneChanged || (meshChanged && !_scene.tiles.isEmpty()))
+    if (sceneChanged || _sceneChunksPending || (meshChanged && !_scene.tiles.isEmpty()))
     {
         rebuildSceneChunks();
         _presentedSceneRevision = _sceneRevision;
@@ -534,6 +607,14 @@ void ACFLyTerrainView::synchronizePresentation()
     const float verticalExtent = float(qMax(std::abs(_minimumAltitude - _baseAltitude), std::abs(_maximumAltitude - _baseAltitude)));
     const float farPlane = qMax(2000.0f, reach + float(_terrainReady ? _meshSpanMeters : _spanMeters) * 2
                                + std::abs(target.y()) + verticalExtent + 1500);
+    // 地面显示覆盖整个视锥，以相机水平位置为中心，避免斜视或平移时露出有限平板的方形边缘。
+    // 远裁面四角到相机的距离大于 clipFar；同时计入宽高比，保证宽屏视口也被覆盖。
+    const float halfViewTangent = std::tan(qDegreesToRadians(FollowFieldOfView * 0.5f));
+    const float groundRadius = farPlane * std::sqrt(1 + halfViewTangent * halfViewTangent * (1 + aspect * aspect));
+    const QVector3D groundExtent = _terrainGeometry->boundsMax() - _terrainGeometry->boundsMin();
+    const QVector3D groundPosition(view.eye.x(), 0, view.eye.z());
+    const QVector3D groundScale(qMax(1.0f, 2 * groundRadius / qMax(1.0f, groundExtent.x())), 1,
+                                qMax(1.0f, 2 * groundRadius / qMax(1.0f, groundExtent.z())));
     QMatrix4x4 camera;
     camera.lookAt(view.eye, view.eye + view.forward, view.up);
     const QQuaternion cameraRotation = QQuaternion::fromRotationMatrix(camera.inverted().toGenericMatrix<3, 3>());
@@ -562,7 +643,7 @@ void ACFLyTerrainView::synchronizePresentation()
             const double ground = surface.altitudeAtLocal(point.x(), point.z());
             if (std::isfinite(ground))
             {
-                lift = qMax(lift, float(ground - _baseAltitude + ACFLyTerrainScene::VehicleGroundClearance) - point.y());
+                lift = qMax(lift, float(ground - _baseAltitude + TerrainScene::VehicleGroundClearance) - point.y());
             }
         }
     }
@@ -581,6 +662,8 @@ void ACFLyTerrainView::synchronizePresentation()
     // 远景同步扩大近裁面，减少贴地水域与 DEM 的深度量化冲突，近距离仍保留机模。
     state.insert(QStringLiteral("clipNear"), qMax(0.1f, reach / 100));
     state.insert(QStringLiteral("clipFar"), farPlane);
+    state.insert(QStringLiteral("groundPosition"), QVariant::fromValue(groundPosition));
+    state.insert(QStringLiteral("groundScale"), QVariant::fromValue(groundScale));
     state.insert(QStringLiteral("fieldOfView"), FollowFieldOfView);
     state.insert(QStringLiteral("aircraftVisible"), showAircraft);
     state.insert(QStringLiteral("trackVisible"), !_trackGeometry->vertexData().isEmpty());
@@ -592,20 +675,27 @@ void ACFLyTerrainView::synchronizePresentation()
     state.insert(QStringLiteral("imageryAvailable"), _imageryEnabled && imageryReady());
     if (_renderState != state)
     {
+        const bool viewChanged = _renderState.value(QStringLiteral("cameraPosition")) != state.value(QStringLiteral("cameraPosition"))
+            || _renderState.value(QStringLiteral("cameraRotation")) != state.value(QStringLiteral("cameraRotation"));
         _renderState = state;
         emit renderStateChanged();
+        if (viewChanged || meshChanged)
+        {
+            // 跟随飞行器的平滑运动同样会移动相机，不能只监听手动操作的 cameraChanged。
+            scheduleSceneViewUpdate();
+        }
     }
-    if (_processingEnabled && (motionPending || propellersSpinning))
+    if (_processingEnabled && (motionPending || propellersSpinning || _sceneChunksPending))
     {
         _presentationTimer.start(16);
     }
 }
 
-QGeoCoordinate ACFLyTerrainView::center() const
+QGeoCoordinate TerrainMapView::center() const
 {
     return _center;
 }
-void ACFLyTerrainView::setCenter(const QGeoCoordinate &center)
+void TerrainMapView::setCenter(const QGeoCoordinate &center)
 {
     const QGeoCoordinate horizontalCenter(center.latitude(), center.longitude());
     if (_center == horizontalCenter)
@@ -626,15 +716,15 @@ void ACFLyTerrainView::setCenter(const QGeoCoordinate &center)
         ensureTerrainCoverage();
     }
 }
-QGeoCoordinate ACFLyTerrainView::focusCoordinate() const
+QGeoCoordinate TerrainMapView::focusCoordinate() const
 {
     return _focusCoordinate;
 }
-QVariantList ACFLyTerrainView::flightPath() const
+QVariantList TerrainMapView::flightPath() const
 {
     return _flightPath;
 }
-void ACFLyTerrainView::setFlightPath(const QVariantList &segments)
+void TerrainMapView::setFlightPath(const QVariantList &segments)
 {
     if (_flightPath == segments)
     {
@@ -645,7 +735,7 @@ void ACFLyTerrainView::setFlightPath(const QVariantList &segments)
     emit flightPathChanged();
     schedulePresentation();
 }
-void ACFLyTerrainView::setFocusCoordinate(const QGeoCoordinate &coordinate)
+void TerrainMapView::setFocusCoordinate(const QGeoCoordinate &coordinate)
 {
     // 定位丢失时保留最后的相机目标；海拔变化只更新相机，不重新查询整片高程。
     if (!coordinate.isValid() || _focusCoordinate == coordinate)
@@ -661,11 +751,11 @@ void ACFLyTerrainView::setFocusCoordinate(const QGeoCoordinate &coordinate)
     emit vehicleHeightStatusChanged();
     schedulePresentation();
 }
-bool ACFLyTerrainView::processingEnabled() const
+bool TerrainMapView::processingEnabled() const
 {
     return _processingEnabled;
 }
-void ACFLyTerrainView::setProcessingEnabled(bool enabled)
+void TerrainMapView::setProcessingEnabled(bool enabled)
 {
     if (_processingEnabled == enabled)
     {
@@ -713,11 +803,11 @@ void ACFLyTerrainView::setProcessingEnabled(bool enabled)
         emit statusChanged();
     }
 }
-double ACFLyTerrainView::spanMeters() const
+double TerrainMapView::spanMeters() const
 {
     return _spanMeters;
 }
-void ACFLyTerrainView::setSpanMeters(double span)
+void TerrainMapView::setSpanMeters(double span)
 {
     if (!std::isfinite(span))
     {
@@ -733,11 +823,11 @@ void ACFLyTerrainView::setSpanMeters(double span)
     emit spanMetersChanged();
     reload();
 }
-int ACFLyTerrainView::gridSize() const
+int TerrainMapView::gridSize() const
 {
     return _gridSize;
 }
-void ACFLyTerrainView::setGridSize(int size)
+void TerrainMapView::setGridSize(int size)
 {
     if ((size != 33 && size != 65 && size != 129) || size == _gridSize)
     {
@@ -748,12 +838,12 @@ void ACFLyTerrainView::setGridSize(int size)
     emit qualityChanged();
     reload();
 }
-int ACFLyTerrainView::renderQuality() const
+int TerrainMapView::renderQuality() const
 {
     return _renderQuality;
 }
 
-void ACFLyTerrainView::setRenderQuality(int quality)
+void TerrainMapView::setRenderQuality(int quality)
 {
     quality = qBound(0, quality, 2);
     if (_renderQuality == quality)
@@ -766,11 +856,11 @@ void ACFLyTerrainView::setRenderQuality(int quality)
     emit renderQualityChanged();
 }
 
-int ACFLyTerrainView::imageryQuality() const
+int TerrainMapView::imageryQuality() const
 {
     return _imageryQuality;
 }
-void ACFLyTerrainView::setImageryQuality(int quality)
+void TerrainMapView::setImageryQuality(int quality)
 {
     quality = qBound(0, quality, 2);
     if (_imageryQuality == quality)
@@ -782,11 +872,11 @@ void ACFLyTerrainView::setImageryQuality(int quality)
     emit qualityChanged();
     requestImagery();
 }
-bool ACFLyTerrainView::detailedImagery() const
+bool TerrainMapView::detailedImagery() const
 {
     return _detailedImagery;
 }
-void ACFLyTerrainView::setDetailedImagery(bool enabled)
+void TerrainMapView::setDetailedImagery(bool enabled)
 {
     if (_detailedImagery == enabled)
     {
@@ -797,11 +887,11 @@ void ACFLyTerrainView::setDetailedImagery(bool enabled)
     emit qualityChanged();
     requestImagery();
 }
-bool ACFLyTerrainView::fullSceneCoverage() const
+bool TerrainMapView::fullSceneCoverage() const
 {
     return _fullSceneCoverage;
 }
-void ACFLyTerrainView::setFullSceneCoverage(bool enabled)
+void TerrainMapView::setFullSceneCoverage(bool enabled)
 {
     if (_fullSceneCoverage == enabled)
     {
@@ -812,11 +902,11 @@ void ACFLyTerrainView::setFullSceneCoverage(bool enabled)
     emit qualityChanged();
     requestScene();
 }
-QString ACFLyTerrainView::meshDescription() const
+QString TerrainMapView::meshDescription() const
 {
     return _terrainReady ? tr("全国无高程地图 · 地面 2 个三角形 · 贴地采样 %1 × %1").arg(_meshGridSize) : QString();
 }
-void ACFLyTerrainView::setLocalBuildings(const QJsonObject &geojson)
+void TerrainMapView::setLocalBuildings(const QJsonObject &geojson)
 {
     if (_localBuildings == geojson)
     {
@@ -827,7 +917,7 @@ void ACFLyTerrainView::setLocalBuildings(const QJsonObject &geojson)
     clearScene();
     requestScene();
 }
-void ACFLyTerrainView::setLocalVegetation(const QJsonObject &geojson)
+void TerrainMapView::setLocalVegetation(const QJsonObject &geojson)
 {
     if (_localVegetation == geojson)
     {
@@ -838,13 +928,13 @@ void ACFLyTerrainView::setLocalVegetation(const QJsonObject &geojson)
     clearScene();
     requestScene();
 }
-void ACFLyTerrainView::setOfflineScene(const QJsonObject &scene)
+void TerrainMapView::setOfflineScene(const QJsonObject &scene)
 {
     _offlineScene = scene;
     clearScene();
     requestScene();
 }
-void ACFLyTerrainView::setCityDatabase(const QString &path)
+void TerrainMapView::setCityDatabase(const QString &path)
 {
     if (_cityDatabase == path)
     {
@@ -862,35 +952,35 @@ void ACFLyTerrainView::setCityDatabase(const QString &path)
     }
     requestScene();
 }
-bool ACFLyTerrainView::loading() const
+bool TerrainMapView::loading() const
 {
     return _loading;
 }
-bool ACFLyTerrainView::terrainReady() const
+bool TerrainMapView::terrainReady() const
 {
     return _terrainReady;
 }
-bool ACFLyTerrainView::flatTerrain() const
+bool TerrainMapView::flatTerrain() const
 {
     return true;
 }
-QString ACFLyTerrainView::errorText() const
+QString TerrainMapView::errorText() const
 {
     return _errorText;
 }
-double ACFLyTerrainView::minimumAltitude() const
+double TerrainMapView::minimumAltitude() const
 {
     return _minimumAltitude;
 }
-double ACFLyTerrainView::maximumAltitude() const
+double TerrainMapView::maximumAltitude() const
 {
     return _maximumAltitude;
 }
-bool ACFLyTerrainView::imageryEnabled() const
+bool TerrainMapView::imageryEnabled() const
 {
     return _imageryEnabled;
 }
-void ACFLyTerrainView::setImageryEnabled(bool enabled)
+void TerrainMapView::setImageryEnabled(bool enabled)
 {
     if (_imageryEnabled == enabled)
     {
@@ -910,11 +1000,11 @@ void ACFLyTerrainView::setImageryEnabled(bool enabled)
     }
     schedulePresentation();
 }
-QString ACFLyTerrainView::imageryMapType() const
+QString TerrainMapView::imageryMapType() const
 {
     return _imageryMapType;
 }
-void ACFLyTerrainView::setImageryMapType(const QString &mapType)
+void TerrainMapView::setImageryMapType(const QString &mapType)
 {
     if (_imageryMapType == mapType)
     {
@@ -930,19 +1020,19 @@ void ACFLyTerrainView::setImageryMapType(const QString &mapType)
     requestImagery();
     schedulePresentation();
 }
-bool ACFLyTerrainView::imageryLoading() const
+bool TerrainMapView::imageryLoading() const
 {
     return _imageryLoading;
 }
-bool ACFLyTerrainView::imageryReady() const
+bool TerrainMapView::imageryReady() const
 {
     return !_imageryImage.isNull();
 }
-QString ACFLyTerrainView::imageryStatus() const
+QString TerrainMapView::imageryStatus() const
 {
     return _imageryStatus;
 }
-void ACFLyTerrainView::cancelImagery()
+void TerrainMapView::cancelImagery()
 {
     ++_imageryRequestRevision;
     if (_imageryQuery)
@@ -954,7 +1044,7 @@ void ACFLyTerrainView::cancelImagery()
     }
     _imageryLoading = false;
 }
-void ACFLyTerrainView::requestImagery(bool reuseCurrentRequest)
+void TerrainMapView::requestImagery(bool reuseCurrentRequest)
 {
     // 平面网格同步生成，影像只使用已经提交的网格范围。
     const double terrainSpan = _meshSpanMeters;
@@ -979,15 +1069,15 @@ void ACFLyTerrainView::requestImagery(bool reuseCurrentRequest)
     _imageryLoading = true;
     _imageryStatus = tr("正在加载卫星影像…");
     emit imageryStatusChanged();
-    _imageryQuery = new ACFLyTerrainImagery(this);
-    connect(_imageryQuery.data(), &ACFLyTerrainImagery::progress, this, [this, revision](int done, int total) {
+    _imageryQuery = new TerrainImagery(this);
+    connect(_imageryQuery.data(), &TerrainImagery::progress, this, [this, revision](int done, int total) {
         if (revision == _imageryRequestRevision)
         {
             _imageryStatus = tr("卫星影像 %1/%2").arg(done).arg(total);
             emit imageryStatusChanged();
         }
     });
-    connect(_imageryQuery.data(), &ACFLyTerrainImagery::completed, this,
+    connect(_imageryQuery.data(), &TerrainImagery::completed, this,
             [this, revision](const QImage &image, const QRectF &bounds, int available, int total) {
         if (revision != _imageryRequestRevision || !_processingEnabled || !_imageryEnabled)
         {
@@ -1016,24 +1106,24 @@ void ACFLyTerrainView::requestImagery(bool reuseCurrentRequest)
     _detailSpan = imageSpan;
     _imageryQuery->request(_detailCenter, _detailSpan, _imageryMapType, _imageryQuality);
 }
-QVector4D ACFLyTerrainView::imageryTransform() const
+QVector4D TerrainMapView::imageryTransform() const
 {
     if (_imageryBounds.isEmpty() || !_meshCenter.isValid())
     {
         return QVector4D();
     }
-    QPointF origin = ACFLyTerrainImagery::project(_meshCenter);
+    QPointF origin = TerrainImagery::project(_meshCenter);
     // 图集可跨越 ±180°，将地形原点移到图集所在的同一个世界周期。
     origin.rx() += std::round(_imageryBounds.center().x() - origin.x());
     return QVector4D((origin.x() - _imageryBounds.left()) / _imageryBounds.width(),
                      (origin.y() - _imageryBounds.top()) / _imageryBounds.height(),
                      1 / _imageryBounds.width(), 1 / _imageryBounds.height());
 }
-bool ACFLyTerrainView::sceneEnabled() const
+bool TerrainMapView::sceneEnabled() const
 {
     return _sceneEnabled;
 }
-void ACFLyTerrainView::setSceneEnabled(bool enabled)
+void TerrainMapView::setSceneEnabled(bool enabled)
 {
     if (_sceneEnabled == enabled)
     {
@@ -1053,27 +1143,27 @@ void ACFLyTerrainView::setSceneEnabled(bool enabled)
     }
     schedulePresentation();
 }
-bool ACFLyTerrainView::sceneLoading() const
+bool TerrainMapView::sceneLoading() const
 {
     return _sceneLoading;
 }
-QString ACFLyTerrainView::sceneStatus() const
+QString TerrainMapView::sceneStatus() const
 {
     return _sceneStatus;
 }
-QString ACFLyTerrainView::sceneDetails() const
+QString TerrainMapView::sceneDetails() const
 {
     return _sceneDetails;
 }
-QVariantList ACFLyTerrainView::sceneLabels() const
+QVariantList TerrainMapView::sceneLabels() const
 {
     return _scene.labels.toVariantList();
 }
-QUrl ACFLyTerrainView::sceneSourceUrl() const
+QUrl TerrainMapView::sceneSourceUrl() const
 {
     return _sceneSourceUrl;
 }
-void ACFLyTerrainView::setSceneSourceUrl(const QUrl &url)
+void TerrainMapView::setSceneSourceUrl(const QUrl &url)
 {
     if (_sceneSourceUrl == url)
     {
@@ -1094,8 +1184,10 @@ void ACFLyTerrainView::setSceneSourceUrl(const QUrl &url)
     emit sceneSourceUrlChanged();
     requestScene();
 }
-void ACFLyTerrainView::cancelScene()
+void TerrainMapView::cancelScene()
 {
+    _sceneViewTimer.stop();
+    _sceneViewPending = false;
     if (_sceneLoading)
     {
         // 隐藏页面或再次拖动会取消补块，恢复时即使旧分块仍可见也必须补完缺失区域。
@@ -1108,7 +1200,7 @@ void ACFLyTerrainView::cancelScene()
     _sceneLoading = false;
 }
 
-void ACFLyTerrainView::adoptSceneMesh(const ACFLyTerrainScene::Mesh &mesh, const QString &message, bool complete)
+void TerrainMapView::adoptSceneMesh(const TerrainScene::Mesh &mesh, const QString &message, bool complete)
 {
     _sceneLoading = !complete;
     _sceneReloadPending = !complete || !mesh.valid;
@@ -1149,13 +1241,20 @@ void ACFLyTerrainView::adoptSceneMesh(const ACFLyTerrainScene::Mesh &mesh, const
     }
     emit sceneStatusChanged();
     schedulePresentation();
+    if (complete && _sceneViewPending)
+    {
+        scheduleSceneViewUpdate();
+    }
 }
-void ACFLyTerrainView::clearScene()
+void TerrainMapView::clearScene()
 {
+    _cityViewRequested = false;
+    _requestedCityTiles.clear();
+    _requestedVisibleCityTiles.clear();
     _sceneReloadPending = true;
     _sceneMemoryCache = CachedScene();
     const bool hadLabels = !_scene.labels.isEmpty();
-    _scene = ACFLyTerrainScene::Mesh();
+    _scene = TerrainScene::Mesh();
     ++_sceneRevision;
     if (hadLabels)
     {
@@ -1168,7 +1267,191 @@ void ACFLyTerrainView::clearScene()
     _presentedSceneRevision = _sceneRevision;
     schedulePresentation();
 }
-void ACFLyTerrainView::requestScene(bool allowNetwork, bool forceRefresh, bool useMemoryCache)
+
+void TerrainMapView::configureSceneView(TerrainScene::Surface &surface) const
+{
+    if (_cityDatabase.isEmpty() || !_offlineScene.isEmpty() || !_terrainReady
+        || width() <= 0 || height() <= 0 || !surface.center.isValid())
+    {
+        return;
+    }
+    surface.viewDependent = true;
+    const float aspect = float(width() / height());
+    const bool following = _followVehicle && _vehiclePositionAvailable && _focusCoordinate.isValid();
+    const bool smoothed = following && _motionReady && _presentedMeshRevision == _meshRevision;
+    const QVector3D target = smoothed ? _displayVehiclePosition : displayViewCenter();
+    const float heading = smoothed ? _displayHeading
+        : (std::isfinite(_vehicleHeading) ? std::remainder(_vehicleHeading, 360.0f) : 0);
+    const float azimuth = std::isfinite(_azimuth) ? std::remainder(_azimuth, 360.0f) : 0;
+    const float elevation = std::isfinite(_elevation) ? qBound(-85.0f, _elevation, 85.0f) : 0;
+    const float distance = boundedFollowDistance(_followDistance, aspect);
+    const FollowView view = followView(target, following ? heading : 0, azimuth, elevation, distance, following);
+    const QVector3D right = QVector3D::crossProduct(view.forward, view.up).normalized();
+    const float tangent = std::tan(qDegreesToRadians(FollowFieldOfView * 0.5f));
+    // 视野随缩放自动扩展，但限制最远加载距离，避免近水平视线把任务扩展到地平线之外。
+    const float loadRadius = qBound(2000.0f, qMax(float(_spanMeters * 0.5), distance * 2.5f), 20000.0f);
+    const float farDepth = loadRadius / std::sqrt(1 + tangent * tangent * (1 + aspect * aspect));
+    const float nearDepth = qMax(0.1f, (view.eye - target).length() / 100);
+    if (nearDepth >= farDepth)
+    {
+        return;
+    }
+    std::array<QVector3D, 8> corners;
+    for (int depth = 0; depth < 2; ++depth)
+    {
+        const float range = depth == 0 ? nearDepth : farDepth;
+        for (int y = 0; y < 2; ++y)
+        {
+            for (int x = 0; x < 2; ++x)
+            {
+                corners[depth * 4 + y * 2 + x] = view.eye + view.forward * range
+                    + right * ((x * 2 - 1) * range * tangent * aspect)
+                    + view.up * ((y * 2 - 1) * range * tangent);
+            }
+        }
+    }
+    // 将视锥裁到地面至 1000 m 建筑高度带，保留屋顶可见而地基在屏幕外的分块。
+    // 同时检查十二条棱与两个水平面的交点，天空射线和地平线附近不需要除以近零斜率。
+    const float groundY = float(-_baseAltitude);
+    const float roofY = groundY + 1000;
+    QVector<QPointF> points;
+    for (const auto &corner : corners)
+    {
+        if (corner.y() >= groundY && corner.y() <= roofY)
+        {
+            points.append(QPointF(corner.x(), corner.z()));
+        }
+    }
+    for (int first = 0; first < 8; ++first)
+    {
+        for (int axis = 0; axis < 3; ++axis)
+        {
+            const int second = first ^ (1 << axis);
+            if (second <= first)
+            {
+                continue;
+            }
+            const QVector3D delta = corners[second] - corners[first];
+            if (std::abs(delta.y()) < 0.00001f)
+            {
+                continue;
+            }
+            for (int plane = 0; plane < 2; ++plane)
+            {
+                const float height = plane == 0 ? groundY : roofY;
+                const float fraction = (height - corners[first].y()) / delta.y();
+                if (fraction >= 0 && fraction <= 1)
+                {
+                    const QVector3D point = corners[first] + delta * fraction;
+                    points.append(QPointF(point.x(), point.z()));
+                }
+            }
+        }
+    }
+    const QPolygonF footprint = groundHull(std::move(points));
+    if (footprint.isEmpty())
+    {
+        return;
+    }
+    QPainterPath visible;
+    visible.addPolygon(footprint);
+    visible.closeSubpath();
+    constexpr double TileSpan = TerrainScene::CityTileSpanMeters;
+    constexpr double Margin = TileSpan * 0.25;
+    const QRectF bounds = footprint.boundingRect().adjusted(-Margin, -Margin, Margin, Margin);
+    const double longitudeScale = MetersPerDegree * std::cos(qDegreesToRadians(surface.center.latitude()));
+    const double latitudeStep = TileSpan / MetersPerDegree;
+    const int firstRow = int(std::floor(qMax(-80.0, surface.center.latitude() - bounds.bottom() / MetersPerDegree) / latitudeStep));
+    const int lastRow = int(std::floor(qMin(80.0, surface.center.latitude() - bounds.top() / MetersPerDegree) / latitudeStep));
+    for (int row = firstRow; row <= lastRow; ++row)
+    {
+        const double latitude = (row + 0.5) * latitudeStep;
+        const double longitudeStep = latitudeStep / std::cos(qDegreesToRadians(latitude));
+        const double west = qMax(-180.0, surface.center.longitude() + bounds.left() / longitudeScale);
+        const double east = qMin(180.0, surface.center.longitude() + bounds.right() / longitudeScale);
+        const int firstColumn = int(std::floor((west + 180) / longitudeStep));
+        const int lastColumn = int(std::floor((east + 180) / longitudeStep));
+        for (int column = firstColumn; column <= lastColumn; ++column)
+        {
+            const double longitude = -180 + (column + 0.5) * longitudeStep;
+            const double x = (longitude - surface.center.longitude()) * longitudeScale;
+            const double z = (surface.center.latitude() - latitude) * MetersPerDegree;
+            const double halfWidth = longitudeStep * longitudeScale * 0.5;
+            const QRectF tile(x - halfWidth, z - TileSpan * 0.5, halfWidth * 2, TileSpan);
+            const bool inView = visible.intersects(tile);
+            if (inView || visible.intersects(tile.adjusted(-Margin, -Margin, Margin, Margin)))
+            {
+                const QPoint coordinate(column, row);
+                surface.viewTiles.append(coordinate);
+                if (inView)
+                {
+                    surface.visibleTileIds.insert(cityTileId(coordinate));
+                }
+            }
+        }
+    }
+    const float focusDepth = view.forward.y() < -0.0001f
+        ? qBound(nearDepth, (groundY - view.eye.y()) / view.forward.y(), farDepth) : farDepth * 0.5f;
+    const QVector3D focus = view.eye + view.forward * focusDepth;
+    surface.viewFocus = QGeoCoordinate(qBound(-80.0, surface.center.latitude() - focus.z() / MetersPerDegree, 80.0),
+        std::remainder(surface.center.longitude() + focus.x() / longitudeScale, 360.0));
+}
+
+void TerrainMapView::scheduleSceneViewUpdate()
+{
+    // 节流而非不断重启定时器，持续拖动时也能补块；静止后不保持常驻轮询。
+    if (_processingEnabled && _sceneEnabled && _terrainReady && !_cityDatabase.isEmpty() && _offlineScene.isEmpty()
+        && !_sceneViewTimer.isActive())
+    {
+        _sceneViewTimer.start(120);
+    }
+}
+
+void TerrainMapView::updateSceneView()
+{
+    if (!_processingEnabled || !_sceneEnabled || !_terrainReady || _renderFailed || _loading || _reloadTimer.isActive()
+        || _cityDatabase.isEmpty() || !_offlineScene.isEmpty())
+    {
+        return;
+    }
+    TerrainScene::Surface surface;
+    surface.center = _meshCenter;
+    configureSceneView(surface);
+    if (!surface.viewDependent)
+    {
+        return;
+    }
+    QSet<QString> desired;
+    for (const auto &tile : surface.viewTiles)
+    {
+        desired.insert(cityTileId(tile));
+    }
+    _sceneViewPending = !_cityViewRequested || desired != _requestedCityTiles
+        || surface.visibleTileIds != _requestedVisibleCityTiles;
+    if (!_sceneViewPending)
+    {
+        return;
+    }
+    if (_sceneLoading)
+    {
+        QSet<QString> shared = surface.visibleTileIds;
+        shared.intersect(_requestedVisibleCityTiles);
+        if (!shared.isEmpty() && shared.size() * 2 >= surface.visibleTileIds.size())
+        {
+            // 视野大部分重叠时让已有任务完成，避免连续操作一直取消中心建筑预览。
+            return;
+        }
+        const qint64 elapsed = _sceneViewRequestClock.isValid() ? _sceneViewRequestClock.elapsed() : 500;
+        if (elapsed < 500)
+        {
+            _sceneViewTimer.start(int(500 - elapsed));
+            return;
+        }
+    }
+    requestScene();
+}
+
+void TerrainMapView::requestScene(bool allowNetwork, bool forceRefresh, bool useMemoryCache)
 {
     cancelScene();
     if (!useMemoryCache)
@@ -1192,8 +1475,27 @@ void ACFLyTerrainView::requestScene(bool allowNetwork, bool forceRefresh, bool u
         emit sceneStatusChanged();
         return;
     }
+    TerrainScene::Surface surface;
+    surface.center = _meshCenter;
+    surface.span = _meshSpanMeters;
+    surface.baseAltitude = _baseAltitude;
+    surface.gridSize = _meshGridSize;
+    surface.heights = _meshHeights;
+    surface.localBuildings = _localBuildings;
+    surface.localVegetation = _localVegetation;
+    surface.offlineScene = _offlineScene;
+    surface.cityDatabase = _cityDatabase;
+    surface.flatTerrain = flatTerrain();
+    configureSceneView(surface);
+    QSet<QString> requestedTiles;
+    for (const auto &tile : surface.viewTiles)
+    {
+        requestedTiles.insert(cityTileId(tile));
+    }
+    const bool sameView = !surface.viewDependent || (_cityViewRequested && requestedTiles == _requestedCityTiles
+        && surface.visibleTileIds == _requestedVisibleCityTiles);
     const auto &cached = _sceneMemoryCache;
-    if (useMemoryCache && cached.mesh.valid && !_sceneReloadPending)
+    if (useMemoryCache && cached.mesh.valid && !_sceneReloadPending && sameView)
     {
         const bool labelsChanged = _scene.labels != cached.mesh.labels;
         _scene = cached.mesh;
@@ -1210,17 +1512,6 @@ void ACFLyTerrainView::requestScene(bool allowNetwork, bool forceRefresh, bool u
         schedulePresentation();
         return;
     }
-    ACFLyTerrainScene::Surface surface;
-    surface.center = _meshCenter;
-    surface.span = _meshSpanMeters;
-    surface.baseAltitude = _baseAltitude;
-    surface.gridSize = _meshGridSize;
-    surface.heights = _meshHeights;
-    surface.localBuildings = _localBuildings;
-    surface.localVegetation = _localVegetation;
-    surface.offlineScene = _offlineScene;
-    surface.cityDatabase = _cityDatabase;
-    surface.flatTerrain = flatTerrain();
     for (const auto &tile : _scene.tiles)
     {
         surface.retainedTileKeys.insert(tile.key);
@@ -1232,28 +1523,38 @@ void ACFLyTerrainView::requestScene(bool allowNetwork, bool forceRefresh, bool u
         surface.localVegetation = QJsonObject();
     }
     surface.fullCoverage = _fullSceneCoverage;
+    _cityViewRequested = surface.viewDependent;
+    _requestedCityTiles = requestedTiles;
+    _requestedVisibleCityTiles = surface.visibleTileIds;
+    _sceneViewRequestClock.start();
+    if (surface.viewDependent)
+    {
+        qDebug() << "[TerrainPerformance] camera city request; visible tiles:" << surface.visibleTileIds.size()
+                 << "prefetch tiles:" << surface.viewTiles.size() - surface.visibleTileIds.size()
+                 << "focus:" << surface.viewFocus;
+    }
     _sceneLoading = true;
     _sceneReloadPending = true;
     emit sceneStatusChanged();
     _sceneQuery->request(surface, _sceneSourceUrl, allowNetwork, forceRefresh);
 }
-void ACFLyTerrainView::loadScene()
+void TerrainMapView::loadScene()
 {
     // 周边地物只读取全市数据库或本地缓存，不再由界面触发联网下载。
     requestScene(false);
 }
-void ACFLyTerrainView::refreshScene()
+void TerrainMapView::refreshScene()
 {
     // 显式刷新才清理分块缓存；普通拖动与恢复显示继续使用已有网格。
     clearScene();
     requestScene(false, true);
 }
-void ACFLyTerrainView::cancelTerrainReload()
+void TerrainMapView::cancelTerrainReload()
 {
     // 平面生成没有异步高程请求，只需取消尚未触发的延迟重建。
     _reloadTimer.stop();
 }
-void ACFLyTerrainView::reload()
+void TerrainMapView::reload()
 {
     // 隐藏期间修改来源也必须记住重载需求；恢复显示时不能误用旧区域的网格。
     _terrainReloadPending = true;
@@ -1274,7 +1575,7 @@ void ACFLyTerrainView::reload()
         _reloadTimer.start();
     }
 }
-void ACFLyTerrainView::ensureTerrainCoverage()
+void TerrainMapView::ensureTerrainCoverage()
 {
     if (!_processingEnabled || _renderFailed || !_center.isValid() || _loading || _reloadTimer.isActive())
     {
@@ -1294,11 +1595,11 @@ void ACFLyTerrainView::ensureTerrainCoverage()
     }
     reload();
 }
-QObject *ACFLyTerrainView::vehicleIdentity() const
+QObject *TerrainMapView::vehicleIdentity() const
 {
     return _vehicleIdentity.data();
 }
-void ACFLyTerrainView::setVehicleIdentity(QObject *vehicle)
+void TerrainMapView::setVehicleIdentity(QObject *vehicle)
 {
     if (_vehicleIdentity == vehicle)
     {
@@ -1322,11 +1623,11 @@ void ACFLyTerrainView::setVehicleIdentity(QObject *vehicle)
     }
     emit vehicleIdentityChanged();
 }
-bool ACFLyTerrainView::groundAlignmentEnabled() const
+bool TerrainMapView::groundAlignmentEnabled() const
 {
     return _groundAlignmentEnabled;
 }
-void ACFLyTerrainView::setGroundAlignmentEnabled(bool enabled)
+void TerrainMapView::setGroundAlignmentEnabled(bool enabled)
 {
     if (_groundAlignmentEnabled == enabled)
     {
@@ -1342,7 +1643,7 @@ void ACFLyTerrainView::setGroundAlignmentEnabled(bool enabled)
     emit vehicleHeightStatusChanged();
     schedulePresentation();
 }
-void ACFLyTerrainView::clearHeightReference()
+void TerrainMapView::clearHeightReference()
 {
     _heightReferenceTimer.stop();
     _referenceGroundAltitude = std::numeric_limits<double>::quiet_NaN();
@@ -1351,12 +1652,12 @@ void ACFLyTerrainView::clearHeightReference()
     emit vehicleHeightStatusChanged();
     schedulePresentation();
 }
-double ACFLyTerrainView::groundAltitudeAt(const QGeoCoordinate &coordinate) const
+double TerrainMapView::groundAltitudeAt(const QGeoCoordinate &coordinate) const
 {
     return terrainSurface().altitudeAt(coordinate);
 }
 
-SimulationTerrain ACFLyTerrainView::terrainSurface() const
+SimulationTerrain TerrainMapView::terrainSurface() const
 {
     SimulationTerrain surface;
     if (_terrainReady)
@@ -1368,7 +1669,7 @@ SimulationTerrain ACFLyTerrainView::terrainSurface() const
     }
     return surface;
 }
-void ACFLyTerrainView::updateHeightReference()
+void TerrainMapView::updateHeightReference()
 {
     if (!_processingEnabled || !_vehiclePositionAvailable || !_groundAlignmentEnabled || !_vehicleIdentity || !_vehicleGrounded)
     {
@@ -1387,7 +1688,7 @@ void ACFLyTerrainView::updateHeightReference()
     emit vehicleHeightStatusChanged();
     schedulePresentation();
 }
-QString ACFLyTerrainView::vehicleHeightStatus() const
+QString TerrainMapView::vehicleHeightStatus() const
 {
     if (!_vehiclePositionAvailable)
     {
@@ -1413,14 +1714,14 @@ QString ACFLyTerrainView::vehicleHeightStatus() const
     return std::isfinite(_focusCoordinate.altitude()) ? tr("使用遥测海拔，尚未建立停机地面参考")
                                                     : tr("高度数据不可用，暂按零高程平面显示");
 }
-double ACFLyTerrainView::groundAltitudeAtCoordinate(const QGeoCoordinate &coordinate) const
+double TerrainMapView::groundAltitudeAtCoordinate(const QGeoCoordinate &coordinate) const
 {
     // 无高程地图的地面参考为零，并非实测海拔；未加载时仍返回无效值。
     return _terrainReady && coordinate.isValid() ? groundAltitudeAt(coordinate)
                                                : std::numeric_limits<double>::quiet_NaN();
 }
 
-QVector3D ACFLyTerrainView::displayVehiclePosition() const
+QVector3D TerrainMapView::displayVehiclePosition() const
 {
     if (!_vehiclePositionAvailable || !_terrainReady || !_meshCenter.isValid() || !_focusCoordinate.isValid())
     {
@@ -1455,7 +1756,7 @@ QVector3D ACFLyTerrainView::displayVehiclePosition() const
     }
     return localPosition(_focusCoordinate, altitude);
 }
-QVector3D ACFLyTerrainView::displayViewCenter() const
+QVector3D TerrainMapView::displayViewCenter() const
 {
     if (_followVehicle && _vehiclePositionAvailable && _focusCoordinate.isValid())
     {
@@ -1474,7 +1775,7 @@ QVector3D ACFLyTerrainView::displayViewCenter() const
     return localPosition(_center, std::isfinite(altitude) ? altitude : _baseAltitude);
 }
 
-void ACFLyTerrainView::panView(float fromX, float fromY, float toX, float toY)
+void TerrainMapView::panView(float fromX, float fromY, float toX, float toY)
 {
     if (!_processingEnabled || !_center.isValid() || (_followVehicle && _vehiclePositionAvailable)
         || width() <= 0 || height() <= 0 || !std::isfinite(fromX) || !std::isfinite(fromY)
@@ -1530,7 +1831,7 @@ void ACFLyTerrainView::panView(float fromX, float fromY, float toX, float toY)
     }
 }
 
-void ACFLyTerrainView::finishPan()
+void TerrainMapView::finishPan()
 {
     if ((_followVehicle && _vehiclePositionAvailable) || !_processingEnabled || !_center.isValid())
     {
@@ -1546,11 +1847,11 @@ void ACFLyTerrainView::finishPan()
         ensureTerrainCoverage();
     }
 }
-float ACFLyTerrainView::followDistance() const
+float TerrainMapView::followDistance() const
 {
     return _followDistance;
 }
-void ACFLyTerrainView::setFollowDistance(float distance)
+void TerrainMapView::setFollowDistance(float distance)
 {
     if (!std::isfinite(distance))
     {
@@ -1565,7 +1866,7 @@ void ACFLyTerrainView::setFollowDistance(float distance)
     _followDistance = distance;
     emit cameraChanged();
 }
-void ACFLyTerrainView::resetCamera()
+void TerrainMapView::resetCamera()
 {
     ++_motionResetRevision;
     _azimuth = 0;
@@ -1574,7 +1875,7 @@ void ACFLyTerrainView::resetCamera()
     _followDistance = boundedFollowDistance(DefaultFollowDistance, aspect);
     emit cameraChanged();
 }
-void ACFLyTerrainView::reportRenderError()
+void TerrainMapView::reportRenderError()
 {
     _renderFailed = true;
     cancelTerrainReload();
@@ -1589,7 +1890,7 @@ void ACFLyTerrainView::reportRenderError()
 }
 
 
-void ACFLyTerrainView::requestTerrain()
+void TerrainMapView::requestTerrain()
 {
     if (!_processingEnabled)
     {
@@ -1626,7 +1927,7 @@ void ACFLyTerrainView::requestTerrain()
     schedulePresentation();
 }
 
-QVector3D ACFLyTerrainView::localPosition(const QGeoCoordinate &coordinate, double altitude) const
+QVector3D TerrainMapView::localPosition(const QGeoCoordinate &coordinate, double altitude) const
 {
     const double metersPerDegree = 111319.490793;
     return QVector3D(std::remainder(coordinate.longitude() - _meshCenter.longitude(), 360.0)
@@ -1634,7 +1935,7 @@ QVector3D ACFLyTerrainView::localPosition(const QGeoCoordinate &coordinate, doub
                      altitude - _baseAltitude, -((coordinate.latitude() - _meshCenter.latitude()) * metersPerDegree));
 }
 
-void ACFLyTerrainView::buildMesh(const QList<double> &heights,
+void TerrainMapView::buildMesh(const QList<double> &heights,
                                const QGeoCoordinate &sampleCenter, double sampleSpan, int sampleGridSize)
 {
     // 平面与地物必须共用本次请求的坐标原点和范围。
@@ -1657,11 +1958,11 @@ void ACFLyTerrainView::buildMesh(const QList<double> &heights,
     }
     _baseAltitude = (_minimumAltitude + _maximumAltitude) * 0.5;
     const double range = qMax(1.0, _maximumAltitude - _minimumAltitude);
-    const double worldY = ACFLyTerrainImagery::project(_meshCenter).y();
+    const double worldY = TerrainImagery::project(_meshCenter).y();
     const double longitudeScale = 111319.490793 * std::cos(qDegreesToRadians(_meshCenter.latitude()));
     // 显示平面额外承托边缘的完整城市分块；查询和仿真采样仍使用所选范围。
     const double visualSpan = _meshSpanMeters
-        + (_cityDatabase.isEmpty() ? 0.0 : 2 * ACFLyTerrainScene::CityTileSpanMeters);
+        + (_cityDatabase.isEmpty() ? 0.0 : 2 * TerrainScene::CityTileSpanMeters);
     auto position = [this, &heights, visualSpan](int row, int column) {
         return QVector3D(visualSpan * (static_cast<double>(column) / (_meshGridSize - 1) - 0.5),
                          heights[row * _meshGridSize + column] - _baseAltitude,
@@ -1691,7 +1992,7 @@ void ACFLyTerrainView::buildMesh(const QList<double> &heights,
             const QGeoCoordinate coordinate(_meshCenter.latitude() - p.z() / 111319.490793, _meshCenter.longitude());
             // 使用相对墨卡托坐标，避免高缩放时绝对世界坐标转换为 float 丢失精度。
             vertex.u = static_cast<float>(p.x() / longitudeScale / 360);
-            vertex.v = static_cast<float>(ACFLyTerrainImagery::project(coordinate).y() - worldY);
+            vertex.v = static_cast<float>(TerrainImagery::project(coordinate).y() - worldY);
             vertex.lighting = shade;
             vertex.imagery = 1;
             _terrainVertices.append(vertex);
@@ -1709,7 +2010,7 @@ void ACFLyTerrainView::buildMesh(const QList<double> &heights,
     ++_meshRevision;
 }
 
-QVariantMap ACFLyTerrainView::coordinateAt(float x, float y, bool includeBuildings, bool includeVegetation) const
+QVariantMap TerrainMapView::coordinateAt(float x, float y, bool includeBuildings, bool includeVegetation) const
 {
     QVariantMap result;
     result.insert(QStringLiteral("valid"), false);
@@ -1752,14 +2053,16 @@ QVariantMap ACFLyTerrainView::coordinateAt(float x, float y, bool includeBuildin
             }
         }
     };
-    intersect(_terrainVertices);
+    // 拾取使用与显示相同的地面变换，扩展区域仍能取得正确经纬度，拖动不会在旧平板边缘失效。
+    intersect(_terrainVertices, _renderState.value(QStringLiteral("groundScale")).value<QVector3D>(),
+              _renderState.value(QStringLiteral("groundPosition")).value<QVector3D>());
     if (includeBuildings && _sceneEnabled && _buildingsVisible)
     {
-        intersect(_scene.layers[ACFLyTerrainScene::Buildings]);
+        intersect(_scene.layers[TerrainScene::Buildings]);
     }
     if (includeVegetation && _sceneEnabled && _vegetationVisible)
     {
-        intersect(_scene.layers[ACFLyTerrainScene::Vegetation]);
+        intersect(_scene.layers[TerrainScene::Vegetation]);
     }
     for (const auto &tile : _scene.tiles)
     {
@@ -1768,11 +2071,11 @@ QVariantMap ACFLyTerrainView::coordinateAt(float x, float y, bool includeBuildin
             / std::cos(qDegreesToRadians(tile.center.latitude())), 1, 1);
         if (includeBuildings && _sceneEnabled && _buildingsVisible)
         {
-            intersect(tile.mesh->layers[ACFLyTerrainScene::Buildings], scale, offset);
+            intersect(tile.mesh->layers[TerrainScene::Buildings], scale, offset);
         }
         if (includeVegetation && _sceneEnabled && _vegetationVisible)
         {
-            intersect(tile.mesh->layers[ACFLyTerrainScene::Vegetation], scale, offset);
+            intersect(tile.mesh->layers[TerrainScene::Vegetation], scale, offset);
         }
     }
     if (!std::isfinite(nearest) || nearest == std::numeric_limits<double>::max())
@@ -1788,12 +2091,12 @@ QVariantMap ACFLyTerrainView::coordinateAt(float x, float y, bool includeBuildin
     return result;
 }
 
-QVariantMap ACFLyTerrainView::screenPoint(double latitude, double longitude) const
+QVariantMap TerrainMapView::screenPoint(double latitude, double longitude) const
 {
     return screenPointAtHeight(latitude, longitude, 0.5);
 }
 
-QVariantMap ACFLyTerrainView::screenPointAtHeight(double latitude, double longitude, double height) const
+QVariantMap TerrainMapView::screenPointAtHeight(double latitude, double longitude, double height) const
 {
     QVariantMap point;
     point.insert(QStringLiteral("latitude"), latitude);
@@ -1804,7 +2107,7 @@ QVariantMap ACFLyTerrainView::screenPointAtHeight(double latitude, double longit
     return screenPointsAtHeights(points).first().toMap();
 }
 
-QVariantList ACFLyTerrainView::screenPointsAtHeights(const QVariantList &points) const
+QVariantList TerrainMapView::screenPointsAtHeights(const QVariantList &points) const
 {
     QVariantList results;
     results.reserve(points.size());
@@ -1852,7 +2155,7 @@ QVariantList ACFLyTerrainView::screenPointsAtHeights(const QVariantList &points)
     return results;
 }
 
-bool ACFLyTerrainView::labelProjection(QMatrix4x4 &matrix) const
+bool TerrainMapView::labelProjection(QMatrix4x4 &matrix) const
 {
     if (!_terrainReady || width() <= 0 || height() <= 0 || (_followVehicle && _vehiclePositionAvailable))
     {
@@ -1871,16 +2174,18 @@ bool ACFLyTerrainView::labelProjection(QMatrix4x4 &matrix) const
     return true;
 }
 
-void ACFLyTerrainView::rebuildSceneLabelCache() const
+void TerrainMapView::rebuildSceneLabelCache() const
 {
     if (_labelSceneRevision == _sceneLabelRevision && _labelMeshRevision == _meshRevision)
     {
         return;
     }
     _sceneLabelCache.clear();
+    _projectedLabelsValid = false;
     _labelSceneRevision = _sceneLabelRevision;
     _labelMeshRevision = _meshRevision;
     const SimulationTerrain surface = terrainSurface();
+    const bool flat = flatTerrain();
     _sceneLabelCache.reserve(_scene.labels.size());
     // 只在地物或地面原点变化时解析、排序和换算坐标，拖动相机复用这些结果。
     for (const auto &value : _scene.labels)
@@ -1893,7 +2198,8 @@ void ACFLyTerrainView::rebuildSceneLabelCache() const
         const double longitude = properties.value(QStringLiteral("longitude")).toDouble(&longitudeValid);
         const double offset = properties.value(QStringLiteral("height")).toDouble(&heightValid);
         const QGeoCoordinate coordinate(latitude, longitude);
-        const double ground = surface.altitudeAt(coordinate);
+        // 零高程视野可以超出原采样方形，直接使用零高程，既省采样也不遗漏远处已加载标注。
+        const double ground = flat ? 0.0 : surface.altitudeAt(coordinate);
         const QString name = properties.value(QStringLiteral("name")).toString();
         if (!latitudeValid || !longitudeValid || !heightValid || !coordinate.isValid()
             || !std::isfinite(ground) || !std::isfinite(offset) || name.isEmpty())
@@ -1905,9 +2211,9 @@ void ACFLyTerrainView::rebuildSceneLabelCache() const
         const QString kind = properties.value(QStringLiteral("kind")).toString();
         const QString layer = properties.value(QStringLiteral("layer")).toString();
         label.priority = kind == QStringLiteral("landmark") ? 0 : (kind == QStringLiteral("road") ? 1 : 2);
-        label.layer = layer == QStringLiteral("buildings") ? ACFLyTerrainScene::Buildings
-            : layer == QStringLiteral("roads") ? ACFLyTerrainScene::Roads
-            : layer == QStringLiteral("green_areas") ? ACFLyTerrainScene::Vegetation : -1;
+        label.layer = layer == QStringLiteral("buildings") ? TerrainScene::Buildings
+            : layer == QStringLiteral("roads") ? TerrainScene::Roads
+            : layer == QStringLiteral("green_areas") ? TerrainScene::Vegetation : -1;
         // 绘制结果只携带文字、样式与屏幕位置，不向 QML 反复传回经纬度等原始字段。
         label.properties.insert(QStringLiteral("kind"), kind);
         label.properties.insert(QStringLiteral("labelKey"), kind + QLatin1Char(':') + name);
@@ -1919,7 +2225,7 @@ void ACFLyTerrainView::rebuildSceneLabelCache() const
     });
 }
 
-QVariantList ACFLyTerrainView::visibleSceneLabels(int limit) const
+QVariantList TerrainMapView::visibleSceneLabels(int limit) const
 {
     QVariantList results;
     QMatrix4x4 projection;
@@ -1929,12 +2235,20 @@ QVariantList ACFLyTerrainView::visibleSceneLabels(int limit) const
         return results;
     }
     rebuildSceneLabelCache();
+    const QSizeF viewport(width(), height());
+    const int visibleLayers = (_buildingsVisible ? 1 : 0) | (_roadsVisible ? 2 : 0) | (_vegetationVisible ? 4 : 0);
+    if (_projectedLabelsValid && _projectedLabelMatrix == projection && _projectedLabelViewport == viewport
+        && _projectedLabelLimit == limit && _projectedLabelLayers == visibleLayers)
+    {
+        // 加载状态通知可能重复请求同一画面；复用最多 256 个结果，不再逐一投影并构造 QVariantMap。
+        return _projectedLabels;
+    }
     results.reserve(qMin(qsizetype(limit), _sceneLabelCache.size()));
     for (const SceneLabel &label : _sceneLabelCache)
     {
-        if ((label.layer == ACFLyTerrainScene::Buildings && !_buildingsVisible)
-            || (label.layer == ACFLyTerrainScene::Roads && !_roadsVisible)
-            || (label.layer == ACFLyTerrainScene::Vegetation && !_vegetationVisible))
+        if ((label.layer == TerrainScene::Buildings && !_buildingsVisible)
+            || (label.layer == TerrainScene::Roads && !_roadsVisible)
+            || (label.layer == TerrainScene::Vegetation && !_vegetationVisible))
         {
             continue;
         }
@@ -1954,5 +2268,11 @@ QVariantList ACFLyTerrainView::visibleSceneLabels(int limit) const
             break;
         }
     }
+    _projectedLabelMatrix = projection;
+    _projectedLabelViewport = viewport;
+    _projectedLabelLimit = limit;
+    _projectedLabelLayers = visibleLayers;
+    _projectedLabels = results;
+    _projectedLabelsValid = true;
     return results;
 }

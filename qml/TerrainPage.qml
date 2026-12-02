@@ -593,7 +593,7 @@ Rectangle
                     // 范围由后端恢复和保存，切城或重新进入页面时同步实际选项。
                     currentIndex: page.terrainSpans.indexOf(terrain.spanMeters)
                     model: page.terrainSpans.map(function(span) {
-                        return qsTr("地形范围 %1 km").arg(span / 1000)
+                        return qsTr("基础加载范围 %1 km").arg(span / 1000)
                     })
                     onActivated:
                     {
@@ -604,7 +604,7 @@ Rectangle
                 Label
                 {
                     Layout.fillWidth: true
-                    text: qsTr("范围为正方形场景边长；大范围地形更概括，密集地物优先显示中心附近。")
+                    text: qsTr("城市地物随相机视角和缩放自动加载，优先显示视野中心，并预取视野边缘。")
                     color: "#64748b"
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap

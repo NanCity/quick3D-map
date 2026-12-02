@@ -1,5 +1,5 @@
 #pragma once
-#include "map/ACFLyTerrainView.h"
+#include "map/TerrainMapView.h"
 #include <QJsonArray>
 #include <QVariantList>
 #include <QStringList>
@@ -7,7 +7,7 @@
 #include <memory>
 
 // 为独立窗口提供数据入口和属性别名，地图核心已移除任务与航线分支。
-class TerrainView : public ACFLyTerrainView
+class TerrainView : public TerrainMapView
 {
     Q_OBJECT
     Q_PROPERTY(float viewDistance READ followDistance WRITE setFollowDistance NOTIFY viewDistanceChanged)

@@ -1,7 +1,7 @@
 #include "AksuCityView.h"
 #include "map/CityVectorData.h"
 
-AksuCityView::AksuCityView(QQuickItem *parent) : ACFLyTerrainView(parent)
+AksuCityView::AksuCityView(QQuickItem *parent) : TerrainMapView(parent)
 {
     setProcessingEnabled(false);
     setImageryEnabled(false);

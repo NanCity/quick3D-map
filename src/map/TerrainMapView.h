@@ -5,12 +5,15 @@
 #include <QGeoCoordinate>
 #include <QImage>
 #include <QList>
+#include <QMatrix4x4>
 #include <QPointer>
 #include <QQuickItem>
 #include <QElapsedTimer>
 #include <QHash>
 #include <QQuaternion>
 #include <QRectF>
+#include <QSet>
+#include <QSizeF>
 #include <QString>
 #include <QTimer>
 #include <QVector>
@@ -18,16 +21,15 @@
 #include <QVector4D>
 #include <QVariantMap>
 #include <QJsonObject>
-#include "ACFLyTerrainScene.h"
+#include "TerrainScene.h"
 #include "SimulationTerrain.h"
 #include "TerrainQuick3DGeometry.h"
 #include <limits>
 
-class ACFLyTerrainImagery;
-class QMatrix4x4;
+class TerrainImagery;
 
 // 全国三维地图统一使用零高程平面，独立于二维地图的瓦片渲染器。
-class ACFLyTerrainView : public QQuickItem
+class TerrainMapView : public QQuickItem
 {
     Q_OBJECT
     Q_PROPERTY(QGeoCoordinate center READ center WRITE setCenter NOTIFY centerChanged)
@@ -88,8 +90,8 @@ class ACFLyTerrainView : public QQuickItem
     Q_PROPERTY(QVariantMap renderState READ renderState NOTIFY renderStateChanged)
 
 public:
-    explicit ACFLyTerrainView(QQuickItem *parent = nullptr);
-    ~ACFLyTerrainView() override;
+    explicit TerrainMapView(QQuickItem *parent = nullptr);
+    ~TerrainMapView() override;
     QQuick3DGeometry *terrainGeometry() const;
     QQuick3DGeometry *aircraftGeometry() const;
     QVariantList aircraftRotors() const;
@@ -201,7 +203,7 @@ signals:
     void renderStateChanged();
 
 private:
-    using Vertex = ACFLyTerrainScene::Vertex;
+    using Vertex = TerrainScene::Vertex;
     void schedulePresentation();
     void synchronizePresentation();
     void rebuildSceneChunks();
@@ -221,7 +223,10 @@ private:
     void requestImagery(bool reuseCurrentRequest = false);
     QVector4D imageryTransform() const;
     void requestScene(bool allowNetwork = false, bool forceRefresh = false, bool useMemoryCache = false);
-    void adoptSceneMesh(const ACFLyTerrainScene::Mesh &mesh, const QString &message, bool complete);
+    void configureSceneView(TerrainScene::Surface &surface) const;
+    void scheduleSceneViewUpdate();
+    void updateSceneView();
+    void adoptSceneMesh(const TerrainScene::Mesh &mesh, const QString &message, bool complete);
     void cancelScene();
     void clearScene();
     void buildMesh(const QList<double> &heights,
@@ -236,9 +241,15 @@ private:
     bool _followVehicle = true;
     QGeoCoordinate _meshCenter;
     QGeoCoordinate _requestCenter;
-    QPointer<ACFLyTerrainImagery> _imageryQuery;
+    QPointer<TerrainImagery> _imageryQuery;
     QTimer _reloadTimer;
     QTimer _imageryReloadTimer;
+    QTimer _sceneViewTimer;
+    QElapsedTimer _sceneViewRequestClock;
+    QSet<QString> _requestedCityTiles;
+    QSet<QString> _requestedVisibleCityTiles;
+    bool _cityViewRequested = false;
+    bool _sceneViewPending = false;
     quint64 _meshRevision = 0;
     quint64 _motionResetRevision = 0;
     bool _processingEnabled = false;
@@ -279,11 +290,11 @@ private:
     bool _imageryReloadPending = true;
     QString _imageryMapType;
     QString _imageryStatus;
-    ACFLyTerrainScene *_sceneQuery = nullptr;
-    ACFLyTerrainScene::Mesh _scene;
+    TerrainScene *_sceneQuery = nullptr;
+    TerrainScene::Mesh _scene;
     struct CachedScene
     {
-        ACFLyTerrainScene::Mesh mesh;
+        TerrainScene::Mesh mesh;
         QString status;
         QString details;
     };
@@ -300,6 +311,12 @@ private:
     mutable QVector<SceneLabel> _sceneLabelCache;
     mutable quint64 _labelSceneRevision = std::numeric_limits<quint64>::max();
     mutable quint64 _labelMeshRevision = std::numeric_limits<quint64>::max();
+    mutable bool _projectedLabelsValid = false;
+    mutable QMatrix4x4 _projectedLabelMatrix;
+    mutable QSizeF _projectedLabelViewport;
+    mutable int _projectedLabelLimit = 0;
+    mutable int _projectedLabelLayers = 0;
+    mutable QVariantList _projectedLabels;
     bool _sceneEnabled = true;
     bool _sceneLoading = false;
     bool _sceneReloadPending = true;
@@ -331,6 +348,7 @@ private:
     QHash<QString, TerrainQuick3DGeometry *> _chunkGeometries;
     TerrainSceneChunkModel *_sceneChunkModel = nullptr;
     QVariantList _sceneChunks;
+    bool _sceneChunksPending = false;
     QVariantMap _renderState;
     QTimer _presentationTimer;
     quint64 _presentedMeshRevision = std::numeric_limits<quint64>::max();
