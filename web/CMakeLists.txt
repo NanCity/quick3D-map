@@ -37,11 +37,14 @@ qt_add_resources(aksu web_qml PREFIX "/qml" FILES Aksu.qml CityLabels.qml)
 qt_add_resources(aksu web_font PREFIX "/" FILES fonts/CityDemoSC-Regular.ttf fonts/CityDemoArabic-Regular.ttf)
 qt_add_resources(aksu shared_qml PREFIX "/" BASE "${MAP_ROOT}" FILES
     "${MAP_ROOT}/qml/TerrainScene3D.qml"
+    "${MAP_ROOT}/qml/NavigationScene.qml"
     "${MAP_ROOT}/qml/TerrainSurfaceMaterial.qml"
     "${MAP_ROOT}/qml/shaders/terrain.vert"
     "${MAP_ROOT}/qml/shaders/terrain.frag"
     "${MAP_ROOT}/qml/shaders/water.vert"
     "${MAP_ROOT}/qml/shaders/water.frag"
+    "${MAP_ROOT}/qml/shaders/overlay.vert"
+    "${MAP_ROOT}/qml/shaders/overlay.frag"
 )
 
 if(EMSCRIPTEN)

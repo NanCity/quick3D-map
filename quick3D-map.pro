@@ -13,6 +13,7 @@ INCLUDEPATH += $$PWD/src $$PWD/src/map
 SOURCES += \
     src/main.cc \
     src/PlaceSearch.cc \
+    src/NavigationController.cc \
     src/TileService.cc \
     src/CityDataPaths.cc \
     src/TerrainView.cc \
@@ -28,6 +29,7 @@ SOURCES += \
 
 HEADERS += \
     src/PlaceSearch.h \
+    src/NavigationController.h \
     src/TileService.h \
     src/CityDataPaths.h \
     src/TerrainView.h \
@@ -41,6 +43,7 @@ HEADERS += \
     src/map/TerrainQuick3DGeometry.h
 
 RESOURCES += resources.qrc
+OTHER_FILES += tools/offline_navigation_worker.py tools/navigation-requirements.txt
 OTHER_FILES += README.md COPYING.md CONTRIBUTING.md
 OTHER_FILES += tools/requirements.txt \
     tools/convert_china_city_data.py tools/osm_features.py \

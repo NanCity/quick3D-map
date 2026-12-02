@@ -97,7 +97,7 @@ FollowView followView(const QVector3D &target, float heading, float azimuth, flo
     const QMatrix4x4 cameraHeading = vehicleAttitudeMatrix(heading, 0, 0);
     if (keepTargetInView)
     {
-        // 跟随时绕飞机移动相机并始终看向机身，不能只转视线而把飞机留在镜头外。
+        // 跟随时绕目标移动相机并始终看向目标，环绕操作也不能让主体离开画面中心。
         QMatrix4x4 orbit = cameraHeading;
         orbit.rotate(-azimuth, 0, 1, 0);
         const float baseElevation = qRadiansToDegrees(std::atan2(height, distance));
@@ -597,16 +597,20 @@ void TerrainMapView::synchronizePresentation()
         }
     }
     const bool following = _followVehicle && showAircraft;
-    const QVector3D target = following ? _displayVehiclePosition : displayViewCenter();
+    const bool navigationFollowing = _terrainReady && _navigationCameraCoordinate.isValid();
+    const QVector3D target = following && !navigationFollowing ? _displayVehiclePosition : displayViewCenter();
     const float aspect = width() > 0 && height() > 0 ? float(width() / height()) : 1;
     const float azimuth = std::isfinite(_azimuth) ? std::remainder(_azimuth, 360.0f) : 0;
     const float elevation = std::isfinite(_elevation) ? qBound(-85.0f, _elevation, 85.0f) : 0;
-    const FollowView view = followView(target, following ? _displayHeading : 0, azimuth, elevation,
-                                       boundedFollowDistance(_followDistance, aspect), following);
+    const FollowView view = followView(target, navigationFollowing ? _navigationCameraHeading : following ? _displayHeading : 0,
+                                       azimuth, elevation, boundedFollowDistance(_followDistance, aspect),
+                                       navigationFollowing || following);
     const float reach = (view.eye - target).length();
     const float verticalExtent = float(qMax(std::abs(_minimumAltitude - _baseAltitude), std::abs(_maximumAltitude - _baseAltitude)));
-    const float farPlane = qMax(2000.0f, reach + float(_terrainReady ? _meshSpanMeters : _spanMeters) * 2
+    const float overviewFarPlane = qMax(2000.0f, reach + float(_terrainReady ? _meshSpanMeters : _spanMeters) * 2
                                + std::abs(target.y()) + verticalExtent + 1500);
+    // 近景导航限制远处绘制与深度范围，缩放出去时随观察距离恢复远景。
+    const float farPlane = navigationFollowing ? qMin(overviewFarPlane, qMax(1500.0f, reach * 6)) : overviewFarPlane;
     // 地面显示覆盖整个视锥，以相机水平位置为中心，避免斜视或平移时露出有限平板的方形边缘。
     // 远裁面四角到相机的距离大于 clipFar；同时计入宽高比，保证宽屏视口也被覆盖。
     const float halfViewTangent = std::tan(qDegreesToRadians(FollowFieldOfView * 0.5f));
@@ -658,6 +662,7 @@ void TerrainMapView::synchronizePresentation()
     state.insert(QStringLiteral("cameraPosition"), QVariant::fromValue(view.eye));
     state.insert(QStringLiteral("viewCenterPosition"), QVariant::fromValue(target));
     state.insert(QStringLiteral("cameraReach"), reach);
+    state.insert(QStringLiteral("navigationFollowing"), navigationFollowing);
     state.insert(QStringLiteral("cameraRotation"), QVariant::fromValue(cameraRotation));
     // 远景同步扩大近裁面，减少贴地水域与 DEM 的深度量化冲突，近距离仍保留机模。
     state.insert(QStringLiteral("clipNear"), qMax(0.1f, reach / 100));
@@ -1278,18 +1283,21 @@ void TerrainMapView::configureSceneView(TerrainScene::Surface &surface) const
     surface.viewDependent = true;
     const float aspect = float(width() / height());
     const bool following = _followVehicle && _vehiclePositionAvailable && _focusCoordinate.isValid();
+    const bool navigationFollowing = _terrainReady && _navigationCameraCoordinate.isValid();
     const bool smoothed = following && _motionReady && _presentedMeshRevision == _meshRevision;
-    const QVector3D target = smoothed ? _displayVehiclePosition : displayViewCenter();
+    const QVector3D target = smoothed && !navigationFollowing ? _displayVehiclePosition : displayViewCenter();
     const float heading = smoothed ? _displayHeading
         : (std::isfinite(_vehicleHeading) ? std::remainder(_vehicleHeading, 360.0f) : 0);
     const float azimuth = std::isfinite(_azimuth) ? std::remainder(_azimuth, 360.0f) : 0;
     const float elevation = std::isfinite(_elevation) ? qBound(-85.0f, _elevation, 85.0f) : 0;
     const float distance = boundedFollowDistance(_followDistance, aspect);
-    const FollowView view = followView(target, following ? heading : 0, azimuth, elevation, distance, following);
+    const FollowView view = followView(target, navigationFollowing ? _navigationCameraHeading : following ? heading : 0,
+                                       azimuth, elevation, distance, navigationFollowing || following);
     const QVector3D right = QVector3D::crossProduct(view.forward, view.up).normalized();
     const float tangent = std::tan(qDegreesToRadians(FollowFieldOfView * 0.5f));
     // 视野随缩放自动扩展，但限制最远加载距离，避免近水平视线把任务扩展到地平线之外。
-    const float loadRadius = qBound(2000.0f, qMax(float(_spanMeters * 0.5), distance * 2.5f), 20000.0f);
+    const float loadRadius = navigationFollowing ? qBound(1500.0f, distance * 6, 20000.0f)
+        : qBound(2000.0f, qMax(float(_spanMeters * 0.5), distance * 2.5f), 20000.0f);
     const float farDepth = loadRadius / std::sqrt(1 + tangent * tangent * (1 + aspect * aspect));
     const float nearDepth = qMax(0.1f, (view.eye - target).length() / 100);
     if (nearDepth >= farDepth)
@@ -1425,6 +1433,18 @@ void TerrainMapView::updateSceneView()
     for (const auto &tile : surface.viewTiles)
     {
         desired.insert(cityTileId(tile));
+    }
+    if (!_sceneLoading && !_sceneReloadPending && _cityViewRequested)
+    {
+        QSet<QString> missing = desired;
+        missing.subtract(_requestedCityTiles);
+        if (missing.isEmpty())
+        {
+            // 已完整加载的范围可以直接复用；单纯转头或缩小视野不重新请求道路与建筑。
+            _requestedVisibleCityTiles = surface.visibleTileIds;
+            _sceneViewPending = false;
+            return;
+        }
     }
     _sceneViewPending = !_cityViewRequested || desired != _requestedCityTiles
         || surface.visibleTileIds != _requestedVisibleCityTiles;
@@ -1758,6 +1778,11 @@ QVector3D TerrainMapView::displayVehiclePosition() const
 }
 QVector3D TerrainMapView::displayViewCenter() const
 {
+    if (_terrainReady && _navigationCameraCoordinate.isValid())
+    {
+        // 瞄准人或车的主体高度，跟随镜头与地面保持距离，避免只盯住脚下路面。
+        return scenePosition(_navigationCameraCoordinate, 1.5);
+    }
     if (_followVehicle && _vehiclePositionAvailable && _focusCoordinate.isValid())
     {
         return displayVehiclePosition();
@@ -1775,6 +1800,65 @@ QVector3D TerrainMapView::displayViewCenter() const
     return localPosition(_center, std::isfinite(altitude) ? altitude : _baseAltitude);
 }
 
+QGeoCoordinate TerrainMapView::navigationCameraCoordinate() const
+{
+    return _navigationCameraCoordinate;
+}
+
+void TerrainMapView::setNavigationCameraCoordinate(const QGeoCoordinate &coordinate)
+{
+    setNavigationCameraPose(coordinate, _navigationCameraHeading);
+}
+
+float TerrainMapView::navigationCameraHeading() const
+{
+    return _navigationCameraHeading;
+}
+
+void TerrainMapView::presentNavigationFrame()
+{
+    if (!_processingEnabled || !_terrainReady || !_navigationCameraCoordinate.isValid())
+    {
+        return;
+    }
+    // 在动画帧内提交同一时刻的人车姿态与镜头，避免零间隔定时器让相机落后一帧。
+    _presentationTimer.stop();
+    synchronizePresentation();
+}
+
+void TerrainMapView::setNavigationCameraHeading(float heading)
+{
+    setNavigationCameraPose(_navigationCameraCoordinate, heading);
+}
+
+void TerrainMapView::setNavigationCameraPose(const QGeoCoordinate &coordinate, float heading)
+{
+    if (!std::isfinite(heading))
+    {
+        return;
+    }
+    const float bounded = std::remainder(heading, 360.0f);
+    if (_navigationCameraCoordinate == coordinate && std::abs(_navigationCameraHeading - bounded) < 0.001f)
+    {
+        return;
+    }
+    // 一次提交位置与方向，避免每帧触发两轮相机通知、视锥调度与标注刷新。
+    // 只改变观察目标，不逐帧切换浏览中心和地形原点。
+    _navigationCameraCoordinate = coordinate;
+    _navigationCameraHeading = bounded;
+    emit cameraChanged();
+}
+
+QVector3D TerrainMapView::scenePosition(const QGeoCoordinate &coordinate, double height) const
+{
+    if (!_terrainReady || !coordinate.isValid() || !std::isfinite(height))
+    {
+        return QVector3D();
+    }
+    const double ground = groundAltitudeAt(coordinate);
+    return localPosition(coordinate, (std::isfinite(ground) ? ground : _baseAltitude) + height);
+}
+
 void TerrainMapView::panView(float fromX, float fromY, float toX, float toY)
 {
     if (!_processingEnabled || !_center.isValid() || (_followVehicle && _vehiclePositionAvailable)
@@ -1786,7 +1870,9 @@ void TerrainMapView::panView(float fromX, float fromY, float toX, float toY)
     const float aspect = static_cast<float>(width() / height());
     const float distance = boundedFollowDistance(_followDistance, aspect);
     const QVector3D target = displayViewCenter();
-    const FollowView view = followView(target, 0, _azimuth, _elevation, distance);
+    const bool navigationFollowing = _navigationCameraCoordinate.isValid();
+    const FollowView view = followView(target, navigationFollowing ? _navigationCameraHeading : 0,
+                                       _azimuth, _elevation, distance, navigationFollowing);
     const QVector3D right = QVector3D::crossProduct(view.forward, view.up).normalized();
     const float tangent = std::tan(qDegreesToRadians(FollowFieldOfView * 0.5f));
     auto groundHit = [&](float x, float y, QVector3D &point) {
@@ -2020,7 +2106,9 @@ QVariantMap TerrainMapView::coordinateAt(float x, float y, bool includeBuildings
         return result;
     }
     const float aspect = static_cast<float>(width() / height());
-    const FollowView view = followView(displayViewCenter(), 0, _azimuth, _elevation, boundedFollowDistance(_followDistance, aspect));
+    const bool navigationFollowing = _navigationCameraCoordinate.isValid();
+    const FollowView view = followView(displayViewCenter(), navigationFollowing ? _navigationCameraHeading : 0,
+                                       _azimuth, _elevation, boundedFollowDistance(_followDistance, aspect), navigationFollowing);
     const QVector3D right = QVector3D::crossProduct(view.forward, view.up).normalized();
     const float tangent = std::tan(qDegreesToRadians(FollowFieldOfView * 0.5f));
     const QVector3D direction = (view.forward + right * ((2 * x / width() - 1) * tangent * aspect)
@@ -2164,8 +2252,10 @@ bool TerrainMapView::labelProjection(QMatrix4x4 &matrix) const
     const float aspect = float(width() / height());
     const float azimuth = std::isfinite(_azimuth) ? std::remainder(_azimuth, 360.0f) : 0;
     const float elevation = std::isfinite(_elevation) ? qBound(-85.0f, _elevation, 85.0f) : 0;
-    const FollowView view = followView(displayViewCenter(), 0, azimuth, elevation,
-                                       boundedFollowDistance(_followDistance, aspect));
+    // 标注投影、地面拾取和地物视锥必须使用与实际跟随镜头相同的朝向和环绕模式。
+    const bool navigationFollowing = _navigationCameraCoordinate.isValid();
+    const FollowView view = followView(displayViewCenter(), navigationFollowing ? _navigationCameraHeading : 0,
+                                       azimuth, elevation, boundedFollowDistance(_followDistance, aspect), navigationFollowing);
     QMatrix4x4 camera;
     camera.lookAt(view.eye, view.eye + view.forward, view.up);
     QMatrix4x4 projection;

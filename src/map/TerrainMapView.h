@@ -34,6 +34,8 @@ class TerrainMapView : public QQuickItem
     Q_OBJECT
     Q_PROPERTY(QGeoCoordinate center READ center WRITE setCenter NOTIFY centerChanged)
     Q_PROPERTY(QGeoCoordinate focusCoordinate READ focusCoordinate WRITE setFocusCoordinate NOTIFY focusCoordinateChanged)
+    Q_PROPERTY(QGeoCoordinate navigationCameraCoordinate READ navigationCameraCoordinate WRITE setNavigationCameraCoordinate NOTIFY cameraChanged)
+    Q_PROPERTY(float navigationCameraHeading READ navigationCameraHeading WRITE setNavigationCameraHeading NOTIFY cameraChanged)
     Q_PROPERTY(bool vehiclePositionAvailable MEMBER _vehiclePositionAvailable NOTIFY vehiclePositionAvailableChanged)
     Q_PROPERTY(bool followVehicle MEMBER _followVehicle NOTIFY cameraChanged)
     Q_PROPERTY(bool processingEnabled READ processingEnabled WRITE setProcessingEnabled NOTIFY processingEnabledChanged)
@@ -105,6 +107,13 @@ public:
     void setCenter(const QGeoCoordinate &center);
     QGeoCoordinate focusCoordinate() const;
     void setFocusCoordinate(const QGeoCoordinate &coordinate);
+    QGeoCoordinate navigationCameraCoordinate() const;
+    void setNavigationCameraCoordinate(const QGeoCoordinate &coordinate);
+    float navigationCameraHeading() const;
+    void setNavigationCameraHeading(float heading);
+    Q_INVOKABLE void setNavigationCameraPose(const QGeoCoordinate &coordinate, float heading);
+    Q_INVOKABLE void presentNavigationFrame();
+    Q_INVOKABLE QVector3D scenePosition(const QGeoCoordinate &coordinate, double height = 0) const;
     QVariantList flightPath() const;
     void setFlightPath(const QVariantList &segments);
     bool processingEnabled() const;
@@ -235,6 +244,8 @@ private:
 
     QGeoCoordinate _center;
     QGeoCoordinate _focusCoordinate;
+    QGeoCoordinate _navigationCameraCoordinate;
+    float _navigationCameraHeading = 0;
     QVariantList _flightPath;
     quint64 _flightPathRevision = 0;
     bool _vehiclePositionAvailable = false;

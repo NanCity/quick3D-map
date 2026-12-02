@@ -1,4 +1,5 @@
 #include "PlaceSearch.h"
+#include "NavigationController.h"
 #include "TerrainView.h"
 #include "TileService.h"
 
@@ -28,7 +29,9 @@ int main(int argc, char *argv[])
         QSslSocket::setActiveBackend(QStringLiteral("schannel"));
     }
     QQuickStyle::setStyle(QStringLiteral("Fusion"));
+    qmlRegisterUncreatableType<TerrainMapView>("Quick3DMap", 1, 0, "TerrainMapView", QStringLiteral("Use TerrainView"));
     qmlRegisterType<TerrainView>("Quick3DMap", 1, 0, "TerrainView");
+    qmlRegisterType<NavigationController>("Quick3DMap", 1, 0, "NavigationController");
     PlaceSearch search;
     search.setApiKey(TileService::tiandituKey());
     QQmlApplicationEngine engine;

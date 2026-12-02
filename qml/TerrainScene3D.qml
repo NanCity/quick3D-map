@@ -7,6 +7,7 @@ View3D
 {
     id: terrainScene
     required property var controller
+    property var navigation: null
     readonly property var viewState: controller.renderState
     readonly property int renderQuality: controller.renderQuality
     // 类型化中间属性只在相机确实移动时通知分块，旋翼角度变化不触发全场景距离计算。
@@ -16,7 +17,22 @@ View3D
     readonly property real propellerAngle: viewState.propellerAngle
     readonly property real facadeDistance: renderQuality === 1 ? 2000 : 800
     readonly property real shadowDistance: renderQuality === 1 ? 3000 : 1000
+    readonly property bool closeNavigation: viewState.navigationFollowing === true && cameraReach < 300
     objectName: "terrainQuick3DView"
+    Loader3D
+    {
+        active: terrainScene.navigation !== null
+        sourceComponent: Component
+        {
+            NavigationScene
+            {
+                navigation: terrainScene.navigation
+                viewState: terrainScene.viewState
+                viewportHeight: terrainScene.height
+                visible: terrainScene.controller.terrainReady
+            }
+        }
+    }
     camera: mapCamera
     environment: SceneEnvironment
     {
@@ -49,7 +65,8 @@ View3D
         shadowFactor: 45
         shadowMapQuality: Light.ShadowMapQualityMedium
         // 随相机到目标的距离扩展，远景相机仍能看到目标附近的阴影。
-        shadowMapFar: terrainScene.renderQuality === 0 ? terrainScene.viewState.clipFar
+        shadowMapFar: terrainScene.closeNavigation ? Math.min(terrainScene.viewState.clipFar, 250)
+            : terrainScene.renderQuality === 0 ? terrainScene.viewState.clipFar
             : Math.min(terrainScene.viewState.clipFar, terrainScene.cameraReach + terrainScene.shadowDistance + 3000)
     }
 
@@ -62,6 +79,14 @@ View3D
     {
         id: buildingMaterial
         buildingFacades: true
+    }
+    CustomMaterial
+    {
+        id: roadMaterial
+        shadingMode: CustomMaterial.Unshaded
+        vertexShader: "shaders/overlay.vert"
+        fragmentShader: "shaders/overlay.frag"
+        cullMode: Material.NoCulling
     }
     // 水面和中心线共用稳定的覆盖材质，深度偏移只作用于显示，不抬高地面或飞行器。
     CustomMaterial
@@ -109,9 +134,10 @@ View3D
             required property vector3d chunkScale
             required property vector3d chunkCenter
             required property real chunkRadius
-            readonly property real cameraDistance: chunkLayer === 0 && terrainScene.renderQuality !== 0
+            readonly property real cameraDistance: chunkLayer === 0 && (terrainScene.renderQuality !== 0 || terrainScene.closeNavigation)
                 ? Math.max(0, chunkCenter.minus(terrainScene.cameraPosition).length() - chunkRadius) : 0
-            readonly property real focusDistance: terrainScene.renderQuality === 1 && (chunkLayer === 0 || chunkLayer === 2)
+            readonly property real focusDistance: (terrainScene.renderQuality === 1 || terrainScene.closeNavigation)
+                && (chunkLayer === 0 || chunkLayer === 2)
                 ? Math.max(0,
                 Math.hypot(chunkCenter.x - terrainScene.viewCenterPosition.x,
                     chunkCenter.z - terrainScene.viewCenterPosition.z) - chunkRadius) : 0
@@ -123,12 +149,15 @@ View3D
                     : chunkLayer === 1 ? terrainScene.controller.roadsVisible
                     : chunkLayer === 2 ? terrainScene.controller.vegetationVisible : terrainScene.controller.waterVisible)
             // 远处仅切换立面材质，轮廓、高度与缓存网格保持一致。
-            materials: [chunkLayer === 0 && (terrainScene.renderQuality === 0
+            materials: [chunkLayer === 0 && ((terrainScene.renderQuality === 0 && !terrainScene.closeNavigation)
                 || cameraDistance < terrainScene.facadeDistance) ? buildingMaterial
+                : chunkLayer === 1 ? roadMaterial
                 : chunkLayer === 3 || chunkLayer === 4 ? waterMaterial : surfaceMaterial]
-            castsShadows: (chunkLayer === 0 || chunkLayer === 2) && (terrainScene.renderQuality === 0
-                || (terrainScene.renderQuality === 1 && focusDistance < terrainScene.shadowDistance))
-            receivesShadows: chunkLayer !== 3 && chunkLayer !== 4
+            castsShadows: (chunkLayer === 0 || chunkLayer === 2) && (terrainScene.closeNavigation
+                ? terrainScene.renderQuality !== 2 && focusDistance < 300
+                : terrainScene.renderQuality === 0
+                    || (terrainScene.renderQuality === 1 && focusDistance < terrainScene.shadowDistance))
+            receivesShadows: chunkLayer !== 1 && chunkLayer !== 3 && chunkLayer !== 4
         }
     }
     Model

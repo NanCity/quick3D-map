@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtPositioning
 import Quick3DMap 1.0
 
 Rectangle
@@ -19,6 +20,12 @@ Rectangle
     property bool cityOptionsReady: false
     signal centerRequested(var coordinate)
     color: "#e8f5ff"
+    function updateNavigationCamera()
+    {
+        terrain.setNavigationCameraPose(navigationPanel.following ? navigator.coordinate : QtPositioning.coordinate(),
+            navigationPanel.following ? navigator.heading : 0)
+    }
+
     Component.onCompleted:
     {
         pageReady = true
@@ -38,6 +45,7 @@ Rectangle
         }
         else
         {
+            navigator.pause()
             locationSync.stop()
             if (loadingPlace)
             {
@@ -81,6 +89,7 @@ Rectangle
     }
     function resetView()
     {
+        navigationPanel.releaseFollow()
         pendingPlace = null
         loadingPlace = null
         locationSync.stop()
@@ -94,6 +103,8 @@ Rectangle
 
     function locateSearchResult(result)
     {
+        navigationPanel.releaseFollow()
+        navigator.pause()
         terrain.cancelCityLocation()
         loadingPlace = null
         pendingPlace = result
@@ -140,6 +151,25 @@ Rectangle
         onTriggered: page.applyPendingLocation()
     }
 
+    NavigationController
+    {
+        id: navigator
+        mapView: terrain
+    }
+
+    FrameAnimation
+    {
+        running: page.activeView && navigator.running
+        onTriggered:
+        {
+            navigator.advanceFrame()
+            if (navigationPanel.following)
+            {
+                terrain.presentNavigationFrame()
+            }
+        }
+    }
+
     TerrainView
     {
         id: terrain
@@ -161,12 +191,29 @@ Rectangle
             resetCamera()
         }
     }
+    Connections
+    {
+        target: navigator
+        function onPoseChanged()
+        {
+            page.updateNavigationCamera()
+        }
+    }
+    Connections
+    {
+        target: navigationPanel
+        function onFollowingChanged()
+        {
+            page.updateNavigationCamera()
+        }
+    }
     TerrainScene3D
     {
         anchors.fill: parent
         anchors.bottomMargin: page.bottomInset
         anchors.rightMargin: page.sidebarWidth
         controller: terrain
+        navigation: navigator
         visible: page.activeView
     }
     PinchArea
@@ -202,10 +249,16 @@ Rectangle
             property real lastX: 0
             property real lastY: 0
             property bool rebase: false
+            property real pressX: 0
+            property real pressY: 0
+            property bool hasDragged: false
             // 显式声明事件参数，避免 Qt 6 使用已弃用的信号参数注入。
             onPressed: (mouse) => {
                 lastX = mouse.x
                 lastY = mouse.y
+                pressX = mouse.x
+                pressY = mouse.y
+                hasDragged = false
                 rebase = false
             }
             onPositionChanged: (mouse) => {
@@ -218,7 +271,14 @@ Rectangle
                 }
                 if (pressed)
                 {
-                    if ((mouse.buttons & Qt.RightButton))
+                    // 先越过点击阈值再平移，避免选起终点时轻微手抖改变拾取位置。
+                    if (!hasDragged && Math.hypot(mouse.x - pressX, mouse.y - pressY) < 6)
+                    {
+                        return
+                    }
+                    hasDragged = true
+                    // 导航时左右键都绕主体观察，不能因轻触或拖动而丢失跟随目标。
+                    if ((mouse.buttons & Qt.RightButton) || navigationPanel.following)
                     {
                         terrain.azimuth = (terrain.azimuth - (mouse.x - lastX) * 0.35) % 360
                         terrain.elevation = Math.max(-85, Math.min(85, terrain.elevation + (mouse.y - lastY) * 0.25))
@@ -232,6 +292,13 @@ Rectangle
                 }
             }
             onReleased: terrain.finishPan()
+            onClicked: (mouse) => {
+                if (mouse.button === Qt.LeftButton && !hasDragged && !gesture.pinching
+                    && navigationPanel.pickTarget !== "")
+                {
+                    navigationPanel.acceptPick(terrain.coordinateAt(mouse.x, mouse.y))
+                }
+            }
             onCanceled:
             {
                 rebase = true
@@ -246,8 +313,39 @@ Rectangle
             }
             onDoubleClicked:
             {
-                terrain.resetCamera()
+                if (navigationPanel.pickTarget === "")
+                {
+                    if (navigationPanel.following)
+                    {
+                        navigationPanel.focusTraveler()
+                    }
+                    else
+                    {
+                        terrain.resetCamera()
+                    }
+                }
             }
+        }
+    }
+    Rectangle
+    {
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: 16
+        z: 30
+        width: Math.min(380, terrain.width - 32)
+        height: pickHint.implicitHeight + 24
+        radius: 10
+        color: "#f0142136"
+        visible: navigationPanel.pickTarget !== ""
+        Label
+        {
+            id: pickHint
+            anchors.fill: parent
+            anchors.margins: 12
+            text: navigationPanel.selectionHint
+            color: "white"
+            wrapMode: Text.WordWrap
         }
     }
     Canvas
@@ -359,8 +457,9 @@ Rectangle
             ctx.textAlign = "center"
             ctx.textBaseline = "middle"
             // 后端复用坐标与排序缓存，只返回屏幕内最多 256 个候选。
-            var candidates = terrain.visibleSceneLabels(256)
-            for (var j = 0; j < candidates.length && shown < 80; ++j)
+            var following = navigator.running && navigationPanel.following
+            var candidates = terrain.visibleSceneLabels(following ? 96 : 256)
+            for (var j = 0; j < candidates.length && shown < (following ? 24 : 80); ++j)
             {
                 var item = candidates[j]
                 var key = item.labelKey
@@ -415,7 +514,7 @@ Rectangle
     Timer
     {
         id: cityLabelRefresh
-        interval: 100
+        interval: navigator.running && navigationPanel.following ? 250 : 100
         repeat: false
         onTriggered:
         {
@@ -513,10 +612,47 @@ Rectangle
                 Label
                 {
                     Layout.fillWidth: true
-                    text: qsTr("左键平移 · 右键转动\n滚轮 / 双指缩放 · 双击复位")
+                    text: navigationPanel.following
+                        ? qsTr("跟随视角 · 拖动环绕人 / 车\n滚轮 / 双指缩放 · 双击恢复后方")
+                        : qsTr("左键平移 · 右键转动\n滚轮 / 双指缩放 · 双击复位")
                     color: "#64748b"
                     font.pixelSize: 12
                     wrapMode: Text.WordWrap
+                }
+                NavigationPanel
+                {
+                    id: navigationPanel
+                    Layout.fillWidth: true
+                    navigation: navigator
+                    mapController: terrain
+                    onReleaseCamera:
+                    {
+                        if (navigator.coordinate.isValid)
+                        {
+                            page.centerRequested(navigator.coordinate)
+                        }
+                    }
+                    onOverviewRequested:
+                    {
+                        navigationPanel.releaseFollow()
+                        page.centerRequested(navigator.routeCenter)
+                        terrain.elevation = -45
+                        terrain.followDistance = Math.min(16000, Math.max(300,
+                            navigator.routeSpan * 1.15 / Math.min(1, terrain.width / Math.max(1, terrain.height))))
+                    }
+                    onNanjingRequested:
+                    {
+                        navigationPanel.releaseFollow()
+                        navigator.pause()
+                        page.centerRequested(QtPositioning.coordinate(32.0417, 118.7841))
+                        page.locateSearchResult((
+                        {
+                            name: qsTr("南京市"),
+                            latitude: 32.0417,
+                            longitude: 118.7841,
+                            regions: ["江苏省", "南京市"]
+                        }))
+                    }
                 }
                 GroupBox
                 {
@@ -543,6 +679,8 @@ Rectangle
                                 // 用户选定城市后直接加载，筛选或刷新引起的索引变化不触发切城。
                                 if (currentIndex >= 0 && currentIndex < page.cityChoices.length)
                                 {
+                                    navigationPanel.releaseFollow()
+                                    navigator.pause()
                                     terrain.loadFullCity(page.cityChoices[currentIndex].sourceIndex, false)
                                 }
                             }
@@ -551,8 +689,13 @@ Rectangle
                         {
                             Layout.fillWidth: true
                             text: qsTr("选择城市数据库…")
-                            onClicked: terrain.loadFullCity(fullCityChoice.currentIndex >= 0
-                                ? page.cityChoices[fullCityChoice.currentIndex].sourceIndex : 0, true)
+                            onClicked:
+                            {
+                                navigationPanel.releaseFollow()
+                                navigator.pause()
+                                terrain.loadFullCity(fullCityChoice.currentIndex >= 0
+                                    ? page.cityChoices[fullCityChoice.currentIndex].sourceIndex : 0, true)
+                            }
                         }
                         CheckBox
                         {
