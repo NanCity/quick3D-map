@@ -28,10 +28,14 @@ class TerrainScene : public QObject
     Q_OBJECT
 
 public:
+    // 面状绿地必须低于路面；树木和建筑仍按各自的真实网格参与深度遮挡。
+    static constexpr double LandCoverOffset = 0.005;
     // 道路和河流贴地层仅用于显示；偏移必须小于机模与航迹间隙，避免盖住机底。
     static constexpr double GroundOverlayOffset = 0.01;
     static constexpr double VehicleGroundClearance = 0.02;
     static constexpr double CityTileSpanMeters = 2000.0;
+    static_assert(LandCoverOffset > 0 && LandCoverOffset < GroundOverlayOffset,
+                  "Land cover must stay above ground and below roads");
     static_assert(GroundOverlayOffset < VehicleGroundClearance, "Ground overlay must stay below vehicle clearance");
 
     struct Vertex

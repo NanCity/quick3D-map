@@ -262,6 +262,8 @@ private:
     QElapsedTimer _sceneViewRequestClock;
     QSet<QString> _requestedCityTiles;
     QSet<QString> _requestedVisibleCityTiles;
+    // 当前镜头仍需要的分块；转向后旧分块先按它保留，避免重新请求和撤块造成闪烁。
+    QSet<QString> _desiredCityTiles;
     bool _cityViewRequested = false;
     bool _sceneViewPending = false;
     quint64 _meshRevision = 0;
@@ -362,6 +364,8 @@ private:
     QHash<QString, TerrainQuick3DGeometry *> _chunkGeometries;
     TerrainSceneChunkModel *_sceneChunkModel = nullptr;
     QVariantList _sceneChunks;
+    QGeoCoordinate _sceneChunkOrigin;
+    double _sceneChunkBaseAltitude = 0;
     bool _sceneChunksPending = false;
     QVariantMap _renderState;
     QTimer _presentationTimer;

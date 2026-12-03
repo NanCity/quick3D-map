@@ -996,37 +996,92 @@ public:
         width = qBound(1.0, width, 30.0);
         auto &vertices = mesh.layers[TerrainScene::Roads];
         const int initialSize = vertices.size();
-        for (int i = 1; i < geometry.size(); ++i)
+        const QVector3D color(0.37f, 0.46f, 0.55f);
+        const double halfWidth = width * 0.5;
+        // 相邻路段共享斜接边后再裁到分块范围：逐段独立四边形会在每个拐点留下楔形裂缝，
+        // 近景跟随和转弯时这些细缝边缘会持续闪烁。尖角限制为两倍半宽，避免长尖刺。
+        QVector<QPointF> run;
+        const auto flushRun = [&]() {
+            if (run.size() < 2)
+            {
+                run.clear();
+                return;
+            }
+            QVector<QPointF> offsets(run.size());
+            for (qsizetype index = 0; index < run.size(); ++index)
+            {
+                const QPointF before = index > 0 ? run[index] - run[index - 1] : QPointF();
+                const QPointF after = index + 1 < run.size() ? run[index + 1] - run[index] : QPointF();
+                const double beforeLength = std::hypot(before.x(), before.y());
+                const double afterLength = std::hypot(after.x(), after.y());
+                const QPointF beforeUnit = beforeLength > 0 ? before / beforeLength : QPointF();
+                const QPointF afterUnit = afterLength > 0 ? after / afterLength : QPointF();
+                QPointF tangent = beforeUnit + afterUnit;
+                if (std::hypot(tangent.x(), tangent.y()) < 0.1)
+                {
+                    tangent = afterLength > 0 ? afterUnit : beforeUnit;
+                }
+                const double tangentLength = std::hypot(tangent.x(), tangent.y());
+                if (tangentLength <= 0)
+                {
+                    offsets[index] = QPointF();
+                    continue;
+                }
+                tangent /= tangentLength;
+                const QPointF normal(-tangent.y(), tangent.x());
+                const QPointF referenceNormal = afterLength > 0 ? QPointF(-afterUnit.y(), afterUnit.x())
+                                                               : QPointF(-beforeUnit.y(), beforeUnit.x());
+                const double denominator = std::abs(normal.x() * referenceNormal.x() + normal.y() * referenceNormal.y());
+                offsets[index] = normal * qMin(halfWidth * 2, halfWidth / qMax(0.5, denominator));
+            }
+            for (qsizetype index = 1; index < run.size(); ++index)
+            {
+                const QPointF a = run[index - 1] + offsets[index - 1];
+                const QPointF b = run[index - 1] - offsets[index - 1];
+                const QPointF c = run[index] + offsets[index];
+                const QPointF d = run[index] - offsets[index];
+                drape(a, b, c, color, TerrainScene::GroundOverlayOffset, vertices, mesh.limited);
+                drape(c, b, d, color, TerrainScene::GroundOverlayOffset, vertices, mesh.limited);
+                if (vertices.size() >= MaximumLayerVertices)
+                {
+                    mesh.limited = true;
+                    break;
+                }
+            }
+            run.clear();
+        };
+        for (const QJsonValue &value : geometry)
         {
-            const QJsonObject first = geometry[i - 1].toObject();
-            const QJsonObject second = geometry[i].toObject();
-            if (!first.value(QStringLiteral("lat")).isDouble() || !first.value(QStringLiteral("lon")).isDouble()
-                || !second.value(QStringLiteral("lat")).isDouble() || !second.value(QStringLiteral("lon")).isDouble())
+            const QJsonObject node = value.toObject();
+            if (!node.value(QStringLiteral("lat")).isDouble() || !node.value(QStringLiteral("lon")).isDouble())
             {
+                flushRun();
                 continue;
             }
-            if (!QGeoCoordinate(first.value(QStringLiteral("lat")).toDouble(), first.value(QStringLiteral("lon")).toDouble()).isValid()
-                || !QGeoCoordinate(second.value(QStringLiteral("lat")).toDouble(), second.value(QStringLiteral("lon")).toDouble()).isValid())
+            const double latitude = node.value(QStringLiteral("lat")).toDouble();
+            const double longitude = node.value(QStringLiteral("lon")).toDouble();
+            if (!QGeoCoordinate(latitude, longitude).isValid())
             {
+                flushRun();
                 continue;
             }
-            const QPointF a = point(first.value(QStringLiteral("lat")).toDouble(), first.value(QStringLiteral("lon")).toDouble());
-            const QPointF b = point(second.value(QStringLiteral("lat")).toDouble(), second.value(QStringLiteral("lon")).toDouble());
-            const double distance = QLineF(a, b).length();
-            if (distance < 0.1 || distance > 100000)
+            const QPointF current = point(latitude, longitude);
+            if (!run.isEmpty())
             {
-                continue;
+                const double distance = QLineF(run.last(), current).length();
+                if (distance < 0.1)
+                {
+                    continue;
+                }
+                if (distance > 100000)
+                {
+                    // 异常跳点不能把道路横穿整块图；断开后从新点继续。
+                    flushRun();
+                }
             }
-            const QPointF normal(-(b.y() - a.y()) / distance * width * 0.5, (b.x() - a.x()) / distance * width * 0.5);
-            const QVector3D color(0.37f, 0.46f, 0.55f);
-            drape(a + normal, a - normal, b + normal, color, TerrainScene::GroundOverlayOffset, vertices, mesh.limited);
-            drape(b + normal, a - normal, b - normal, color, TerrainScene::GroundOverlayOffset, vertices, mesh.limited);
-            if (vertices.size() >= MaximumLayerVertices)
-            {
-                mesh.limited = true;
-                break;
-            }
+            run.append(current);
         }
+        flushRun();
         mesh.roads += vertices.size() > initialSize ? 1 : 0;
     }
 
@@ -1545,7 +1600,9 @@ public:
             {
                 return;
             }
-            drape(triangles[i], triangles[i + 1], triangles[i + 2], color, 0.3, vertices, mesh.limited);
+            // 绿地是贴地分类，不能沿用 30 cm 抬升，否则会盖住只有 1 cm 间隙的道路。
+            drape(triangles[i], triangles[i + 1], triangles[i + 2], color,
+                  TerrainScene::LandCoverOffset, vertices, mesh.limited);
         }
         mesh.areas += vertices.size() > initialSize ? 1 : 0;
         if (forest)

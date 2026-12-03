@@ -89,15 +89,6 @@ void TerrainSceneChunkModel::synchronize(const QVariantList &chunks)
     {
         desired.insert(value.toMap().value(QStringLiteral("key")).toString());
     }
-    for (int row = int(_chunks.size()) - 1; row >= 0; --row)
-    {
-        if (!desired.contains(_chunks[row].value(QStringLiteral("key")).toString()))
-        {
-            beginRemoveRows(QModelIndex(), row, row);
-            _chunks.removeAt(row);
-            endRemoveRows();
-        }
-    }
     QHash<QString, int> rows;
     for (int row = 0; row < _chunks.size(); ++row)
     {
@@ -150,6 +141,16 @@ void TerrainSceneChunkModel::synchronize(const QVariantList &chunks)
             {
                 emit dataChanged(index(row, 0), index(row, 0), changed);
             }
+        }
+    }
+    // 先创建新委托并更新复用对象，最后退役旧行，避免交接过程先清空可见路面。
+    for (int row = int(_chunks.size()) - 1; row >= 0; --row)
+    {
+        if (!desired.contains(_chunks[row].value(QStringLiteral("key")).toString()))
+        {
+            beginRemoveRows(QModelIndex(), row, row);
+            _chunks.removeAt(row);
+            endRemoveRows();
         }
     }
 }

@@ -51,6 +51,8 @@ Node
     CustomMaterial
     {
         id: routeMaterial
+        // 导航线与道路分别留出深度间隔，远处不依赖厘米级高度差决定覆盖顺序。
+        property real overlayDepthBias: 0.000004
         shadingMode: CustomMaterial.Unshaded
         vertexShader: "shaders/overlay.vert"
         fragmentShader: "shaders/overlay.frag"

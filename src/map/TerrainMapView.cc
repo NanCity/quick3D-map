@@ -76,6 +76,12 @@ float boundedFollowDistance(float distance, float aspect)
     return qBound(minimum, distance, MaximumFollowDistance);
 }
 
+float cameraNearPlane(float reach, bool navigationFollowing)
+{
+    // 导航镜头位于主体数米之外，近裁面保留半米可改善贴地层深度精度。
+    return qMax(navigationFollowing ? 0.5f : 0.1f, reach / 100);
+}
+
 QMatrix4x4 vehicleAttitudeMatrix(float heading, float pitch, float roll)
 {
     // 局部坐标为东 +X、上 +Y、南 +Z；机头朝 -Z，正航向转向东，正俯仰抬头。
@@ -332,6 +338,7 @@ void TerrainMapView::rebuildSceneChunks()
     _sceneChunksPending = false;
     QHash<QString, TerrainQuick3DGeometry *> geometries;
     QVariantList chunks;
+    QSet<QString> tileNamespaces;
     // 已显示数量可直接作为下一批容量下界，避免每轮补块重新扩容与重建哈希桶。
     geometries.reserve(_chunkGeometries.size() + 4);
     chunks.reserve(_sceneChunks.size() + 4);
@@ -343,6 +350,12 @@ void TerrainMapView::rebuildSceneChunks()
     {
         for (const auto &tile : _scene.tiles)
         {
+            QString tileKey = tile.key;
+            if (tileKey.endsWith(QStringLiteral("/preview")))
+            {
+                tileKey.chop(8);
+            }
+            tileNamespaces.insert(tileKey.section(QLatin1Char('/'), 0, -3));
             const QVector3D offset = localPosition(tile.center, 0);
             // 经度米制尺度随纬度变化；只缩放模型，不重写或重新上传已缓存的顶点。
             const QVector3D scale(std::cos(qDegreesToRadians(_meshCenter.latitude()))
@@ -443,6 +456,71 @@ void TerrainMapView::rebuildSceneChunks()
             }
         }
     }
+    qint64 retainedRoadBytes = 0;
+    int retainedChunks = 0;
+    if (!_scene.tiles.isEmpty() && _sceneChunkBaseAltitude == _baseAltitude)
+    {
+        // 邮箱中的阶段快照、被取消的请求都未必包含全部旧预取块；缺块不等于道路已经失效。
+        // 只要分块仍在当前镜头或最近一次请求的范围内，就继续显示同来源的旧网格。
+        // 转向时镜头范围先于新快照更新，已显示的路面不会被提前撤走再补回。
+        for (const QVariant &value : _sceneChunks)
+        {
+            QVariantMap chunk = value.toMap();
+            const QString key = chunk.value(QStringLiteral("key")).toString();
+            if (geometries.contains(key))
+            {
+                continue;
+            }
+            const QString tileKey = key.section(QLatin1Char('/'), 0, -3);
+            const QString tileId = tileKey.section(QLatin1Char('/'), -2);
+            const bool wanted = _desiredCityTiles.contains(tileId) || _requestedCityTiles.contains(tileId);
+            // 建筑预览不能与整块建筑重叠，来源、缓存版本或分辨率改变时也不能跨代保留。
+            if (tileKey.endsWith(QStringLiteral("/preview"))
+                || !tileNamespaces.contains(tileKey.section(QLatin1Char('/'), 0, -3))
+                || !wanted)
+            {
+                continue;
+            }
+            auto *geometry = _chunkGeometries.value(key, nullptr);
+            if (!geometry)
+            {
+                continue;
+            }
+            if (_sceneChunkOrigin != _meshCenter)
+            {
+                bool rowValid = false;
+                bool columnValid = false;
+                const int row = tileKey.section(QLatin1Char('/'), -2, -2).toInt(&rowValid);
+                const int column = tileKey.section(QLatin1Char('/'), -1).toInt(&columnValid);
+                const double latitudeStep = TerrainScene::CityTileSpanMeters / MetersPerDegree;
+                const double latitude = (row + 0.5) * latitudeStep;
+                const double longitudeStep = latitudeStep / std::cos(qDegreesToRadians(latitude));
+                const QGeoCoordinate center(latitude, -180 + (column + 0.5) * longitudeStep);
+                if (!rowValid || !columnValid || !center.isValid())
+                {
+                    continue;
+                }
+                // 导航原点平移后，旧 GPU 网格仍使用自身的瓦片原点，只重算模型变换。
+                chunk.insert(QStringLiteral("position"), QVariant::fromValue(localPosition(center, 0)));
+                chunk.insert(QStringLiteral("scale"), QVariant::fromValue(QVector3D(
+                    std::cos(qDegreesToRadians(_meshCenter.latitude())) / std::cos(qDegreesToRadians(latitude)), 1, 1)));
+            }
+            const bool road = chunk.value(QStringLiteral("layer")).toInt() == TerrainScene::Roads;
+            if (road && !_desiredCityTiles.contains(tileId))
+            {
+                // 镜头外的预取道路可以限制总量；镜头内的路面必须保留，避免反复撤走、补回。
+                const qint64 bytes = geometry->vertexData().size() + geometry->indexData().size();
+                if (retainedRoadBytes + bytes > 32 * 1024 * 1024)
+                {
+                    continue;
+                }
+                retainedRoadBytes += bytes;
+            }
+            geometries.insert(key, geometry);
+            chunks.append(chunk);
+            ++retainedChunks;
+        }
+    }
     // 按实际包围盒判定远景，避免大分块中心很远却错误简化相机附近的建筑。
     for (QVariant &value : chunks)
     {
@@ -458,6 +536,8 @@ void TerrainMapView::rebuildSceneChunks()
     }
     const auto previous = _chunkGeometries;
     _chunkGeometries = geometries;
+    _sceneChunkOrigin = _meshCenter;
+    _sceneChunkBaseAltitude = _baseAltitude;
     _sceneChunkModel->synchronize(chunks);
     if (_sceneChunks != chunks)
     {
@@ -474,7 +554,8 @@ void TerrainMapView::rebuildSceneChunks()
         }
     }
     qCDebug(lcTerrainPerformance) << "[TerrainQuick3D] scene chunks:" << chunks.size() << "created:" << created << "reused:" << reused
-             << "submit ms:" << timer.elapsed() << "upload bytes:" << uploadedBytes << "pending:" << _sceneChunksPending;
+             << "retained:" << retainedChunks << "submit ms:" << timer.elapsed() << "upload bytes:" << uploadedBytes
+             << "pending:" << _sceneChunksPending;
 }
 
 void TerrainMapView::rebuildTrackGeometry()
@@ -668,7 +749,7 @@ void TerrainMapView::synchronizePresentation()
     state.insert(QStringLiteral("navigationFollowing"), navigationFollowing);
     state.insert(QStringLiteral("cameraRotation"), QVariant::fromValue(cameraRotation));
     // 远景同步扩大近裁面，减少贴地水域与 DEM 的深度量化冲突，近距离仍保留机模。
-    state.insert(QStringLiteral("clipNear"), qMax(0.1f, reach / 100));
+    state.insert(QStringLiteral("clipNear"), cameraNearPlane(reach, navigationFollowing));
     state.insert(QStringLiteral("clipFar"), farPlane);
     state.insert(QStringLiteral("groundPosition"), QVariant::fromValue(groundPosition));
     state.insert(QStringLiteral("groundScale"), QVariant::fromValue(groundScale));
@@ -1308,7 +1389,7 @@ void TerrainMapView::configureSceneView(TerrainScene::Surface &surface) const
     const float loadRadius = navigationFollowing ? qBound(1500.0f, distance * 6, 20000.0f)
         : qBound(2000.0f, qMax(float(_spanMeters * 0.5), distance * 2.5f), 20000.0f);
     const float farDepth = loadRadius / std::sqrt(1 + tangent * tangent * (1 + aspect * aspect));
-    const float nearDepth = qMax(0.1f, (view.eye - target).length() / 100);
+    const float nearDepth = cameraNearPlane((view.eye - target).length(), navigationFollowing);
     if (nearDepth >= farDepth)
     {
         return;
@@ -1375,7 +1456,27 @@ void TerrainMapView::configureSceneView(TerrainScene::Surface &surface) const
     visible.closeSubpath();
     constexpr double TileSpan = TerrainScene::CityTileSpanMeters;
     constexpr double Margin = TileSpan * 0.25;
-    const QRectF bounds = footprint.boundingRect().adjusted(-Margin, -Margin, Margin, Margin);
+    // 跟随导航时以人车为中心预取整圈分块：转向只改变视野方向，不改变请求范围，
+    // 新朝向的分块已在场景中，不会再因为换方向而重新请求、撤块和补回。
+    const double prefetchRadius = navigationFollowing ? qBound(1200.0, double(loadRadius), 2000.0) : 0.0;
+    QPainterPath prefetch;
+    QRectF bounds = footprint.boundingRect();
+    if (prefetchRadius > 0)
+    {
+        bounds = bounds.united(QRectF(target.x() - prefetchRadius, target.z() - prefetchRadius,
+                                      prefetchRadius * 2, prefetchRadius * 2));
+        QPolygonF circle;
+        circle.reserve(24);
+        for (int index = 0; index < 24; ++index)
+        {
+            const double angle = 2.0 * M_PI * index / 24.0;
+            circle.append(QPointF(target.x() + prefetchRadius * std::cos(angle),
+                                  target.z() + prefetchRadius * std::sin(angle)));
+        }
+        prefetch.addPolygon(circle);
+        prefetch.closeSubpath();
+    }
+    bounds = bounds.adjusted(-Margin, -Margin, Margin, Margin);
     const double longitudeScale = MetersPerDegree * std::cos(qDegreesToRadians(surface.center.latitude()));
     const double latitudeStep = TileSpan / MetersPerDegree;
     const int firstRow = int(std::floor(qMax(-80.0, surface.center.latitude() - bounds.bottom() / MetersPerDegree) / latitudeStep));
@@ -1396,7 +1497,8 @@ void TerrainMapView::configureSceneView(TerrainScene::Surface &surface) const
             const double halfWidth = longitudeStep * longitudeScale * 0.5;
             const QRectF tile(x - halfWidth, z - TileSpan * 0.5, halfWidth * 2, TileSpan);
             const bool inView = visible.intersects(tile);
-            if (inView || visible.intersects(tile.adjusted(-Margin, -Margin, Margin, Margin)))
+            const bool prefetched = prefetchRadius > 0 && prefetch.intersects(tile);
+            if (inView || prefetched || visible.intersects(tile.adjusted(-Margin, -Margin, Margin, Margin)))
             {
                 const QPoint coordinate(column, row);
                 surface.viewTiles.append(coordinate);
@@ -1443,17 +1545,17 @@ void TerrainMapView::updateSceneView()
     {
         desired.insert(cityTileId(tile));
     }
-    if (!_sceneLoading && !_sceneReloadPending && _cityViewRequested)
+    // 刷新在途请求或撤块时都以最新镜头范围为准，转向过程中已显示的分块不会被提前移除。
+    _desiredCityTiles = desired;
+    QSet<QString> missing = desired;
+    missing.subtract(_requestedCityTiles);
+    if (_cityViewRequested && missing.isEmpty() && (_sceneLoading || !_sceneReloadPending))
     {
-        QSet<QString> missing = desired;
-        missing.subtract(_requestedCityTiles);
-        if (missing.isEmpty())
-        {
-            // 已完整加载的范围可以直接复用；单纯转头或缩小视野不重新请求道路与建筑。
-            _requestedVisibleCityTiles = surface.visibleTileIds;
-            _sceneViewPending = false;
-            return;
-        }
+        // 在途请求已经覆盖当前镜头（转向、转头或缩小视野）时让它继续完成，
+        // 不因可见集合变化取消任务；已完整加载的范围同样直接复用。
+        _requestedVisibleCityTiles = surface.visibleTileIds;
+        _sceneViewPending = false;
+        return;
     }
     _sceneViewPending = !_cityViewRequested || desired != _requestedCityTiles
         || surface.visibleTileIds != _requestedVisibleCityTiles;
@@ -1465,9 +1567,10 @@ void TerrainMapView::updateSceneView()
     {
         QSet<QString> shared = surface.visibleTileIds;
         shared.intersect(_requestedVisibleCityTiles);
-        if (!shared.isEmpty() && shared.size() * 2 >= surface.visibleTileIds.size())
+        if (!shared.isEmpty() && shared.size() * 3 >= surface.visibleTileIds.size())
         {
-            // 视野大部分重叠时让已有任务完成，避免连续操作一直取消中心建筑预览。
+            // 视野仍有三分之一重叠时让已有任务完成；高速行进本身会不断移动分块，
+            // 频繁取消会让同一批道路反复重建，看起来就是持续刷新闪烁。
             return;
         }
         const qint64 elapsed = _sceneViewRequestClock.isValid() ? _sceneViewRequestClock.elapsed() : 500;
@@ -1495,7 +1598,8 @@ void TerrainMapView::requestScene(bool allowNetwork, bool forceRefresh, bool use
         return;
     }
     if (_loading || _reloadTimer.isActive()
-        || (!_cityDatabase.isEmpty() && _meshCenter.distanceTo(_center) > _meshSpanMeters * 0.25))
+        || (!_navigationCameraCoordinate.isValid() && !_cityDatabase.isEmpty()
+            && _meshCenter.distanceTo(_center) > _meshSpanMeters * 0.25))
     {
         // 切城或更换 DEM 时，旧地形仍可显示，但不能据其原点查询新城市的地物。
         _sceneStatus = tr("等待当前位置的地形加载完成后读取本地地物");
@@ -1855,6 +1959,16 @@ void TerrainMapView::setNavigationCameraPose(const QGeoCoordinate &coordinate, f
     // 只改变观察目标，不逐帧切换浏览中心和地形原点。
     _navigationCameraCoordinate = coordinate;
     _navigationCameraHeading = bounded;
+    if (_terrainReady && flatTerrain() && !_cityDatabase.isEmpty() && _offlineScene.isEmpty()
+        && !_imageryEnabled && !_loading && !_reloadTimer.isActive()
+        && coordinate.isValid() && _meshCenter.isValid() && _meshCenter.distanceTo(coordinate) > 2000)
+    {
+        // 长途导航保留双精度经纬度，显示原点每约两公里平移一次，避免百万米浮点坐标抖动。
+        // 零高程平板形状不变；城市块、路线、标注与人车在同一帧换算到新原点，不重查地物。
+        _meshCenter = QGeoCoordinate(coordinate.latitude(), coordinate.longitude());
+        ++_meshRevision;
+        emit terrainSurfaceChanged();
+    }
     emit cameraChanged();
 }
 

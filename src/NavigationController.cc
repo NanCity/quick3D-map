@@ -517,7 +517,8 @@ void NavigationController::rebuildGeometry()
         }
     }
     _geometry->setVertices(vertices);
-    updatePose();
+    // 原点重定位只换算位置，不能把已平滑的行进朝向突然重置为路段朝向。
+    updatePose(0);
     emit changed();
 }
 

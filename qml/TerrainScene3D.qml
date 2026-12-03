@@ -73,6 +73,12 @@ View3D
     // 使用网格自带颜色，保留高程着色和地物材质，不创建卫星纹理。
     TerrainSurfaceMaterial
     {
+        id: groundMaterial
+        // 零高程平板仅填充背景，不写深度，避免与厘米级贴地道路竞争采样点。
+        depthDrawMode: Material.NeverDepthDraw
+    }
+    TerrainSurfaceMaterial
+    {
         id: surfaceMaterial
     }
     TerrainSurfaceMaterial
@@ -83,6 +89,7 @@ View3D
     CustomMaterial
     {
         id: roadMaterial
+        property real overlayDepthBias: 0.000002
         shadingMode: CustomMaterial.Unshaded
         vertexShader: "shaders/overlay.vert"
         fragmentShader: "shaders/overlay.frag"
@@ -120,7 +127,9 @@ View3D
         position: terrainScene.viewState.groundPosition
         scale: terrainScene.viewState.groundScale
         visible: terrainScene.controller.terrainReady
-        materials: [surfaceMaterial]
+        // 不透明物体从近到远排序；固定让背景先画，转向时不能覆盖后续道路。
+        depthBias: -1000000
+        materials: [groundMaterial]
         castsShadows: false
     }
     Repeater3D
